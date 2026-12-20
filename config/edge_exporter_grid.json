@@ -40,17 +40,33 @@
       "tier_id": "team_ops",
       "label": "Team Operations",
       "max_rules": 1000,
-      "max_vaults": 1,
-      "multi_vault": false,
-      "summary": "High-density hosted_edge_vault up to 1000 rules with multi-role contention holds."
+      "max_vaults": 3,
+      "multi_vault": true,
+      "summary": "Multi-environment hosted_edge_vault up to 1000 rules across up to 3 isolated vaults."
     },
     {
       "tier_id": "agency",
       "label": "Multi-Vault Partner Fleet",
+      "max_rules": 2500,
+      "max_vaults": 10,
+      "multi_vault": true,
+      "summary": "Multi-vault partner fleet up to 2500 rules across up to 10 isolated tenant vaults."
+    },
+    {
+      "tier_id": "agency_scale",
+      "label": "Partner Scale Fleet",
+      "max_rules": 10000,
+      "max_vaults": 35,
+      "multi_vault": true,
+      "summary": "High-capacity multi-vault fleet up to 10000 rules across up to 35 isolated tenant vaults."
+    },
+    {
+      "tier_id": "enterprise_fleet",
+      "label": "Enterprise Sovereign Fleet",
       "max_rules": null,
       "max_vaults": null,
       "multi_vault": true,
-      "summary": "Multi-vault fleet management exceeding 1000 rules or spanning multiple isolated tenant vaults."
+      "summary": "Sovereign fleet capacity exceeding 10000 rules or 35 isolated tenant vaults."
     }
   ],
   "upload_contract": {

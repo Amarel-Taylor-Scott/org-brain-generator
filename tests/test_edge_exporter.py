@@ -113,14 +113,30 @@ def _seed_exporter_org_db(db_path: Path, secret_in_summary: bool = False) -> Non
 
 def test_tier_fit_recommendation_boundaries() -> None:
     grid = load_edge_exporter_grid()
+    tier_ids = [t["tier_id"] for t in grid["tier_thresholds"]]
+    assert tier_ids == [
+        "free_sandbox",
+        "pro",
+        "team_ops",
+        "agency",
+        "agency_scale",
+        "enterprise_fleet",
+    ]
     assert recommend_tier_fit(1, approved_count=1, draft_count=0, exporter_grid=grid)["recommended_tier"] == "free_sandbox"
     assert recommend_tier_fit(25, approved_count=20, draft_count=5, exporter_grid=grid)["recommended_tier"] == "free_sandbox"
     assert recommend_tier_fit(26, approved_count=20, draft_count=6, exporter_grid=grid)["recommended_tier"] == "pro"
     assert recommend_tier_fit(250, approved_count=200, draft_count=50, exporter_grid=grid)["recommended_tier"] == "pro"
     assert recommend_tier_fit(251, approved_count=200, draft_count=51, exporter_grid=grid)["recommended_tier"] == "team_ops"
-    assert recommend_tier_fit(1000, approved_count=900, draft_count=100, exporter_grid=grid)["recommended_tier"] == "team_ops"
+    assert recommend_tier_fit(1000, approved_count=900, draft_count=100, vault_count=3, exporter_grid=grid)["recommended_tier"] == "team_ops"
+    assert recommend_tier_fit(12, approved_count=8, draft_count=4, vault_count=3, exporter_grid=grid)["recommended_tier"] == "team_ops"
     assert recommend_tier_fit(1001, approved_count=900, draft_count=101, exporter_grid=grid)["recommended_tier"] == "agency"
-    assert recommend_tier_fit(12, approved_count=8, draft_count=4, vault_count=3, exporter_grid=grid)["recommended_tier"] == "agency"
+    assert recommend_tier_fit(12, approved_count=8, draft_count=4, vault_count=4, exporter_grid=grid)["recommended_tier"] == "agency"
+    assert recommend_tier_fit(2500, approved_count=2000, draft_count=500, vault_count=10, exporter_grid=grid)["recommended_tier"] == "agency"
+    assert recommend_tier_fit(2501, approved_count=2000, draft_count=501, vault_count=10, exporter_grid=grid)["recommended_tier"] == "agency_scale"
+    assert recommend_tier_fit(100, approved_count=80, draft_count=20, vault_count=11, exporter_grid=grid)["recommended_tier"] == "agency_scale"
+    assert recommend_tier_fit(10000, approved_count=9000, draft_count=1000, vault_count=35, exporter_grid=grid)["recommended_tier"] == "agency_scale"
+    assert recommend_tier_fit(10001, approved_count=9000, draft_count=1001, vault_count=35, exporter_grid=grid)["recommended_tier"] == "enterprise_fleet"
+    assert recommend_tier_fit(100, approved_count=80, draft_count=20, vault_count=36, exporter_grid=grid)["recommended_tier"] == "enterprise_fleet"
 
 
 def test_export_edge_bundle_from_canonical_org_and_qsets(tmp_path: Path) -> None:
