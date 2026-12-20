@@ -18,11 +18,13 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
+from .analog_tagging import _load_json_object, _resolve_config_file
 from .situation_matrix import load_situation_axes
 
-CONFIG_DIR = Path(__file__).resolve().parent.parent.parent / "config"
-DEFAULT_GRID_PATH = CONFIG_DIR / "question_set_factory_grid.json"
-DEFAULT_FAMILIES_PATH = CONFIG_DIR / "question_set_families.json"
+_GRID_FILE = "question_set_factory_grid.json"
+_FAMILIES_FILE = "question_set_families.json"
+_GRID_ENV = "ORG_BRAIN_QSET_GRID_PATH"
+_FAMILIES_ENV = "ORG_BRAIN_QSET_FAMILIES_PATH"
 
 
 def _utc_now() -> str:
@@ -48,13 +50,17 @@ def _labelize(raw_id: str) -> str:
 
 
 def load_factory_grid(path: Path | None = None) -> dict[str, Any]:
-    target = path or DEFAULT_GRID_PATH
-    return json.loads(target.read_text(encoding="utf-8"))
+    return _load_json_object(
+        _resolve_config_file(_GRID_FILE, _GRID_ENV, path),
+        ("schema_id", "scale", "factory_defaults", "stride_primes", "analog_thresholds", "gain_weights"),
+    )
 
 
 def load_families_catalog(path: Path | None = None) -> dict[str, Any]:
-    target = path or DEFAULT_FAMILIES_PATH
-    return json.loads(target.read_text(encoding="utf-8"))
+    return _load_json_object(
+        _resolve_config_file(_FAMILIES_FILE, _FAMILIES_ENV, path),
+        ("schema_id", "question_families", "lifecycle_stages", "system_topologies"),
+    )
 
 
 def compute_universe_summary(
@@ -1149,7 +1155,7 @@ allBtn.onclick = () => {{ activeFam = "all"; syncBtns(); render(); }};
 famBar.appendChild(allBtn);
 for (const f of FAMS) {{
   const b = document.createElement("button");
-  b.textContent = f.label.split(" ")[0] + " (" + f.count.toLocaleString() + ")";
+  b.textContent = f.label.split(" ")[0].replace(/,+$/, "") + " (" + f.count.toLocaleString() + ")";
   b.dataset.fid = f.id;
   b.onclick = () => {{ activeFam = f.id; syncBtns(); render(); }};
   famBar.appendChild(b);
