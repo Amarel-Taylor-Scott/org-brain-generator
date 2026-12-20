@@ -94,6 +94,9 @@ org-brain-generator qset-pack --db ./question_sets_120k.sqlite --org-id my_org -
 org-brain-generator qset-ingest --db ./question_sets_120k.sqlite answer_event.json
 org-brain-generator qset-readiness --db ./question_sets_120k.sqlite --org-id my_org
 org-brain-generator qset-explorer --db ./question_sets_120k.sqlite --out-html ./QUESTION_SET_EXPLORER_120K.html
+org-brain-generator org-fleet-build --db ./virtual_org_fleet_1000.sqlite --count 1000
+org-brain-generator org-fleet-export-shards --db ./virtual_org_fleet_1000.sqlite --out-dir ./shards --shard-size 100
+org-brain-generator org-fleet-bench --db ./virtual_org_fleet_1000.sqlite
 ```
 
 ## Verification

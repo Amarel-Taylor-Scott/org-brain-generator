@@ -57,6 +57,12 @@ from .situation_matrix import (
     prioritize_for_business,
 )
 from .smoke_tester import run_smoke_test, write_smoke_report
+from .virtual_org_factory import (
+    build_virtual_org_fleet,
+    export_sharded_drive_packs,
+    export_virtual_drive_tree,
+    run_contention_benchmark,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -197,6 +203,24 @@ def _build_parser() -> argparse.ArgumentParser:
     p_qe.add_argument("--db", required=True, help="SQLite FTS5 catalog path.")
     p_qe.add_argument("--out-html", required=True, help="Output HTML file path.")
     p_qe.add_argument("--samples-per-family", type=int, default=None, help="Samples embedded per family.")
+
+    p_fb = sub.add_parser("org-fleet-build", help="Build a synthetic virtual-enterprise fleet SQLite FTS5 catalog.")
+    p_fb.add_argument("--db", required=True, help="Output SQLite FTS5 path.")
+    p_fb.add_argument("--count", type=int, default=None, help="Number of synthetic companies (default from grid).")
+    p_fb.add_argument("--seed", type=int, default=None, help="Optional deterministic RNG seed.")
+
+    p_ft = sub.add_parser("org-fleet-export-tree", help="Materialize one synthetic company as a browsable Drive folder tree.")
+    p_ft.add_argument("--db", required=True, help="Fleet SQLite path.")
+    p_ft.add_argument("--org-id", required=True, help="Target org_id.")
+    p_ft.add_argument("--out-dir", required=True, help="Output directory.")
+
+    p_fs = sub.add_parser("org-fleet-export-shards", help="Export all companies as compressed .tar.gz virtual-drive shards.")
+    p_fs.add_argument("--db", required=True, help="Fleet SQLite path.")
+    p_fs.add_argument("--out-dir", required=True, help="Output directory for .tar.gz shards.")
+    p_fs.add_argument("--shard-size", type=int, default=None, help="Companies per shard archive.")
+
+    p_fbn = sub.add_parser("org-fleet-bench", help="Evaluate seeded contention recall & precision across the fleet.")
+    p_fbn.add_argument("--db", required=True, help="Fleet SQLite path.")
 
     return parser
 
@@ -545,6 +569,31 @@ def main(argv: Sequence[str] | None = None) -> int:
                 ),
                 indent=indent,
             )
+            return 0
+
+        if args.command == "org-fleet-build":
+            _emit_json(
+                build_virtual_org_fleet(Path(args.db), count=args.count, seed=args.seed),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "org-fleet-export-tree":
+            _emit_json(
+                export_virtual_drive_tree(Path(args.db), org_id=args.org_id, out_dir=Path(args.out_dir)),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "org-fleet-export-shards":
+            _emit_json(
+                export_sharded_drive_packs(Path(args.db), out_dir=Path(args.out_dir), shard_size=args.shard_size),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "org-fleet-bench":
+            _emit_json(run_contention_benchmark(Path(args.db)), indent=indent)
             return 0
 
         parser.error(f"Unknown command: {args.command}")

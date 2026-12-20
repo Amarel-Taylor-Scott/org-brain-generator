@@ -37,6 +37,7 @@ org_brain_generator = ["templates/*"]
     "config/situation_matrix_grid.json",
     "config/question_set_factory_grid.json",
     "config/question_set_families.json",
+    "config/virtual_org_factory_grid.json",
 ]
 "share/org_brain_generator/examples/blueprints" = [
     "examples/blueprints/solo_local_sqlite.json",

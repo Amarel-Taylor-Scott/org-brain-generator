@@ -91,6 +91,13 @@ from .situation_matrix import (
     prioritize_for_business,
 )
 from .smoke_tester import SmokeCaseResult, SmokeReport, run_smoke_test
+from .virtual_org_factory import (
+    build_virtual_org_fleet,
+    export_sharded_drive_packs,
+    export_virtual_drive_tree,
+    load_virtual_org_grid,
+    run_contention_benchmark,
+)
 
 __version__ = "0.1.0"
 
@@ -130,6 +137,7 @@ __all__ = [
     "batch_tag_and_neighbors",
     "build_embedding_slot_plan",
     "build_question_set_catalog",
+    "build_virtual_org_fleet",
     "check_combo_compatibility",
     "collapse_echo_mentions",
     "compare_contexts",
@@ -143,6 +151,8 @@ __all__ = [
     "export_catalog_sqlite",
     "export_explorer_html",
     "export_interview_pack",
+    "export_sharded_drive_packs",
+    "export_virtual_drive_tree",
     "generate_situation_catalog",
     "generate_workspace",
     "ingest_analog_answer",
@@ -163,10 +173,12 @@ __all__ = [
     "load_question_sets",
     "load_situation_axes",
     "load_situation_grid",
+    "load_virtual_org_grid",
     "prioritize_for_business",
     "rank_candidates",
     "resolve_analog_grid_path",
     "resolve_analog_regime",
+    "run_contention_benchmark",
     "run_smoke_test",
     "score_profile",
     "score_question",

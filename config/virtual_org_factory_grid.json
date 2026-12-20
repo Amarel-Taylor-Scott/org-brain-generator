@@ -1,0 +1,203 @@
+{
+  "schema_id": "universal.virtual_org_factory_grid.v1",
+  "grid_id": "virtual_org_factory_default_grid",
+  "generation": 1,
+  "scale": {
+    "min": 0.0,
+    "max": 100.0,
+    "rounding_digits": 2,
+    "json_indent": 2
+  },
+  "fleet_defaults": {
+    "default_org_count": 1000,
+    "max_org_count": 25000,
+    "default_seed": 20261220,
+    "batch_commit_size": 250,
+    "id_digest_bytes": 6,
+    "shard_org_count": 100,
+    "showcase_export_count": 6,
+    "benchmark_max_orgs": 1000
+  },
+  "sizing_bands": [
+    {
+      "band": "micro_studio",
+      "min_employees": 6,
+      "max_employees": 14,
+      "workstations_per_employee_pct": 120,
+      "min_contradictions": 2,
+      "max_contradictions": 3
+    },
+    {
+      "band": "growth_team",
+      "min_employees": 18,
+      "max_employees": 42,
+      "workstations_per_employee_pct": 115,
+      "min_contradictions": 3,
+      "max_contradictions": 5
+    },
+    {
+      "band": "mid_market_unit",
+      "min_employees": 45,
+      "max_employees": 90,
+      "workstations_per_employee_pct": 110,
+      "min_contradictions": 4,
+      "max_contradictions": 6
+    },
+    {
+      "band": "enterprise_division",
+      "min_employees": 85,
+      "max_employees": 150,
+      "workstations_per_employee_pct": 108,
+      "min_contradictions": 5,
+      "max_contradictions": 8
+    }
+  ],
+  "thresholds": {
+    "hot_contention_min": 22.0,
+    "stale_backup_days_min": 30,
+    "backup_age_max_days": 120,
+    "tenure_max_months": 96,
+    "hash_modulus": 100,
+    "percent_base": 100,
+    "conf_high_min": 78.0,
+    "conf_high_span": 18.0,
+    "conf_low_min": 18.0,
+    "conf_low_span": 26.0,
+    "aligned_conf_base": 76.0,
+    "aligned_conf_span": 16.0,
+    "aligned_delta_max": 10.0,
+    "fresh_high_min": 72.0,
+    "fresh_high_span": 26.0,
+    "fresh_stale_min": 12.0,
+    "fresh_stale_span": 32.0,
+    "strength_min": 65.0,
+    "strength_span": 30.0
+  },
+  "name_prefixes": [
+    "Northstar", "Beacon", "Harborline", "Cinder", "Redwood", "Quarry",
+    "Alder", "Bramble", "Caldera", "Driftwood", "Equinox", "Foundry",
+    "Granite", "Holloway", "Ironwood", "Juniper", "Keystone", "Lattice",
+    "Meridian", "Nautilus", "Oakhaven", "Prism", "Quartz", "Ridgeway",
+    "Solstice", "Timberline", "Updraft", "Vector", "Westbrook", "Zenith",
+    "Aster", "Basalt", "Cobalt", "Delta", "Ember", "Fjord"
+  ],
+  "name_cores": [
+    "Systems", "Collective", "Labs", "Dynamics", "Works", "Operations",
+    "Consortium", "Instruments", "Networks", "Platforms", "Studios",
+    "Fabric", "Dispatch", "Engineering", "Analytics", "Research",
+    "Telemetry", "Foundations", "Infrastructure", "Exchange", "Grid",
+    "Workshop", "Automation", "Robotics"
+  ],
+  "name_suffixes": [
+    "Inc", "LLC", "Co", "Group", "Core", "Net", "Hub", "Unit"
+  ],
+  "regions": [
+    "us_east_pa", "us_east_ny", "us_east_ma", "us_south_tx", "us_west_ca",
+    "us_mid_il", "us_mid_oh", "us_west_wa", "eu_west_ie", "eu_cent_de",
+    "apac_sg", "ca_on"
+  ],
+  "workstation_profiles": [
+    {"os": "linux_ubuntu_lts", "kind": "engineering_laptop", "disk_gb": 1024},
+    {"os": "macos_arm64", "kind": "operator_laptop", "disk_gb": 512},
+    {"os": "windows_pro_x64", "kind": "field_workstation", "disk_gb": 512},
+    {"os": "linux_debian_headless", "kind": "build_runner_node", "disk_gb": 2048},
+    {"os": "android_managed_tablet", "kind": "edge_capture_device", "disk_gb": 256}
+  ],
+  "saas_systems": [
+    {"id": "chat_workspace", "folder": "chat_threads", "artifact": "channel_digest.json", "owner_axis": "operations"},
+    {"id": "crm_pipeline", "folder": "crm_pipeline", "artifact": "accounts_snapshot.csv", "owner_axis": "growth"},
+    {"id": "issue_tracker", "folder": "issue_tracker", "artifact": "open_issues.json", "owner_axis": "engineering"},
+    {"id": "billing_ledger", "folder": "billing_ledger", "artifact": "period_totals.csv", "owner_axis": "operations"},
+    {"id": "wiki_knowledge", "folder": "wiki_docs", "artifact": "active_sops.md", "owner_axis": "documentation"},
+    {"id": "code_repositories", "folder": "code_repos", "artifact": "repo_manifest.json", "owner_axis": "engineering"},
+    {"id": "support_desk", "folder": "support_tickets", "artifact": "ticket_queue.csv", "owner_axis": "support"},
+    {"id": "email_archive", "folder": "email_dumps", "artifact": "thread_index.json", "owner_axis": "communications"},
+    {"id": "analytics_bi", "folder": "bi_metrics", "artifact": "kpi_export.json", "owner_axis": "measurement"},
+    {"id": "people_directory", "folder": "hr_roster", "artifact": "org_chart_export.csv", "owner_axis": "governance"}
+  ],
+  "system_dumps": [
+    {"id": "db_schema_snapshot", "filename": "db_schema_snapshot.json"},
+    {"id": "queue_depth_dump", "filename": "queue_depth_dump.csv"},
+    {"id": "audit_log_sample", "filename": "audit_log_sample.jsonl"},
+    {"id": "incident_timeline", "filename": "incident_timeline.md"}
+  ],
+  "virtual_drives": [
+    "shared_drive",
+    "exec_drive",
+    "archive_dump"
+  ],
+  "contradiction_templates": [
+    {
+      "code": "metric_ledger_drift",
+      "source_a": "crm_pipeline",
+      "source_b": "billing_ledger",
+      "summary": "Forecasted recurring total in crm_pipeline diverges materially from reconciled billing_ledger export.",
+      "family_id": "measurement_and_falsifier"
+    },
+    {
+      "code": "stale_sop_vs_runbook",
+      "source_a": "wiki_knowledge",
+      "source_b": "issue_tracker",
+      "summary": "Archived wiki recovery procedure omits migration steps actively enforced in issue_tracker.",
+      "family_id": "epistemic_baseline"
+    },
+    {
+      "code": "rollback_readiness_split",
+      "source_a": "people_directory",
+      "source_b": "incident_timeline",
+      "summary": "Leadership rates rollback readiness high while recent staging drill shows partial restore failures.",
+      "family_id": "constraint_and_reversibility"
+    },
+    {
+      "code": "orphaned_workstation_backup",
+      "source_a": "workstation_registry",
+      "source_b": "audit_log_sample",
+      "summary": "Active operator workstation holds unbacked local exports exceeding retention staleness threshold.",
+      "family_id": "dependency_and_blast_radius"
+    },
+    {
+      "code": "owner_handoff_gap",
+      "source_a": "chat_workspace",
+      "source_b": "support_desk",
+      "summary": "Escalated support queue items stall between two roles citing conflicting approval authority.",
+      "family_id": "execution_and_owner_clarity"
+    },
+    {
+      "code": "vendor_policy_mismatch",
+      "source_a": "email_archive",
+      "source_b": "code_repositories",
+      "summary": "Updated third-party terms notice in email_archive is not yet reflected in repository boundary checks.",
+      "family_id": "external_and_compliance_shift"
+    },
+    {
+      "code": "incentive_report_smoothing",
+      "source_a": "analytics_bi",
+      "source_b": "queue_depth_dump",
+      "summary": "Headline dashboard appears green while raw queue_depth_dump shows growing retry backlog.",
+      "family_id": "incentive_and_conflict"
+    },
+    {
+      "code": "unlogged_repeat_incident",
+      "source_a": "incident_timeline",
+      "source_b": "wiki_knowledge",
+      "summary": "Recurring operational defect reappeared without closing prior belief row in institutional memory.",
+      "family_id": "adaptation_and_learning_loop"
+    }
+  ],
+  "first_names": [
+    "Elena", "Marcus", "Priya", "Devon", "Hannah", "Caleb", "Nadia", "Owen",
+    "Mei", "Tariq", "Rosa", "Liam", "Sora", "Victor", "Kira", "Jonas",
+    "Amara", "Felix", "Tessa", "Arjun", "Claire", "Mateo", "Ingrid", "Dante"
+  ],
+  "last_names": [
+    "Vargas", "Brooks", "Nair", "Cho", "Patel", "Mercer", "Sato", "Haddad",
+    "Kowalski", "Okafor", "Reyes", "Lindqvist", "Ibrahim", "Chen", "Morales", "Quinn",
+    "Alvarez", "Novak", "Takahashi", "Bennett", "Singh", "Keller", "Silva", "Park"
+  ],
+  "sqlite_build_pragmas": {
+    "journal_mode": "OFF",
+    "synchronous": "OFF",
+    "temp_store": "MEMORY",
+    "cache_size": -64000
+  }
+}
