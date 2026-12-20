@@ -1,0 +1,82 @@
+{
+  "schema_id": "universal.org_brain_blueprint.v1",
+  "brain_id": "zero_llm_airgapped_catalog",
+  "version": "0.1.0",
+  "preset_kind": "zero_llm_airgapped_catalog",
+  "description": "Air-gapped deterministic catalog Org Brain with zero LLM inference, zero outbound network slots, local SQLite FTS5 lexical recall, SCD2 revision history, cycle-safe graph traversal, and fail-closed secret firewall.",
+  "storage": {
+    "backend": "sqlite_fts5_local",
+    "vector_index": false,
+    "object_store": false,
+    "kv_cache": false,
+    "task_queue": false,
+    "db_port": 5432,
+    "vector_dimensions": 384,
+    "backup_retention_days": 30,
+    "queue_batch_size": 10
+  },
+  "namespaces": [
+    {
+      "name": "tenant_alpha",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Primary air-gapped local catalog partition."
+    },
+    {
+      "name": "tenant_beta",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Secondary air-gapped local catalog partition."
+    },
+    {
+      "name": "commons",
+      "role": "commons",
+      "read_only": true,
+      "description": "Shared read-only offline reference catalog partition."
+    }
+  ],
+  "graph": {
+    "enabled": true,
+    "backend": "sqlite_recursive_cte",
+    "default_hops": 3,
+    "max_hops": 6,
+    "cycle_safe": true
+  },
+  "temporal": {
+    "scd2_enabled": true,
+    "bitemporal_enabled": false,
+    "verification_tables_enabled": false,
+    "default_effective_from": "2026-12-01T00:00:00Z"
+  },
+  "sync": {
+    "crdt_enabled": true,
+    "strategy": "lamport_append_only",
+    "queue_backend": "inline_sync",
+    "writers": ["airgap_writer_one", "airgap_writer_two"]
+  },
+  "security": {
+    "secret_firewall": true,
+    "tenant_isolation_mode": "strict_where_clause",
+    "handshake_and_auth": "none_loopback",
+    "api_key_slots": [],
+    "allow_commons_fallback": true
+  },
+  "embedding_slot": {
+    "mode": "none",
+    "backend": "deterministic_lexical_only",
+    "provider_env_slot": "EMBEDDING_API_KEY",
+    "endpoint_env_slot": "EMBEDDING_API_ENDPOINT",
+    "local_inference_fallback": false
+  },
+  "inference": {
+    "provider": "deterministic_zero_llm",
+    "api_key_env_slot": "INFERENCE_API_KEY",
+    "endpoint_env_slot": "INFERENCE_API_ENDPOINT",
+    "fallback_on_missing_token": "deterministic_zero_llm",
+    "local_inference_fallback": false
+  },
+  "synonyms": {
+    "calibration": ["tuning", "alignment"],
+    "verification": ["attestation", "validation"]
+  }
+}

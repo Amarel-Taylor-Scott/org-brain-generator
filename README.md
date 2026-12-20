@@ -1,0 +1,79 @@
+# org-brain-generator
+
+Pure-stdlib, MIT-licensed, domain-agnostic Python package that turns a single declarative blueprint JSON (`universal.org_brain_blueprint.v1`) into a complete, self-contained Org Brain workspace across 6 composable architecture axes (from full-local air-gapped SQLite to edge-serverless to sovereign self-hosted), plus an executable 6-case adversarial smoke-test harness.
+
+## Guarantees
+
+- Pure Python 3.10+ standard library only: zero third-party dependencies, zero local model daemon calls, zero loopback inference endpoint fallbacks, and zero network calls.
+- Configuration Settings Grid (`config/generator_grid.json`) governs all numeric limits, default ports, chunk sizes, TTLs, retry counts, namespace limits, vector dimensions, composable axis rules, presets, and SHA-256 banned-token digests (`ORG_BRAIN_GEN_GRID_PATH` override supported).
+- Three validated grid regimes: `default`, `strict_enterprise`, and `minimal_local`.
+- Six static conformance gates (`ZeroHardcodedValuesAstGate`, `DomainAgnosticNamingGate`, `ZeroEmDashGate`, `AbsoluteHomePathGate`, `StdlibOnlyImportGate`, and `SecretFirewallGate`).
+- Emits `plugin_manifest.json` (`universal.plugin_manifest.v1`), `handshake_contract.json`, and `PROVIDER_ADAPTERS.md` (env-var slot names only, zero values, cloud-first routing with deterministic zero-LLM fallback).
+
+## Composable Architecture Axes
+
+| Axis | Supported Choices |
+| --- | --- |
+| `storage_backend` | `sqlite_fts5_local`, `edge_sql_object_kv`, `postgres_pgvector`, `libsql_turso`, `qdrant_plus_sql` |
+| `graph_backend` | `sqlite_recursive_cte`, `edge_sql_recursive_cte`, `postgres_recursive_cte`, `embedded_property_graph`, `external_graph_db` |
+| `embedding_backend` | `deterministic_lexical_only`, `edge_managed_embed`, `cloud_api_embed`, `managed_cloud_bedrock_slot`, `precomputed_vector_import` |
+| `inference_provider` | `deterministic_zero_llm`, `edge_managed_ai`, `cloud_frontier_api_slot`, `cloud_managed_bedrock_slot`, `openai_compat_https_slot` |
+| `queue_backend` | `inline_sync`, `sqlite_poll_queue`, `edge_async_queue_dlq`, `external_broker_slot` |
+| `handshake_and_auth` | `none_loopback`, `scoped_api_key_slots`, `tenant_handshake_v1` |
+
+## Built-In Presets (7)
+
+| Preset | Storage | Inference | Auth |
+| --- | --- | --- | --- |
+| `solo_local_sqlite` | `sqlite_fts5_local` | `deterministic_zero_llm` | `none_loopback` |
+| `edge_serverless_stack` | `edge_sql_object_kv` | `edge_managed_ai` | `tenant_handshake_v1` |
+| `self_hosted_sovereign` | `postgres_pgvector` | `openai_compat_https_slot` | `scoped_api_key_slots` |
+| `multi_tenant_agency_fleet` | `libsql_turso` | `cloud_managed_bedrock_slot` | `tenant_handshake_v1` |
+| `research_verification_brain` | `qdrant_plus_sql` | `cloud_frontier_api_slot` | `scoped_api_key_slots` |
+| `hybrid_local_plus_edge_sync` | `edge_sql_object_kv` | `edge_managed_ai` | `tenant_handshake_v1` |
+| `zero_llm_airgapped_catalog` | `sqlite_fts5_local` | `deterministic_zero_llm` | `none_loopback` |
+
+## CLI Usage
+
+```bash
+# List all 7 built-in preset blueprints and regime compatibility
+org-brain-generator list-presets --regime default
+
+# Explore composable axes plus valid and rejected sample combinations
+org-brain-generator matrix-combos --regime default
+
+# Validate a declarative blueprint JSON file
+org-brain-generator validate-blueprint examples/blueprints/solo_local_sqlite.json --regime default
+
+# Generate a runnable workspace with optional mix-and-match axis overrides
+org-brain-generator generate --preset edge_serverless_stack --out-dir ./out-edge --regime default
+org-brain-generator generate --preset solo_local_sqlite --out-dir ./out-mix --storage postgres_pgvector --graph postgres_recursive_cte --embedding cloud_api_embed --inference cloud_frontier_api_slot --queue external_broker_slot --auth scoped_api_key_slots
+
+# Execute all 6 adversarial smoke tests against any generated workspace
+org-brain-generator smoke-test ./out-edge --out ./out-edge-smoke.json
+
+# Inspect active grid parameters, constraints, and ledger state
+org-brain-generator grid-status --regime strict_enterprise
+```
+
+## Adversarial Smoke Suite
+
+Running `org-brain-generator smoke-test <generated_dir>` executes the generated `brain_runtime.py` against a temporary SQLite database and verifies:
+
+1. Multi-namespace ingest and lexical FTS5 recall (exact phrase, prefix wildcard, and bidirectional synonym expansion).
+2. Cross-tenant isolation leak check (unique sentinel in `tenant_beta` yields `0` hits from `tenant_alpha`), read-only `commons` write denial, and shared `commons` read visibility.
+3. Secret firewall fail-closed rejection of a dynamically assembled synthetic token pattern.
+4. SCD2 history revision closing the prior active row (`is_current=0`, `effective_to` populated) while leaving `2` total rows.
+5. Multi-hop recursive CTE graph traversal (`A -> B -> C` in `2` hops) with cycle safety (`A -> B -> A` terminates cleanly).
+6. CRDT Lamport multi-writer monotonicity and order-independent deterministic merge with zero lost events.
+
+## Verification
+
+```bash
+PYTHONPATH=src python3 -m pytest -q
+skill-meta-linter lint . --regime strict
+```
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

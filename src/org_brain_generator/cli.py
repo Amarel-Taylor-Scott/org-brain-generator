@@ -1,0 +1,151 @@
+"""Command-line interface for org-brain-generator."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Sequence
+
+from .blueprint import (
+    BlueprintValidationError,
+    apply_blueprint_overrides,
+    list_matrix_combos,
+    list_presets,
+    load_blueprint,
+    load_preset_raw,
+    validate_blueprint,
+)
+from .generator import generate_workspace
+from .grid_runtime import GridValidationError, load_config, load_grid
+from .smoke_tester import run_smoke_test, write_smoke_report
+
+
+def _emit_json(payload: object, indent: int) -> None:
+    print(json.dumps(payload, indent=indent))
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="org-brain-generator",
+        description="Generate self-contained, tenant-isolated Org Brain workspaces from declarative blueprints.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_list = sub.add_parser("list-presets", help="List built-in preset blueprints.")
+    p_list.add_argument("--regime", default=None, help="Grid regime override.")
+
+    p_matrix = sub.add_parser(
+        "matrix-combos",
+        help="List composable stack axes plus sample valid and rejected combinations.",
+    )
+    p_matrix.add_argument("--regime", default=None, help="Grid regime override.")
+    p_matrix.add_argument("--limit", type=int, default=None, help="Max sample entries per bucket.")
+
+    p_val = sub.add_parser("validate-blueprint", help="Validate a blueprint JSON file.")
+    p_val.add_argument("blueprint", help="Path to blueprint JSON file.")
+    p_val.add_argument("--regime", default=None, help="Grid regime override.")
+
+    p_gen = sub.add_parser("generate", help="Generate a runnable Org Brain workspace.")
+    src_group = p_gen.add_mutually_exclusive_group(required=True)
+    src_group.add_argument("--preset", help="Built-in preset name.")
+    src_group.add_argument("--blueprint", help="Path to declarative blueprint JSON file.")
+    p_gen.add_argument("--out-dir", required=True, help="Output directory for generated workspace.")
+    p_gen.add_argument("--regime", default=None, help="Grid regime override.")
+    p_gen.add_argument("--storage", default=None, help="Override storage_backend axis.")
+    p_gen.add_argument("--graph", default=None, help="Override graph_backend axis.")
+    p_gen.add_argument("--embedding", default=None, help="Override embedding_backend axis.")
+    p_gen.add_argument("--inference", default=None, help="Override inference_provider axis.")
+    p_gen.add_argument("--queue", default=None, help="Override queue_backend axis.")
+    p_gen.add_argument("--auth", default=None, help="Override handshake_and_auth axis.")
+
+    p_smoke = sub.add_parser("smoke-test", help="Run adversarial smoke tests on a generated directory.")
+    p_smoke.add_argument("generated_dir", help="Path to generated workspace directory.")
+    p_smoke.add_argument("--out", default=None, help="Optional JSON report output path.")
+    p_smoke.add_argument("--regime", default=None, help="Grid regime override.")
+
+    p_grid = sub.add_parser("grid-status", help="Inspect active configuration settings grid.")
+    p_grid.add_argument("--regime", default=None, help="Grid regime override.")
+
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
+        grid = load_grid()
+        indent = int(grid.const("json_indent"))
+
+        if args.command == "list-presets":
+            cfg = grid.resolve_regime(args.regime)
+            _emit_json({"regime": cfg.regime, "presets": list_presets(cfg=cfg)}, indent=indent)
+            return 0
+
+        if args.command == "matrix-combos":
+            cfg = grid.resolve_regime(args.regime)
+            _emit_json(list_matrix_combos(cfg=cfg, limit=args.limit), indent=indent)
+            return 0
+
+        if args.command == "validate-blueprint":
+            cfg = grid.resolve_regime(args.regime)
+            bp = load_blueprint(args.blueprint, cfg=cfg)
+            _emit_json(
+                {
+                    "valid": True,
+                    "regime": cfg.regime,
+                    "brain_id": bp.brain_id,
+                    "schema_id": bp.schema_id,
+                    "composable_axes": bp.composable_axes(),
+                    "namespaces": [ns.name for ns in bp.namespaces],
+                },
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "generate":
+            cfg = grid.resolve_regime(args.regime)
+            raw = (
+                load_preset_raw(args.preset, cfg=cfg)
+                if args.preset
+                else json.loads(Path(args.blueprint).read_text(encoding="utf-8"))
+            )
+            overridden = apply_blueprint_overrides(
+                raw,
+                storage_backend=args.storage,
+                graph_backend=args.graph,
+                embedding_backend=args.embedding,
+                inference_provider=args.inference,
+                queue_backend=args.queue,
+                handshake_and_auth=args.auth,
+                cfg=cfg,
+            )
+            bp = validate_blueprint(overridden, cfg=cfg)
+            workspace = generate_workspace(bp, args.out_dir, cfg=cfg)
+            _emit_json({"ok": True, "workspace": workspace.to_dict()}, indent=indent)
+            return 0
+
+        if args.command == "smoke-test":
+            cfg = load_config(regime=args.regime)
+            report = run_smoke_test(args.generated_dir, cfg=cfg)
+            if args.out:
+                write_smoke_report(report, Path(args.out), indent=indent)
+            _emit_json(report.to_dict(), indent=indent)
+            return 0 if report.passed else 1
+
+        if args.command == "grid-status":
+            _emit_json(grid.summary(args.regime), indent=indent)
+            return 0
+
+        parser.error(f"Unknown command: {args.command}")
+        return 1
+    except (
+        BlueprintValidationError,
+        GridValidationError,
+        FileNotFoundError,
+        json.JSONDecodeError,
+        ValueError,
+    ) as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}), file=sys.stderr)
+        return 1

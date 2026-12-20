@@ -1,0 +1,86 @@
+{
+  "schema_id": "universal.org_brain_blueprint.v1",
+  "brain_id": "research_verification_brain",
+  "version": "0.1.0",
+  "preset_kind": "research_verification_brain",
+  "description": "Verification-grade Org Brain blueprint combining qdrant plus SQL storage, embedded property graph, precomputed vector import, bitemporal claim tracking, source lineage, cannot-link constraints, and factual discrepancy SQL.",
+  "storage": {
+    "backend": "qdrant_plus_sql",
+    "vector_index": true,
+    "object_store": true,
+    "kv_cache": false,
+    "task_queue": false,
+    "db_port": 5432,
+    "vector_dimensions": 768,
+    "backup_retention_days": 90,
+    "queue_batch_size": 10
+  },
+  "namespaces": [
+    {
+      "name": "tenant_alpha",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Primary isolated verification workspace partition."
+    },
+    {
+      "name": "tenant_beta",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Independent secondary verification workspace partition."
+    },
+    {
+      "name": "commons",
+      "role": "commons",
+      "read_only": true,
+      "description": "Shared read-only primary source reference partition."
+    }
+  ],
+  "graph": {
+    "enabled": true,
+    "backend": "embedded_property_graph",
+    "default_hops": 2,
+    "max_hops": 4,
+    "cycle_safe": true
+  },
+  "temporal": {
+    "scd2_enabled": true,
+    "bitemporal_enabled": true,
+    "verification_tables_enabled": true,
+    "default_effective_from": "2026-12-01T00:00:00Z"
+  },
+  "sync": {
+    "crdt_enabled": true,
+    "strategy": "lamport_append_only",
+    "queue_backend": "inline_sync",
+    "writers": ["writer_node_one", "writer_node_two"]
+  },
+  "security": {
+    "secret_firewall": true,
+    "tenant_isolation_mode": "strict_where_clause",
+    "handshake_and_auth": "scoped_api_key_slots",
+    "api_key_slots": [
+      "VERIFICATION_SIGNER_KEY",
+      "QDRANT_API_KEY",
+      "INFERENCE_API_KEY"
+    ],
+    "allow_commons_fallback": true
+  },
+  "embedding_slot": {
+    "mode": "precomputed_import",
+    "backend": "precomputed_vector_import",
+    "provider_env_slot": "PRECOMPUTED_VECTOR_MANIFEST_PATH",
+    "endpoint_env_slot": "QDRANT_ENDPOINT_URL",
+    "local_inference_fallback": false
+  },
+  "inference": {
+    "provider": "cloud_frontier_api_slot",
+    "api_key_env_slot": "INFERENCE_API_KEY",
+    "endpoint_env_slot": "INFERENCE_API_ENDPOINT",
+    "fallback_on_missing_token": "deterministic_zero_llm",
+    "local_inference_fallback": false
+  },
+  "synonyms": {
+    "calibration": ["tuning", "alignment"],
+    "verification": ["attestation", "validation"]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_id": "universal.org_brain_blueprint.v1",
+  "brain_id": "multi_tenant_agency_fleet",
+  "version": "0.1.0",
+  "preset_kind": "multi_tenant_agency_fleet",
+  "description": "Multi-tenant fleet Org Brain blueprint using libsql replica partitions, read-only commons, CRDT Lamport multi-writer append-only event log, tenant handshake v1 contract, and managed cloud Bedrock slots.",
+  "storage": {
+    "backend": "libsql_turso",
+    "vector_index": true,
+    "object_store": true,
+    "kv_cache": true,
+    "task_queue": true,
+    "db_port": 5432,
+    "vector_dimensions": 768,
+    "backup_retention_days": 60,
+    "queue_batch_size": 25
+  },
+  "namespaces": [
+    {
+      "name": "tenant_alpha",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Isolated fleet partition assigned to tenant alpha."
+    },
+    {
+      "name": "tenant_beta",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Isolated fleet partition assigned to tenant beta."
+    },
+    {
+      "name": "tenant_gamma",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Additional isolated fleet partition assigned to tenant gamma."
+    },
+    {
+      "name": "commons",
+      "role": "commons",
+      "read_only": true,
+      "description": "Shared read-only commons partition distributed across the tenant fleet."
+    }
+  ],
+  "graph": {
+    "enabled": true,
+    "backend": "sqlite_recursive_cte",
+    "default_hops": 3,
+    "max_hops": 6,
+    "cycle_safe": true
+  },
+  "temporal": {
+    "scd2_enabled": true,
+    "bitemporal_enabled": false,
+    "verification_tables_enabled": false,
+    "default_effective_from": "2026-12-01T00:00:00Z"
+  },
+  "sync": {
+    "crdt_enabled": true,
+    "strategy": "lamport_append_only",
+    "queue_backend": "sqlite_poll_queue",
+    "writers": ["writer_node_one", "writer_node_two", "writer_node_three"]
+  },
+  "security": {
+    "secret_firewall": true,
+    "tenant_isolation_mode": "strict_where_clause",
+    "handshake_and_auth": "tenant_handshake_v1",
+    "api_key_slots": [
+      "TENANT_ALPHA_API_KEY",
+      "TENANT_BETA_API_KEY",
+      "TENANT_GAMMA_API_KEY",
+      "COMMONS_PUBLISHER_KEY",
+      "HANDSHAKE_SIGNING_SECRET",
+      "LIBSQL_AUTH_TOKEN"
+    ],
+    "allow_commons_fallback": true
+  },
+  "embedding_slot": {
+    "mode": "cloud_api_slot",
+    "backend": "managed_cloud_bedrock_slot",
+    "provider_env_slot": "AWS_ACCESS_KEY_ID",
+    "endpoint_env_slot": "CLOUD_EMBED_MODEL_ID",
+    "local_inference_fallback": false
+  },
+  "inference": {
+    "provider": "cloud_managed_bedrock_slot",
+    "api_key_env_slot": "AWS_ACCESS_KEY_ID",
+    "endpoint_env_slot": "CLOUD_INFERENCE_MODEL_ID",
+    "fallback_on_missing_token": "deterministic_zero_llm",
+    "local_inference_fallback": false
+  },
+  "synonyms": {
+    "calibration": ["tuning", "alignment"],
+    "verification": ["attestation", "validation"]
+  }
+}

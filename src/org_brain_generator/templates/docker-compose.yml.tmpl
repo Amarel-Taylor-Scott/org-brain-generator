@@ -1,0 +1,41 @@
+# Self-hosted sovereign stack template for __BRAIN_ID__.
+# Environment-variable references only; zero inline credentials.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-__DB_PORT__}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: __RETRY_COUNT__
+
+  brain_api:
+    image: python:3.12-slim
+    restart: unless-stopped
+    working_dir: /app
+    command: ["python3", "brain_runtime.py", "health"]
+    environment:
+      BRAIN_ID: "__BRAIN_ID__"
+      DATABASE_URL: ${DATABASE_URL}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY}
+      EMBEDDING_API_ENDPOINT: ${EMBEDDING_API_ENDPOINT}
+      LOCAL_INFERENCE_FALLBACK: "false"
+    volumes:
+      - ./:/app:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pg_data:

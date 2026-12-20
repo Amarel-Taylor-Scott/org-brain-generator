@@ -1,0 +1,89 @@
+{
+  "schema_id": "universal.org_brain_blueprint.v1",
+  "brain_id": "self_hosted_sovereign",
+  "version": "0.1.0",
+  "preset_kind": "self_hosted_sovereign",
+  "description": "Self-hosted sovereign Org Brain blueprint targeting Postgres with pgvector, RLS tenant policies, env-var-only docker-compose orchestration, external broker slot, and HTTPS inference slot.",
+  "storage": {
+    "backend": "postgres_pgvector",
+    "vector_index": true,
+    "object_store": true,
+    "kv_cache": true,
+    "task_queue": true,
+    "db_port": 5432,
+    "vector_dimensions": 1024,
+    "backup_retention_days": 90,
+    "queue_batch_size": 20
+  },
+  "namespaces": [
+    {
+      "name": "tenant_alpha",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Isolated tenant partition guarded by row-level security policy."
+    },
+    {
+      "name": "tenant_beta",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Secondary tenant partition guarded by row-level security policy."
+    },
+    {
+      "name": "commons",
+      "role": "commons",
+      "read_only": true,
+      "description": "Shared read-only reference partition visible across tenant sessions."
+    }
+  ],
+  "graph": {
+    "enabled": true,
+    "backend": "postgres_recursive_cte",
+    "default_hops": 3,
+    "max_hops": 6,
+    "cycle_safe": true
+  },
+  "temporal": {
+    "scd2_enabled": true,
+    "bitemporal_enabled": false,
+    "verification_tables_enabled": false,
+    "default_effective_from": "2026-12-01T00:00:00Z"
+  },
+  "sync": {
+    "crdt_enabled": true,
+    "strategy": "lamport_append_only",
+    "queue_backend": "external_broker_slot",
+    "writers": ["writer_node_one", "writer_node_two"]
+  },
+  "security": {
+    "secret_firewall": true,
+    "tenant_isolation_mode": "row_level_security",
+    "handshake_and_auth": "scoped_api_key_slots",
+    "api_key_slots": [
+      "POSTGRES_DB",
+      "POSTGRES_USER",
+      "POSTGRES_PASSWORD",
+      "BROKER_AUTH_TOKEN",
+      "EMBEDDING_API_KEY",
+      "OPENAI_COMPAT_API_KEY"
+    ],
+    "allow_commons_fallback": true
+  },
+  "embedding_slot": {
+    "mode": "cloud_api_slot",
+    "backend": "cloud_api_embed",
+    "provider_env_slot": "EMBEDDING_API_KEY",
+    "endpoint_env_slot": "EMBEDDING_API_ENDPOINT",
+    "local_inference_fallback": false
+  },
+  "inference": {
+    "provider": "openai_compat_https_slot",
+    "api_key_env_slot": "OPENAI_COMPAT_API_KEY",
+    "endpoint_env_slot": "OPENAI_COMPAT_BASE_URL",
+    "fallback_on_missing_token": "deterministic_zero_llm",
+    "local_inference_fallback": false
+  },
+  "synonyms": {
+    "calibration": ["tuning", "alignment"],
+    "verification": ["attestation", "validation"]
+  }
+}

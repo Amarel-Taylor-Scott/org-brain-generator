@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "org-brain-generator"
+version = "0.1.0"
+description = "Pure-stdlib, domain-agnostic generator that builds self-contained Org Brain workspaces from declarative blueprints with executable multi-tenant isolation and adversarial smoke tests."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Taylor Amarel" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Database",
+]
+
+[project.scripts]
+org-brain-generator = "org_brain_generator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+org_brain_generator = ["templates/*"]
+
+[tool.setuptools.data-files]
+"share/org_brain_generator/config" = [
+    "config/generator_grid.json",
+]
+"share/org_brain_generator/examples/blueprints" = [
+    "examples/blueprints/solo_local_sqlite.json",
+    "examples/blueprints/edge_serverless_stack.json",
+    "examples/blueprints/self_hosted_sovereign.json",
+    "examples/blueprints/multi_tenant_agency_fleet.json",
+    "examples/blueprints/research_verification_brain.json",
+    "examples/blueprints/hybrid_local_plus_edge_sync.json",
+    "examples/blueprints/zero_llm_airgapped_catalog.json",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

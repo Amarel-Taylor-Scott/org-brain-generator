@@ -1,0 +1,87 @@
+{
+  "schema_id": "universal.org_brain_blueprint.v1",
+  "brain_id": "edge_serverless_stack",
+  "version": "0.1.0",
+  "preset_kind": "edge_serverless_stack",
+  "description": "Edge serverless Org Brain blueprint with edge SQL, object store landing layout, KV flag map, async queue DLQ, edge managed embeddings and AI slots, and Worker MCP router template.",
+  "storage": {
+    "backend": "edge_sql_object_kv",
+    "vector_index": true,
+    "object_store": true,
+    "kv_cache": true,
+    "task_queue": true,
+    "db_port": 5432,
+    "vector_dimensions": 768,
+    "backup_retention_days": 30,
+    "queue_batch_size": 25
+  },
+  "namespaces": [
+    {
+      "name": "tenant_alpha",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Primary isolated tenant partition routed by authenticated edge header."
+    },
+    {
+      "name": "tenant_beta",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Secondary isolated tenant partition with separate vector index prefix."
+    },
+    {
+      "name": "commons",
+      "role": "commons",
+      "read_only": true,
+      "description": "Shared read-only commons partition accessible across edge tenant queries."
+    }
+  ],
+  "graph": {
+    "enabled": true,
+    "backend": "edge_sql_recursive_cte",
+    "default_hops": 3,
+    "max_hops": 6,
+    "cycle_safe": true
+  },
+  "temporal": {
+    "scd2_enabled": true,
+    "bitemporal_enabled": false,
+    "verification_tables_enabled": false,
+    "default_effective_from": "2026-12-01T00:00:00Z"
+  },
+  "sync": {
+    "crdt_enabled": true,
+    "strategy": "lamport_append_only",
+    "queue_backend": "edge_async_queue_dlq",
+    "writers": ["writer_node_one", "writer_node_two"]
+  },
+  "security": {
+    "secret_firewall": true,
+    "tenant_isolation_mode": "strict_where_clause",
+    "handshake_and_auth": "tenant_handshake_v1",
+    "api_key_slots": [
+      "EDGE_MCP_AUTH_TOKEN",
+      "HANDSHAKE_SIGNING_SECRET",
+      "EMBEDDING_API_KEY",
+      "QUEUE_SIGNING_SECRET"
+    ],
+    "allow_commons_fallback": true
+  },
+  "embedding_slot": {
+    "mode": "cloud_api_slot",
+    "backend": "edge_managed_embed",
+    "provider_env_slot": "EDGE_EMBED_BINDING_TOKEN",
+    "endpoint_env_slot": "EMBEDDING_API_ENDPOINT",
+    "local_inference_fallback": false
+  },
+  "inference": {
+    "provider": "edge_managed_ai",
+    "api_key_env_slot": "EDGE_AI_BINDING_TOKEN",
+    "endpoint_env_slot": "INFERENCE_API_ENDPOINT",
+    "fallback_on_missing_token": "deterministic_zero_llm",
+    "local_inference_fallback": false
+  },
+  "synonyms": {
+    "calibration": ["tuning", "alignment"],
+    "verification": ["attestation", "validation"]
+  }
+}

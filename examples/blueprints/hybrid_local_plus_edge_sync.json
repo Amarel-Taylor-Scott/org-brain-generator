@@ -1,0 +1,86 @@
+{
+  "schema_id": "universal.org_brain_blueprint.v1",
+  "brain_id": "hybrid_local_plus_edge_sync",
+  "version": "0.1.0",
+  "preset_kind": "hybrid_local_plus_edge_sync",
+  "description": "Hybrid Org Brain combining local SQLite mirror ergonomics with edge SQL object and KV distribution, CRDT Lamport async queue sync, tenant handshake v1 contract, and cloud-first edge AI routing with deterministic fallback.",
+  "storage": {
+    "backend": "edge_sql_object_kv",
+    "vector_index": true,
+    "object_store": true,
+    "kv_cache": true,
+    "task_queue": true,
+    "db_port": 5432,
+    "vector_dimensions": 768,
+    "backup_retention_days": 60,
+    "queue_batch_size": 20
+  },
+  "namespaces": [
+    {
+      "name": "tenant_alpha",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Primary tenant partition synchronized between local mirror and edge hub."
+    },
+    {
+      "name": "tenant_beta",
+      "role": "tenant",
+      "read_only": false,
+      "description": "Secondary isolated tenant partition synchronized independently."
+    },
+    {
+      "name": "commons",
+      "role": "commons",
+      "read_only": true,
+      "description": "Shared read-only reference partition replicated from hub to local mirrors."
+    }
+  ],
+  "graph": {
+    "enabled": true,
+    "backend": "sqlite_recursive_cte",
+    "default_hops": 2,
+    "max_hops": 4,
+    "cycle_safe": true
+  },
+  "temporal": {
+    "scd2_enabled": true,
+    "bitemporal_enabled": false,
+    "verification_tables_enabled": false,
+    "default_effective_from": "2026-12-01T00:00:00Z"
+  },
+  "sync": {
+    "crdt_enabled": true,
+    "strategy": "lamport_append_only",
+    "queue_backend": "edge_async_queue_dlq",
+    "writers": ["local_mirror_one", "edge_hub_primary"]
+  },
+  "security": {
+    "secret_firewall": true,
+    "tenant_isolation_mode": "strict_where_clause",
+    "handshake_and_auth": "tenant_handshake_v1",
+    "api_key_slots": [
+      "EDGE_MCP_AUTH_TOKEN",
+      "HANDSHAKE_SIGNING_SECRET",
+      "QUEUE_SIGNING_SECRET"
+    ],
+    "allow_commons_fallback": true
+  },
+  "embedding_slot": {
+    "mode": "cloud_api_slot",
+    "backend": "edge_managed_embed",
+    "provider_env_slot": "EDGE_EMBED_BINDING_TOKEN",
+    "endpoint_env_slot": "EMBEDDING_API_ENDPOINT",
+    "local_inference_fallback": false
+  },
+  "inference": {
+    "provider": "edge_managed_ai",
+    "api_key_env_slot": "EDGE_AI_BINDING_TOKEN",
+    "endpoint_env_slot": "INFERENCE_API_ENDPOINT",
+    "fallback_on_missing_token": "deterministic_zero_llm",
+    "local_inference_fallback": false
+  },
+  "synonyms": {
+    "calibration": ["tuning", "alignment"],
+    "verification": ["attestation", "validation"]
+  }
+}

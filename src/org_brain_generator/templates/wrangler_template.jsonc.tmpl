@@ -1,0 +1,50 @@
+{
+  "$comment": "Template configuration only. Replace placeholder identifiers before deployment. Never place secrets in this file.",
+  "name": "__BRAIN_ID__",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "account_id": "<EDGE_ACCOUNT_ID>",
+  "vars": {
+    "BRAIN_ID": "__BRAIN_ID__",
+    "LOCAL_INFERENCE_FALLBACK": "false",
+    "DEFAULT_TTL_SECONDS": "__DEFAULT_TTL_SECONDS__",
+    "QUEUE_BATCH_SIZE": "__QUEUE_BATCH_SIZE__"
+  },
+  "edge_sql_bindings": [
+    {
+      "binding": "EDGE_DB",
+      "database_name": "__BRAIN_ID__-sql",
+      "database_id": "<EDGE_SQL_DATABASE_ID>",
+      "schema_file": "schema.sql"
+    }
+  ],
+  "vector_index_bindings": [
+    {
+      "binding": "VECTOR_INDEX",
+      "index_name": "__BRAIN_ID__-vectors",
+      "dimensions": __VECTOR_DIMENSIONS__,
+      "namespace_prefix_isolation": true
+    }
+  ],
+  "object_store_bindings": [
+    {
+      "binding": "OBJECT_STORE",
+      "bucket_name": "__BRAIN_ID__-landing"
+    }
+  ],
+  "kv_cache_bindings": [
+    {
+      "binding": "KV_FLAGS",
+      "namespace_id": "<KV_CACHE_NAMESPACE_ID>"
+    }
+  ],
+  "task_queue_bindings": [
+    {
+      "binding": "INGEST_QUEUE",
+      "queue_name": "__BRAIN_ID__-ingest",
+      "max_batch_size": __QUEUE_BATCH_SIZE__,
+      "max_retries": __RETRY_COUNT__
+    }
+  ],
+  "required_secret_slots": __API_KEY_SLOTS_JSON__
+}
