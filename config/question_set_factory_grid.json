@@ -1,0 +1,81 @@
+{
+  "schema_id": "universal.question_set_factory_grid.v1",
+  "grid_id": "question_set_factory_default_grid",
+  "generation": 1,
+  "scale": {
+    "min": 0.0,
+    "max": 100.0,
+    "rounding_digits": 2,
+    "json_indent": 2
+  },
+  "factory_defaults": {
+    "default_target_sets": 120000,
+    "max_target_sets": 500000,
+    "batch_insert_size": 4000,
+    "id_digest_bytes": 8,
+    "probes_per_set": 3,
+    "default_interview_budget": 16,
+    "candidate_pool_multiplier": 6,
+    "min_candidate_pool": 120,
+    "max_candidate_pool": 1200,
+    "fts_default_limit": 20,
+    "explorer_sample_per_family": 5,
+    "contention_hotspot_limit": 10,
+    "low_confidence_limit": 10,
+    "stale_evidence_limit": 10
+  },
+  "stride_primes": {
+    "perm_multiplier": 2654435761,
+    "perm_offset": 104729,
+    "min_coprime_prime": 7
+  },
+  "analog_thresholds": {
+    "hot_contention_min": 22.0,
+    "stale_freshness_max": 55.0,
+    "low_confidence_max": 50.0,
+    "verified_confidence_min": 70.0,
+    "verified_strength_min": 65.0,
+    "verified_freshness_min": 60.0,
+    "band_critical_min": 78.0,
+    "band_high_min": 60.0,
+    "band_moderate_min": 40.0
+  },
+  "gain_weights": {
+    "base_priority_weight": 0.25,
+    "unseen_family_bonus": 28.0,
+    "org_situation_match_bonus": 22.0,
+    "org_stack_match_bonus": 16.0,
+    "org_role_match_bonus": 12.0,
+    "stage_focus_bonus": 14.0,
+    "topology_pressure_weight": 0.14,
+    "severity_weight": 0.18,
+    "contention_followup_boost": 34.0,
+    "stale_evidence_boost": 20.0,
+    "low_confidence_boost": 18.0,
+    "already_verified_penalty": 85.0,
+    "repeat_role_penalty": 6.0,
+    "max_per_family_in_batch": 2
+  },
+  "readiness_weights": {
+    "coverage_target_sets": 64,
+    "coverage_weight": 0.25,
+    "confidence_weight": 0.25,
+    "strength_weight": 0.20,
+    "freshness_weight": 0.15,
+    "consensus_weight": 0.15
+  },
+  "analog_dimensions": [
+    "confidence_0_100",
+    "strength_0_100",
+    "evidence_freshness_0_100",
+    "contention_0_100",
+    "reversibility_0_100",
+    "priority_0_100"
+  ],
+  "sqlite_build_pragmas": {
+    "journal_mode": "OFF",
+    "synchronous": "OFF",
+    "temp_store": "MEMORY",
+    "cache_size": -64000
+  }
+}

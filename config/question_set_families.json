@@ -1,0 +1,202 @@
+{
+  "schema_id": "universal.question_set_families.v1",
+  "version": "1.0.0",
+  "question_families": [
+    {
+      "id": "epistemic_baseline",
+      "label": "Epistemic Baseline & Source Freshness",
+      "primary_axis": "evidence_freshness_0_100",
+      "base_priority_0_100": 86.0,
+      "routing_tags": ["baseline", "provenance", "freshness", "unknowns"],
+      "evidence_artifacts": ["dated_source_record", "primary_observation_log", "schema_snapshot"],
+      "explicit_template": "For a {org_label} operating at {stage_label} on {topology_label} with {stack_label}, what dated primary evidence establishes current state during '{situation_label}' (perspective: {role_id})?",
+      "implicit_template": "Which unstated assumption held by a {personality_label} {role_id} would quietly expire first if '{situation_label}' repeats inside {stack_label} without fresh verification?",
+      "falsifier_template": "What single dated observation in {stack_label} would drop confidence below 40/100 on the current '{situation_label}' narrative within {stage_label}?",
+      "follow_up_low_conf": "Collect one dated primary record directly from the system of record before routing downstream actions.",
+      "follow_up_contention": "Pin conflicting claims as separate dated rows with source lineage instead of averaging them into one verdict."
+    },
+    {
+      "id": "incentive_and_conflict",
+      "label": "Cross-Role Incentives & Contention",
+      "primary_axis": "contention_0_100",
+      "base_priority_0_100": 82.0,
+      "routing_tags": ["contention", "alignment", "incentives", "governance"],
+      "evidence_artifacts": ["role_scorecard", "decision_dissent_log", "escalation_record"],
+      "explicit_template": "Where does a {personality_label} {role_id} optimize for a different outcome than peer stakeholders during '{situation_label}' in a {org_label} ({stage_label})?",
+      "implicit_template": "What metric or reputation penalty would make a {personality_label} {role_id} soften bad news about {stack_label} during '{situation_label}' before it is logged?",
+      "falsifier_template": "Which paired interview response between two distinct roles proves contention is actually structural incentive drift rather than terminology mismatch?",
+      "follow_up_low_conf": "Interview a counter-perspective role independently before scoring consensus.",
+      "follow_up_contention": "Route both dissenting answers into a structured tradeoff comparison keeping both 0-100 confidence bands visible."
+    },
+    {
+      "id": "dependency_and_blast_radius",
+      "label": "Dependency Graph & Blast Radius",
+      "primary_axis": "strength_0_100",
+      "base_priority_0_100": 84.0,
+      "routing_tags": ["dependencies", "coupling", "resilience", "blast_radius"],
+      "evidence_artifacts": ["dependency_manifest", "queue_depth_trace", "rollback_drill_log"],
+      "explicit_template": "Which upstream and downstream components of {stack_label} inside {topology_label} absorb shock first when '{situation_label}' triggers for a {org_label}?",
+      "implicit_template": "Which undocumented human workaround or hidden manual script silently connects {role_id} to {stack_label} and breaks first under {stage_label} load?",
+      "falsifier_template": "What synthetic fault-injection probe proves a failure inside {stack_label} stays contained instead of cascading across {topology_label}?",
+      "follow_up_low_conf": "Run a bounded read-only dependency trace and record edge strengths 0-100.",
+      "follow_up_contention": "Compare observed runtime edges against declared architecture docs and flag drift."
+    },
+    {
+      "id": "measurement_and_falsifier",
+      "label": "Measurement Rigor & Falsifiers",
+      "primary_axis": "confidence_0_100",
+      "base_priority_0_100": 88.0,
+      "routing_tags": ["metrics", "measured_vs_modeled", "falsifier", "instrumentation"],
+      "evidence_artifacts": ["metric_definition_card", "windowed_baseline_export", "calibration_audit"],
+      "explicit_template": "Which directly measured signal (not modeled estimate) tells a {role_id} whether '{situation_label}' is improving or worsening in {org_label} ({stack_label}, {stage_label})?",
+      "implicit_template": "How could the headline KPI for '{situation_label}' look green to a {personality_label} {role_id} while underlying {topology_label} quality steadily decays?",
+      "falsifier_template": "What counter-metric moving in the opposite direction falsifies claims that the '{situation_label}' intervention worked?",
+      "follow_up_low_conf": "Label current estimates explicitly as modeled until raw instrumentation lands.",
+      "follow_up_contention": "Lock denominator definitions, time windows, and sampling rates across disagreeing teams."
+    },
+    {
+      "id": "constraint_and_reversibility",
+      "label": "Constraints, Lock-In & Reversibility",
+      "primary_axis": "reversibility_0_100",
+      "base_priority_0_100": 79.0,
+      "routing_tags": ["reversibility", "lock_in", "portability", "constraints"],
+      "evidence_artifacts": ["adapter_contract_spec", "exit_cost_estimate", "backup_checksum_receipt"],
+      "explicit_template": "If a {org_label} must reverse its current {stack_label} choice during '{situation_label}' ({stage_label}), what concrete steps restore prior state on {topology_label}?",
+      "implicit_template": "Which sunk-cost attachment biases a {personality_label} {role_id} toward keeping an irreversible pattern inside {stack_label} longer than evidence supports?",
+      "falsifier_template": "What cold-start restore or backend-swap test proves portability is real rather than documented wishful thinking?",
+      "follow_up_low_conf": "Score reversibility on a 0-100 scale using measured recovery hours and switching cost.",
+      "follow_up_contention": "Split reversible experiment decisions from irreversible commitments in the decision ledger."
+    },
+    {
+      "id": "execution_and_owner_clarity",
+      "label": "Decision Rights, Handoffs & Latency",
+      "primary_axis": "priority_0_100",
+      "base_priority_0_100": 80.0,
+      "routing_tags": ["ownership", "handoffs", "latency", "execution"],
+      "evidence_artifacts": ["handoff_sla_log", "approval_ledger", "queue_age_histogram"],
+      "explicit_template": "Who holds explicit stop, approve, and rollback authority for {role_id} during '{situation_label}' in a {org_label} running {topology_label}?",
+      "implicit_template": "At which handoff boundary does context quietly evaporate between a {personality_label} {role_id} and adjacent teams during '{situation_label}'?",
+      "falsifier_template": "Which recent incident timeline shows real decision latency exceeding the stated target inside {stack_label}?",
+      "follow_up_low_conf": "Record named decision rights and escalation fallback without deleting history.",
+      "follow_up_contention": "Measure actual queue dwell time between handoffs before altering team boundaries."
+    },
+    {
+      "id": "external_and_compliance_shift",
+      "label": "External, Vendor & Compliance Exposure",
+      "primary_axis": "confidence_0_100",
+      "base_priority_0_100": 83.0,
+      "routing_tags": ["external", "policy", "vendor", "security"],
+      "evidence_artifacts": ["vendor_changelog_receipt", "policy_mapping_row", "access_boundary_audit"],
+      "explicit_template": "Which external policy, vendor change, or boundary restriction alters how a {org_label} handles '{situation_label}' on {stack_label} ({topology_label})?",
+      "implicit_template": "What third-party assumption is a {personality_label} {role_id} treating as permanent despite low contractual protection during {stage_label}?",
+      "falsifier_template": "What independent external signal or terms change would invalidate the current operating posture within one review cycle?",
+      "follow_up_low_conf": "Capture dated primary policy/terms text before scaling automated throughput.",
+      "follow_up_contention": "Escalate conflicting legal/safety/speed interpretations as typed bounded risk options."
+    },
+    {
+      "id": "adaptation_and_learning_loop",
+      "label": "Adaptation Cadence & Memory Hygiene",
+      "primary_axis": "strength_0_100",
+      "base_priority_0_100": 77.0,
+      "routing_tags": ["adaptation", "scd_history", "learning", "feedback"],
+      "evidence_artifacts": ["scd_revision_row", "post_outcome_delta", "recalibration_receipt"],
+      "explicit_template": "After resolving '{situation_label}' on {stack_label}, how does the {org_label} org brain update its 0-100 weights and archive superseded beliefs ({stage_label})?",
+      "implicit_template": "What causes a {personality_label} {role_id} to repeat a previously logged mistake across {topology_label} instead of querying institutional memory first?",
+      "falsifier_template": "What replay check on past '{situation_label}' outcomes proves the org brain measurably improved calibration over baseline?",
+      "follow_up_low_conf": "Append a dated outcome delta record and schedule automatic re-verification.",
+      "follow_up_contention": "Keep superseded hypotheses closed with effective_to timestamps rather than overwriting."
+    }
+  ],
+  "lifecycle_stages": [
+    {
+      "id": "discovery",
+      "label": "Discovery & Framing",
+      "pressure_0_100": 48.0,
+      "focus_families": ["epistemic_baseline", "measurement_and_falsifier", "incentive_and_conflict"]
+    },
+    {
+      "id": "launch",
+      "label": "Initial Launch",
+      "pressure_0_100": 72.0,
+      "focus_families": ["execution_and_owner_clarity", "measurement_and_falsifier", "external_and_compliance_shift"]
+    },
+    {
+      "id": "growth",
+      "label": "Rapid Growth",
+      "pressure_0_100": 78.0,
+      "focus_families": ["dependency_and_blast_radius", "execution_and_owner_clarity", "adaptation_and_learning_loop"]
+    },
+    {
+      "id": "scale",
+      "label": "High Scale Operations",
+      "pressure_0_100": 88.0,
+      "focus_families": ["dependency_and_blast_radius", "constraint_and_reversibility", "measurement_and_falsifier"]
+    },
+    {
+      "id": "stabilization",
+      "label": "Stabilization & Quality",
+      "pressure_0_100": 68.0,
+      "focus_families": ["epistemic_baseline", "adaptation_and_learning_loop", "dependency_and_blast_radius"]
+    },
+    {
+      "id": "turnaround",
+      "label": "Recovery & Turnaround",
+      "pressure_0_100": 92.0,
+      "focus_families": ["incentive_and_conflict", "measurement_and_falsifier", "constraint_and_reversibility"]
+    },
+    {
+      "id": "audit_review",
+      "label": "Audit & Verification",
+      "pressure_0_100": 84.0,
+      "focus_families": ["epistemic_baseline", "external_and_compliance_shift", "measurement_and_falsifier"]
+    },
+    {
+      "id": "migration",
+      "label": "Platform Migration",
+      "pressure_0_100": 86.0,
+      "focus_families": ["constraint_and_reversibility", "dependency_and_blast_radius", "execution_and_owner_clarity"]
+    }
+  ],
+  "system_topologies": [
+    {
+      "id": "single_operator_local",
+      "label": "Single-Operator Local Node",
+      "coupling_pressure_0_100": 32.0
+    },
+    {
+      "id": "stateless_edge_mesh",
+      "label": "Stateless Edge Worker Mesh",
+      "coupling_pressure_0_100": 64.0
+    },
+    {
+      "id": "event_driven_queues",
+      "label": "Event-Driven Atomic Queues",
+      "coupling_pressure_0_100": 72.0
+    },
+    {
+      "id": "hybrid_cloud_warehouse",
+      "label": "Hybrid Cloud & Analytical Store",
+      "coupling_pressure_0_100": 76.0
+    },
+    {
+      "id": "multi_tenant_saas_core",
+      "label": "Multi-Tenant Isolated Core",
+      "coupling_pressure_0_100": 84.0
+    },
+    {
+      "id": "federated_agent_swarm",
+      "label": "Federated Multi-Agent Fleet",
+      "coupling_pressure_0_100": 89.0
+    },
+    {
+      "id": "airgapped_compliance_cell",
+      "label": "Air-Gapped Compliance Cell",
+      "coupling_pressure_0_100": 74.0
+    },
+    {
+      "id": "embedded_edge_fleet",
+      "label": "Distributed Embedded Edge Fleet",
+      "coupling_pressure_0_100": 81.0
+    }
+  ]
+}

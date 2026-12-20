@@ -40,6 +40,15 @@ from .blueprint import (
 )
 from .generator import generate_workspace
 from .grid_runtime import GridValidationError, load_config, load_grid
+from .question_set_engine import (
+    build_question_set_catalog,
+    compute_org_readiness_profile,
+    compute_universe_summary,
+    export_explorer_html,
+    export_interview_pack,
+    ingest_analog_answer,
+    search_question_sets,
+)
 from .situation_matrix import (
     compare_contexts,
     describe_matrix_universe,
@@ -150,6 +159,44 @@ def _build_parser() -> argparse.ArgumentParser:
     p_spri = sub.add_parser("situation-prioritize", help="Prioritize situations and questions for a business profile.")
     p_spri.add_argument("input_json", help="Path to JSON business profile and optional 'outcome_feedback'.")
     p_spri.add_argument("--top-k", type=int, default=None, help="Maximum prioritized items to return.")
+
+    sub.add_parser("qset-stats", help="Show multi-probe question-set addressable universe.")
+
+    p_qb = sub.add_parser("qset-build", help="Build a 100K+ SQLite FTS5 multi-probe question-set catalog.")
+    p_qb.add_argument("--db", required=True, help="Output SQLite FTS5 path.")
+    p_qb.add_argument("--count", type=int, default=None, help="Target question sets (default from grid).")
+
+    p_qs = sub.add_parser("qset-search", help="Search the question-set FTS5 catalog.")
+    p_qs.add_argument("--db", required=True, help="SQLite FTS5 catalog path.")
+    p_qs.add_argument("--query", required=True, help="FTS5 query string.")
+    p_qs.add_argument("--org-profile", default=None, help="Optional org_profile_id filter.")
+    p_qs.add_argument("--family", default=None, help="Optional family_id filter.")
+    p_qs.add_argument("--stage", default=None, help="Optional stage_id filter.")
+    p_qs.add_argument("--limit", type=int, default=None, help="Max results.")
+
+    p_qi = sub.add_parser("qset-ingest", help="Ingest an analog 0-100 answer event and update contention.")
+    p_qi.add_argument("--db", required=True, help="SQLite FTS5 catalog path.")
+    p_qi.add_argument("input_json", help="Answer payload JSON path.")
+
+    p_qr = sub.add_parser("qset-readiness", help="Compute 0-100 org readiness profile from answered sets.")
+    p_qr.add_argument("--db", required=True, help="SQLite FTS5 catalog path.")
+    p_qr.add_argument("--org-id", required=True, help="Target org identifier.")
+
+    p_qp = sub.add_parser("qset-pack", help="Export an adaptive round-trip interview pack (JSON + MD).")
+    p_qp.add_argument("--db", required=True, help="SQLite FTS5 catalog path.")
+    p_qp.add_argument("--org-id", required=True, help="Target org identifier.")
+    p_qp.add_argument("--org-profile", required=True, help="Target org_profile_id.")
+    p_qp.add_argument("--out-dir", required=True, help="Directory for exported JSON + MD pack.")
+    p_qp.add_argument("--stage", default=None, help="Optional lifecycle stage_id.")
+    p_qp.add_argument("--topology", default=None, help="Optional system topology_id.")
+    p_qp.add_argument("--stacks", default="", help="Comma-separated active stack_ids.")
+    p_qp.add_argument("--roles", default="", help="Comma-separated active role_ids.")
+    p_qp.add_argument("--budget", type=int, default=None, help="Number of question sets to export.")
+
+    p_qe = sub.add_parser("qset-explorer", help="Export an offline interactive HTML question-set explorer.")
+    p_qe.add_argument("--db", required=True, help="SQLite FTS5 catalog path.")
+    p_qe.add_argument("--out-html", required=True, help="Output HTML file path.")
+    p_qe.add_argument("--samples-per-family", type=int, default=None, help="Samples embedded per family.")
 
     return parser
 
@@ -413,6 +460,88 @@ def main(argv: Sequence[str] | None = None) -> int:
                     dict(payload.get("business_profile", payload)),
                     outcome_feedback=payload.get("outcome_feedback"),
                     top_k=args.top_k,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "qset-stats":
+            _emit_json(compute_universe_summary(), indent=indent)
+            return 0
+
+        if args.command == "qset-build":
+            _emit_json(
+                build_question_set_catalog(Path(args.db), target_sets=args.count),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "qset-search":
+            _emit_json(
+                search_question_sets(
+                    Path(args.db),
+                    query=args.query,
+                    org_profile_id=args.org_profile,
+                    family_id=args.family,
+                    stage_id=args.stage,
+                    limit=args.limit,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "qset-ingest":
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                ingest_analog_answer(
+                    Path(args.db),
+                    org_id=str(payload["org_id"]),
+                    set_id=str(payload["set_id"]),
+                    respondent_role=str(payload["respondent_role"]),
+                    answer_summary=str(payload.get("answer_summary", "")),
+                    confidence_0_100=float(payload["confidence_0_100"]),
+                    strength_0_100=float(payload["strength_0_100"]),
+                    freshness_0_100=float(payload["freshness_0_100"]),
+                    evidence_refs=payload.get("evidence_refs"),
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "qset-readiness":
+            _emit_json(
+                compute_org_readiness_profile(Path(args.db), org_id=args.org_id),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "qset-pack":
+            stacks = [s.strip() for s in args.stacks.split(",") if s.strip()]
+            roles = [r.strip() for r in args.roles.split(",") if r.strip()]
+            _emit_json(
+                export_interview_pack(
+                    db_path=Path(args.db),
+                    org_id=args.org_id,
+                    org_profile_id=args.org_profile,
+                    out_dir=Path(args.out_dir),
+                    active_stacks=stacks,
+                    active_roles=roles,
+                    stage_id=args.stage,
+                    topology_id=args.topology,
+                    budget=args.budget,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "qset-explorer":
+            _emit_json(
+                export_explorer_html(
+                    db_path=Path(args.db),
+                    out_html=Path(args.out_html),
+                    sample_per_family=args.samples_per_family,
                 ),
                 indent=indent,
             )

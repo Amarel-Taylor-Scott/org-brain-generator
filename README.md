@@ -77,6 +77,7 @@ Alongside hard fail-closed structural invariants (secret firewall, tenant partit
 - **`config/embedding_router_grid.json`** (zero-dependency deterministic Blake2b `256`-dim feature-hashing embeddings offline plus swappable cloud embedding env-var slots with zero lock-in).
 - **Open-Core Model & Attribution:** See [OPEN_CORE_MODEL.md](OPEN_CORE_MODEL.md) (100% free MIT self-hosted core + free hosted sandbox options), [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md) (full prior-art and academic citations), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **Combinatorial Situation, Role-Personality & Business-Fit Matrix (`situation_matrix.py`):** `50` job positions, `16` cognitive/working-style archetypes, `24` technology stacks, `40` operational situations, and `16` org archetypes (`12,288,000` theoretical contexts; default stratified export generates `12,000` contexts and `24,000` paired explicit + implicit `0-100` questions into SQLite FTS5), plus analog context diffs and business-fit prioritization blending modeled priors with measured outcome feedback.
+- **100K+ Multi-Probe Question-Set Factory & Closed-Loop Adaptation Engine (`question_set_engine.py`):** Extends the 5 core axes with `8` universal question families (`epistemic_baseline`, `incentive_and_conflict`, `dependency_and_blast_radius`, `measurement_and_falsifier`, `constraint_and_reversibility`, `execution_and_owner_clarity`, `external_and_compliance_shift`, `adaptation_and_learning_loop`), `8` lifecycle stages, and `8` system topologies (`6,291,456,000` addressable question-set contexts; default stratified catalog builds `120,000` uniquely hashed question sets and `360,000` explicit + implicit + falsifier probes in SQLite FTS5). Closes the Ask -> Answer -> Contention -> Follow-Up -> Readiness loop with immutable append-only `0-100` answer events, inter-role disagreement detection, expected-information-gain batch selection, round-trip JSON/Markdown interview packs, and an offline interactive HTML explorer.
 
 ```bash
 org-brain-generator analog-dimensions
@@ -86,6 +87,13 @@ org-brain-generator analog-rank candidates.json --regime exploratory
 org-brain-generator situation-stats
 org-brain-generator situation-generate --count 3600 --sqlite-out ./situations.sqlite
 org-brain-generator situation-prioritize business_profile.json --top-k 10
+org-brain-generator qset-stats
+org-brain-generator qset-build --db ./question_sets_120k.sqlite --count 120000
+org-brain-generator qset-search --db ./question_sets_120k.sqlite --query "rollback OR contention"
+org-brain-generator qset-pack --db ./question_sets_120k.sqlite --org-id my_org --org-profile developer_tools_vendor --stage growth --topology multi_tenant_saas_core --out-dir ./packs
+org-brain-generator qset-ingest --db ./question_sets_120k.sqlite answer_event.json
+org-brain-generator qset-readiness --db ./question_sets_120k.sqlite --org-id my_org
+org-brain-generator qset-explorer --db ./question_sets_120k.sqlite --out-html ./QUESTION_SET_EXPLORER_120K.html
 ```
 
 ## Verification
