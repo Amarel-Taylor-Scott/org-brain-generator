@@ -21,24 +21,24 @@ from org_brain_generator.situation_matrix import (
 
 def test_matrix_universe_cardinality_and_full_axis_coverage() -> None:
     u = describe_matrix_universe()
-    assert u["roles_count"] == 30
-    assert u["personalities_count"] == 10
-    assert u["tech_stacks_count"] == 16
-    assert u["situations_count"] == 24
-    assert u["org_profiles_count"] == 10
-    assert u["total_theoretical_contexts"] == 1152000
+    assert u["roles_count"] == 50
+    assert u["personalities_count"] == 16
+    assert u["tech_stacks_count"] == 24
+    assert u["situations_count"] == 40
+    assert u["org_profiles_count"] == 16
+    assert u["total_theoretical_contexts"] == 12288000
 
-    cat = generate_situation_catalog(target_situations=3600)
-    assert cat["situation_count"] == 3600
-    assert cat["question_count"] == 7200
-    assert cat["explicit_question_count"] == 3600
-    assert cat["implicit_question_count"] == 3600
+    cat = generate_situation_catalog(target_situations=4800)
+    assert cat["situation_count"] == 4800
+    assert cat["question_count"] == 9600
+    assert cat["explicit_question_count"] == 4800
+    assert cat["implicit_question_count"] == 4800
     assert cat["coverage"] == {
-        "roles_covered": 30,
-        "personalities_covered": 10,
-        "stacks_covered": 16,
-        "situations_covered": 24,
-        "org_profiles_covered": 10,
+        "roles_covered": 50,
+        "personalities_covered": 16,
+        "stacks_covered": 24,
+        "situations_covered": 40,
+        "org_profiles_covered": 16,
     }
 
 
@@ -136,7 +136,7 @@ def test_invalid_target_fails_closed() -> None:
 def test_cli_situation_commands_roundtrip(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert cli_main(["situation-stats"]) == 0
     stats = json.loads(capsys.readouterr().out)
-    assert stats["total_theoretical_contexts"] == 1152000
+    assert stats["total_theoretical_contexts"] == 12288000
 
     db_out = tmp_path / "cli_cat.sqlite"
     assert cli_main(["situation-generate", "--count", "60", "--sqlite-out", str(db_out)]) == 0

@@ -8,8 +8,8 @@
     "rounding_digits": 2
   },
   "generation_defaults": {
-    "default_target_situations": 3600,
-    "max_target_situations": 12000,
+    "default_target_situations": 12000,
+    "max_target_situations": 50000,
     "questions_per_situation": 2,
     "default_top_k_prioritized": 12,
     "default_top_k_differences": 10,

@@ -144,6 +144,116 @@
         "model_variance",
         "drift_sensitivity"
       ]
+    },
+    "D11_incentives_game_theory": {
+      "axes": [
+        "incentive_alignment",
+        "goodhart_exposure",
+        "principal_agent_gap",
+        "gaming_resistance",
+        "commitment_credibility",
+        "free_rider_risk",
+        "coordination_overhead"
+      ]
+    },
+    "D12_stakeholder_impact": {
+      "axes": [
+        "affected_party_coverage",
+        "vulnerability_sensitivity",
+        "fairness_balance",
+        "remedy_accessibility",
+        "consent_clarity",
+        "external_harm_exposure",
+        "distributional_skew"
+      ]
+    },
+    "D13_resilience_antifragility": {
+      "axes": [
+        "graceful_degradation",
+        "recovery_speed",
+        "single_point_fragility",
+        "chaos_tested_margin",
+        "backup_restore_confidence",
+        "failure_isolation",
+        "stress_headroom"
+      ]
+    },
+    "D14_adoption_change_readiness": {
+      "axes": [
+        "operator_learnability",
+        "migration_friction",
+        "tooling_ergonomics",
+        "documentation_clarity",
+        "champion_coverage",
+        "workflow_compatibility",
+        "reversal_ease"
+      ]
+    },
+    "D15_communication_signal": {
+      "axes": [
+        "claim_precision",
+        "jargon_opacity",
+        "caveat_preservation",
+        "audience_fit",
+        "compression_fidelity",
+        "source_visibility",
+        "misinterpretation_risk"
+      ]
+    },
+    "D16_supply_dependency_depth": {
+      "axes": [
+        "transitive_dependency_depth",
+        "upstream_maintainer_health",
+        "portability_index",
+        "deprecation_exposure",
+        "pinning_completeness",
+        "fallback_availability",
+        "concentration_risk"
+      ]
+    },
+    "D17_causal_experiment_rigor": {
+      "axes": [
+        "control_group_validity",
+        "confounder_control",
+        "effect_size_stability",
+        "pre_registration_clarity",
+        "replication_strength",
+        "selection_bias_risk",
+        "counterfactual_depth"
+      ]
+    },
+    "D18_legal_licensing_hygiene": {
+      "axes": [
+        "attribution_completeness",
+        "license_compatibility",
+        "originality_confidence",
+        "trademark_clearance",
+        "privacy_minimization",
+        "jurisdiction_coverage",
+        "citation_traceability"
+      ]
+    },
+    "D19_market_distribution": {
+      "axes": [
+        "discovery_surface_area",
+        "activation_clarity",
+        "retention_durability",
+        "funnel_measurability",
+        "referral_velocity",
+        "conversion_efficiency",
+        "channel_diversification"
+      ]
+    },
+    "D20_automation_oversight": {
+      "axes": [
+        "human_in_loop_coverage",
+        "circuit_breaker_reliability",
+        "idempotency_confidence",
+        "prompt_injection_resilience",
+        "cost_bound_enforcement",
+        "observability_depth",
+        "autonomous_drift_risk"
+      ]
     }
   },
   "lower_is_better_axes": [
@@ -159,7 +269,22 @@
     "escalation_need",
     "judge_disagreement",
     "model_variance",
-    "drift_sensitivity"
+    "drift_sensitivity",
+    "goodhart_exposure",
+    "principal_agent_gap",
+    "free_rider_risk",
+    "coordination_overhead",
+    "external_harm_exposure",
+    "distributional_skew",
+    "single_point_fragility",
+    "migration_friction",
+    "jargon_opacity",
+    "misinterpretation_risk",
+    "transitive_dependency_depth",
+    "deprecation_exposure",
+    "concentration_risk",
+    "selection_bias_risk",
+    "autonomous_drift_risk"
   ],
   "axes": {
     "tension_min_blend": { "type": "float_range", "low": 0.0, "high": 1.0, "default": 0.5 },

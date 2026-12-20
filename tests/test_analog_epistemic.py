@@ -23,10 +23,10 @@ from org_brain_generator.analog_epistemic import (
 from org_brain_generator.cli import main as cli_main
 
 
-def test_dimension_sets_cover_ten_groups_and_seventy_axes() -> None:
+def test_dimension_sets_cover_twenty_groups_and_one_forty_axes() -> None:
     meta = list_dimension_sets()
-    assert meta["dimension_set_count"] == 10
-    assert meta["axis_count_total"] == 70
+    assert meta["dimension_set_count"] == 20
+    assert meta["axis_count_total"] == 140
     assert set(meta["regimes"]) == {"default", "strict_audit", "fast_triage", "exploratory"}
 
 
@@ -264,7 +264,7 @@ def test_cli_analog_subcommands_roundtrip(tmp_path: Path, capsys: pytest.Capture
     in_path.write_text(json.dumps(payload), encoding="utf-8")
     assert cli_main(["analog-dimensions"]) == 0
     dim_out = json.loads(capsys.readouterr().out)
-    assert dim_out["dimension_set_count"] == 10
+    assert dim_out["dimension_set_count"] == 20
 
     assert cli_main(["analog-contention", str(in_path), "--regime", "strict_audit"]) == 0
     cont_out = json.loads(capsys.readouterr().out)
