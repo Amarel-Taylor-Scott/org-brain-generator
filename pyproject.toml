@@ -30,6 +30,9 @@ org_brain_generator = ["templates/*"]
 "share/org_brain_generator/config" = [
     "config/generator_grid.json",
     "config/analog_epistemic_grid.json",
+    "config/analog_question_sets.json",
+    "config/analog_label_taxonomy.json",
+    "config/embedding_router_grid.json",
 ]
 "share/org_brain_generator/examples/blueprints" = [
     "examples/blueprints/solo_local_sqlite.json",

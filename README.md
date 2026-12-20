@@ -67,6 +67,23 @@ Running `org-brain-generator smoke-test <generated_dir>` executes the generated 
 5. Multi-hop recursive CTE graph traversal (`A -> B -> C` in `2` hops) with cycle safety (`A -> B -> A` terminates cleanly).
 6. CRDT Lamport multi-writer monotonicity and order-independent deterministic merge with zero lost events.
 
+## Analog Epistemic Layer (0-100, Non-Binary Reasoning)
+
+Alongside hard fail-closed structural invariants (secret firewall, tenant partition isolation, `cannot_link` identity fence, and AST literal gates), `org-brain-generator` ships a pure-stdlib analog epistemic engine (`analog_epistemic.py` + `analog_tagging.py`):
+
+- **`config/analog_epistemic_grid.json`** (`10` dimension sets, `70` axes, `4` regimes: `default`, `strict_audit`, `fast_triage`, `exploratory`): dual-channel `support` vs. `refutation` contentions (`0 vs 0` ignorance never collapses with `90 vs 90` conflict), echo-collapsed mention lineage, author-decayed comment aggregation, `0-100` question readiness, uncertainty intervals, anti-gaming ceilings, overlapping dominance bands, Pareto frontiers, and Brier/ECE calibration.
+- **`config/analog_question_sets.json`** (`12` reusable organizational situation sets, `96` graded `0-100` questions with falsification checks, contention probes, and dependency chains).
+- **`config/analog_label_taxonomy.json`** (`24` universal multi-label tags across `5` orthogonal facets carrying both `positive_terms` and `contradicting_terms`).
+- **`config/embedding_router_grid.json`** (zero-dependency deterministic Blake2b `256`-dim feature-hashing embeddings offline plus swappable cloud embedding env-var slots with zero lock-in).
+- **Open-Core Model:** See [OPEN_CORE_MODEL.md](OPEN_CORE_MODEL.md) for how MIT self-hosted "Build Your Own Org Brain" pairs with managed zero-infrastructure hosting.
+
+```bash
+org-brain-generator analog-dimensions
+org-brain-generator analog-question-sets
+org-brain-generator analog-tag record.json --regime strict_audit
+org-brain-generator analog-rank candidates.json --regime exploratory
+```
+
 ## Verification
 
 ```bash

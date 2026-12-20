@@ -19,6 +19,16 @@ from .analog_epistemic import (
     score_question,
     validate_analog_payload,
 )
+from .analog_tagging import (
+    build_embedding_slot_plan,
+    embed_text_deterministic,
+    list_question_sets,
+    load_embedding_router_grid,
+    load_label_taxonomy,
+    load_question_sets,
+    select_question_sets_for_text,
+    tag_and_label_analog,
+)
 from .blueprint import (
     BlueprintValidationError,
     apply_blueprint_overrides,
@@ -106,6 +116,19 @@ def _build_parser() -> argparse.ArgumentParser:
     p_cal.add_argument("input_json", help="Path to calibration observations JSON.")
     p_cal.add_argument("--regime", default=None, help="Analog regime override.")
     p_cal.add_argument("--analog-grid", default=None, help="Optional analog grid JSON path.")
+
+    p_qsets = sub.add_parser("analog-question-sets", help="List or inspect reusable 0-100 question sets.")
+    p_qsets.add_argument("--set-id", default=None, help="Optional question set ID for full detail.")
+
+    p_emb = sub.add_parser("analog-embed", help="Compute offline deterministic vector and embedding slot info.")
+    p_emb.add_argument("input_json", help="Path to JSON containing 'text' and optional 'backend_id'.")
+
+    p_tag = sub.add_parser("analog-tag", help="Assign dual-channel 0-100 analog labels and question routes.")
+    p_tag.add_argument("input_json", help="Path to JSON containing 'record_id', 'text', optional 'existing_tags'.")
+    p_tag.add_argument("--regime", default=None, help="Analog regime override.")
+
+    p_route = sub.add_parser("analog-route-questions", help="Route free-text situation to top-k question sets.")
+    p_route.add_argument("input_json", help="Path to JSON containing 'text' and optional 'top_k'.")
 
     return parser
 
@@ -263,6 +286,64 @@ def main(argv: Sequence[str] | None = None) -> int:
                     list(payload.get("observations", [])),
                     regime=args.regime,
                     grid=a_grid,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "analog-question-sets":
+            _emit_json(
+                list_question_sets(load_question_sets(), set_id=args.set_id),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "analog-embed":
+            r_grid = load_embedding_router_grid()
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            vec = embed_text_deterministic(str(payload.get("text", "")), router_grid=r_grid)
+            _emit_json(
+                {
+                    "backend": build_embedding_slot_plan(payload.get("backend_id"), router_grid=r_grid),
+                    "vector_dim": len(vec),
+                    "vector": vec,
+                },
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "analog-tag":
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                tag_and_label_analog(
+                    record_id=str(payload["record_id"]),
+                    text=str(payload.get("text", "")),
+                    existing_tags=payload.get("existing_tags"),
+                    router_grid=load_embedding_router_grid(),
+                    taxonomy=load_label_taxonomy(),
+                    question_sets=load_question_sets(),
+                    analog_grid=load_analog_grid(),
+                    regime=args.regime,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "analog-route-questions":
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                select_question_sets_for_text(
+                    text=str(payload.get("text", "")),
+                    top_k=payload.get("top_k"),
+                    router_grid=load_embedding_router_grid(),
+                    taxonomy=load_label_taxonomy(),
+                    question_sets=load_question_sets(),
                 ),
                 indent=indent,
             )

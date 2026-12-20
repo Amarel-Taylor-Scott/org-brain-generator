@@ -1,0 +1,229 @@
+{
+  "schema_id": "universal.analog_label_taxonomy.v1",
+  "version": "1.0.0",
+  "facets": [
+    "operational_function",
+    "epistemic_character",
+    "sensitivity_scope",
+    "action_horizon",
+    "value_and_risk"
+  ],
+  "labels": [
+    {
+      "label_id": "governance_control",
+      "facet": "operational_function",
+      "description": "Policy rules, compliance controls, audit trails, approvals, and jurisdictional requirements.",
+      "positive_terms": ["policy", "compliance", "audit", "governance", "control", "approval", "waiver", "regulation", "jurisdiction", "invariant"],
+      "contradicting_terms": ["ad hoc", "informal", "unregulated", "override bypassed"],
+      "linked_question_set_ids": ["qs_policy_compliance", "qs_access_governance"],
+      "default_sensitivity_0_100": 75.0
+    },
+    {
+      "label_id": "evidence_verification",
+      "facet": "operational_function",
+      "description": "Claims, citations, lineage checks, contradictions, source independence, and verification tests.",
+      "positive_terms": ["evidence", "citation", "source", "verify", "verification", "contradiction", "lineage", "proof", "receipt", "corroborate", "quote"],
+      "contradicting_terms": ["unverified", "rumor", "hearsay", "speculation"],
+      "linked_question_set_ids": ["qs_research_synthesis", "qs_counterparty_diligence"],
+      "default_sensitivity_0_100": 60.0
+    },
+    {
+      "label_id": "resource_allocation",
+      "facet": "operational_function",
+      "description": "Budgets, credits, grants, capital allocation, pricing, and ROI tradeoffs.",
+      "positive_terms": ["budget", "grant", "funding", "credit", "capital", "cost", "pricing", "revenue", "roi", "allocation", "expected value"],
+      "contradicting_terms": ["zero cost", "unfunded", "pro bono only"],
+      "linked_question_set_ids": ["qs_capital_grant_review", "qs_vendor_procurement"],
+      "default_sensitivity_0_100": 65.0
+    },
+    {
+      "label_id": "incident_response",
+      "facet": "operational_function",
+      "description": "Outages, anomalies, regressions, escalations, rollback, and root-cause triage.",
+      "positive_terms": ["incident", "outage", "anomaly", "regression", "failure", "error", "rollback", "escalation", "root cause", "triage", "alert"],
+      "contradicting_terms": ["steady state", "nominal", "routine"],
+      "linked_question_set_ids": ["qs_incident_root_cause", "qs_escalation_triage"],
+      "default_sensitivity_0_100": 80.0
+    },
+    {
+      "label_id": "vendor_sla",
+      "facet": "operational_function",
+      "description": "Suppliers, third-party contracts, SLAs, procurement, portability, and counterparty risk.",
+      "positive_terms": ["vendor", "supplier", "contract", "sla", "procurement", "renewal", "counterparty", "lock-in", "export", "portability"],
+      "contradicting_terms": ["in-house", "self-hosted only", "no third party"],
+      "linked_question_set_ids": ["qs_vendor_procurement", "qs_counterparty_diligence"],
+      "default_sensitivity_0_100": 65.0
+    },
+    {
+      "label_id": "knowledge_continuity",
+      "facet": "operational_function",
+      "description": "Documentation, taxonomy, onboarding, handoffs, bitemporal history, and search hygiene.",
+      "positive_terms": ["onboarding", "handoff", "runbook", "taxonomy", "ontology", "index", "search", "retrieval", "backup", "archive", "history", "scd2"],
+      "contradicting_terms": ["ephemeral", "one-off scratch", "discard"],
+      "linked_question_set_ids": ["qs_knowledge_hygiene", "qs_role_handoff"],
+      "default_sensitivity_0_100": 45.0
+    },
+    {
+      "label_id": "release_delivery",
+      "facet": "operational_function",
+      "description": "Deployments, packaging, CI checks, go-live gates, versioning, and launch verification.",
+      "positive_terms": ["release", "deploy", "launch", "rollout", "ci", "wheel", "package", "canary", "migration", "version", "ship"],
+      "contradicting_terms": ["brainstorm", "exploratory sketch", "archived"],
+      "linked_question_set_ids": ["qs_launch_readiness"],
+      "default_sensitivity_0_100": 60.0
+    },
+    {
+      "label_id": "agent_orchestration",
+      "facet": "operational_function",
+      "description": "Multi-agent workers, queues, concurrency, CRDT logs, rate limits, and automated supervisors.",
+      "positive_terms": ["agent", "worker", "orchestrator", "queue", "crdt", "daemon", "supervisor", "cron", "rate limit", "retry", "circuit breaker"],
+      "contradicting_terms": ["manual only", "offline paper"],
+      "linked_question_set_ids": ["qs_multi_agent_ops"],
+      "default_sensitivity_0_100": 70.0
+    },
+    {
+      "label_id": "primary_observation",
+      "facet": "epistemic_character",
+      "description": "Directly measured telemetry, primary filing, executable receipt, or signed record.",
+      "positive_terms": ["measured", "observed", "primary", "log", "receipt", "checksum", "sha256", "timestamped", "executed", "live probe"],
+      "contradicting_terms": ["modeled", "estimated", "hypothetical", "projected"],
+      "linked_question_set_ids": ["qs_research_synthesis"],
+      "default_sensitivity_0_100": 40.0
+    },
+    {
+      "label_id": "secondary_synthesis",
+      "facet": "epistemic_character",
+      "description": "Derived summary, synthesis memo, cross-document comparison, or modeled projection.",
+      "positive_terms": ["summary", "synthesis", "overview", "modeled", "estimate", "projection", "forecast", "digest", "brief", "compiled"],
+      "contradicting_terms": ["raw dump", "unprocessed primary"],
+      "linked_question_set_ids": ["qs_research_synthesis", "qs_knowledge_hygiene"],
+      "default_sensitivity_0_100": 40.0
+    },
+    {
+      "label_id": "active_dispute",
+      "facet": "epistemic_character",
+      "description": "Competing claims, objections, tension, mismatches, or unresolved review conflicts.",
+      "positive_terms": ["dispute", "conflict", "contradicts", "disagreement", "objection", "tension", "competing", "contested", "mismatch", "appeal"],
+      "contradicting_terms": ["unanimous", "settled", "consensus reached"],
+      "linked_question_set_ids": ["qs_research_synthesis", "qs_counterparty_diligence", "qs_escalation_triage"],
+      "default_sensitivity_0_100": 72.0
+    },
+    {
+      "label_id": "stale_supersession",
+      "facet": "epistemic_character",
+      "description": "Outdated snapshot, deprecated draft, overdue review, or superseded version.",
+      "positive_terms": ["stale", "outdated", "superseded", "deprecated", "legacy", "overdue", "expired", "retired", "prior version"],
+      "contradicting_terms": ["current verified", "latest live", "effective now"],
+      "linked_question_set_ids": ["qs_knowledge_hygiene"],
+      "default_sensitivity_0_100": 50.0
+    },
+    {
+      "label_id": "unverified_claim",
+      "facet": "epistemic_character",
+      "description": "Missing references, unconfirmed assertion, unknown status, or placeholder draft.",
+      "positive_terms": ["unverified", "unknown", "pending", "missing", "unconfirmed", "draft", "assumed", "tbd", "placeholder", "gap"],
+      "contradicting_terms": ["verified live", "confirmed receipt", "signed off"],
+      "linked_question_set_ids": ["qs_research_synthesis", "qs_policy_compliance"],
+      "default_sensitivity_0_100": 62.0
+    },
+    {
+      "label_id": "public_commons",
+      "facet": "sensitivity_scope",
+      "description": "Publicly publishable knowledge, open-source docs, standards, or shared reference material.",
+      "positive_terms": ["public", "open source", "mit", "commons", "published", "directory", "specification", "readme", "reference"],
+      "contradicting_terms": ["restricted", "private", "confidential", "internal only"],
+      "linked_question_set_ids": ["qs_launch_readiness"],
+      "default_sensitivity_0_100": 15.0
+    },
+    {
+      "label_id": "internal_operational",
+      "facet": "sensitivity_scope",
+      "description": "Internal runbooks, coordination notes, metrics, and team workflow artifacts.",
+      "positive_terms": ["internal", "team", "department", "runbook", "sop", "backlog", "sprint", "playbook", "workspace"],
+      "contradicting_terms": ["public release", "external announcement"],
+      "linked_question_set_ids": ["qs_role_handoff", "qs_knowledge_hygiene"],
+      "default_sensitivity_0_100": 50.0
+    },
+    {
+      "label_id": "restricted_review",
+      "facet": "sensitivity_scope",
+      "description": "Sensitive, tenant-isolated, legal, disputed, or privileged records requiring narrow scope.",
+      "positive_terms": ["restricted", "confidential", "privileged", "tenant", "isolated", "sensitive", "vault", "legal", "redacted", "nda"],
+      "contradicting_terms": ["public", "open commons", "anonymous sample"],
+      "linked_question_set_ids": ["qs_access_governance", "qs_policy_compliance"],
+      "default_sensitivity_0_100": 90.0
+    },
+    {
+      "label_id": "credential_risk",
+      "facet": "sensitivity_scope",
+      "description": "Mentions tokens, API keys, passwords, cookies, IAM scopes, or sharing permissions.",
+      "positive_terms": ["token", "secret", "password", "cookie", "session", "credential", "api key", "oauth", "permission", "iam", "sharing link"],
+      "contradicting_terms": ["zero secrets", "env var slot only", "sanitized"],
+      "linked_question_set_ids": ["qs_access_governance"],
+      "default_sensitivity_0_100": 95.0
+    },
+    {
+      "label_id": "immediate_triage",
+      "facet": "action_horizon",
+      "description": "Urgent deadline, active break, safety trigger, or blocking dependency needing action now.",
+      "positive_terms": ["urgent", "immediate", "critical", "blocker", "deadline", "cutoff", "outage", "stop", "asap", "safety"],
+      "contradicting_terms": ["backlog", "someday", "archive", "low priority"],
+      "linked_question_set_ids": ["qs_incident_root_cause", "qs_escalation_triage"],
+      "default_sensitivity_0_100": 80.0
+    },
+    {
+      "label_id": "near_term_cycle",
+      "facet": "action_horizon",
+      "description": "Scheduled deliverable, release task, renewal, or review inside the current cycle.",
+      "positive_terms": ["milestone", "checkpoint", "scheduled", "sprint", "weekly", "monthly", "launch", "renewal", "handoff", "next step"],
+      "contradicting_terms": ["retired", "frozen", "long term vision"],
+      "linked_question_set_ids": ["qs_launch_readiness", "qs_role_handoff"],
+      "default_sensitivity_0_100": 50.0
+    },
+    {
+      "label_id": "strategic_horizon",
+      "facet": "action_horizon",
+      "description": "Multi-quarter architecture, platform direction, capital strategy, or compounding bets.",
+      "positive_terms": ["strategy", "roadmap", "architecture", "platform", "north star", "portfolio", "compounding", "optionality", "moat", "open core"],
+      "contradicting_terms": ["one-off fix", "hotfix"],
+      "linked_question_set_ids": ["qs_capital_grant_review", "qs_vendor_procurement"],
+      "default_sensitivity_0_100": 55.0
+    },
+    {
+      "label_id": "monitor_only",
+      "facet": "action_horizon",
+      "description": "Report-only watch item requiring observation without active intervention.",
+      "positive_terms": ["monitor", "watch", "observe", "report only", "telemetry", "baseline", "passive", "read only"],
+      "contradicting_terms": ["execute now", "deploy", "intervene"],
+      "linked_question_set_ids": ["qs_knowledge_hygiene"],
+      "default_sensitivity_0_100": 35.0
+    },
+    {
+      "label_id": "high_leverage",
+      "facet": "value_and_risk",
+      "description": "Reusable primitive, automation multiplier, or asymmetric upside initiative.",
+      "positive_terms": ["reusable", "multiplier", "automation", "leverage", "template", "generator", "compound", "upside", "scalable", "marketplace"],
+      "contradicting_terms": ["one-off manual", "non-reusable"],
+      "linked_question_set_ids": ["qs_capital_grant_review", "qs_launch_readiness"],
+      "default_sensitivity_0_100": 45.0
+    },
+    {
+      "label_id": "reversibility_low",
+      "facet": "value_and_risk",
+      "description": "Destructive, public, legal, external-send, or hard-to-undo state transition.",
+      "positive_terms": ["irreversible", "destructive", "delete", "publish", "broadcast", "external send", "terminate", "transfer", "production deploy"],
+      "contradicting_terms": ["read only", "dry run", "reversible", "staging"],
+      "linked_question_set_ids": ["qs_launch_readiness", "qs_access_governance", "qs_multi_agent_ops"],
+      "default_sensitivity_0_100": 92.0
+    },
+    {
+      "label_id": "cost_exposure",
+      "facet": "value_and_risk",
+      "description": "Variable spend, compute quota, storage exhaustion, penalties, or billing commitments.",
+      "positive_terms": ["spend", "billing", "quota", "overage", "disk full", "gpu", "egress", "fee", "penalty", "subscription", "burn"],
+      "contradicting_terms": ["free tier", "zero spend", "local stdlib"],
+      "linked_question_set_ids": ["qs_vendor_procurement", "qs_capital_grant_review"],
+      "default_sensitivity_0_100": 72.0
+    }
+  ]
+}

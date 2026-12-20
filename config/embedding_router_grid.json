@@ -1,0 +1,81 @@
+{
+  "schema_id": "universal.embedding_router_grid.v1",
+  "grid_id": "embedding_router_default_grid",
+  "generation": 1,
+  "default_backend": "deterministic_hash_tfidf_local",
+  "vector": {
+    "dim": 256,
+    "char_ngram_min": 3,
+    "char_ngram_max": 4,
+    "word_unigram_weight": 1.6,
+    "word_bigram_weight": 1.2,
+    "char_ngram_weight": 0.45,
+    "digest_bytes": 8,
+    "norm_epsilon": 1e-12,
+    "similarity_scale_max": 100.0,
+    "rounding_digits": 2
+  },
+  "tagging": {
+    "lexical_hit_weight": 26.0,
+    "lexical_saturation_k": 1.8,
+    "embedding_blend_weight": 0.55,
+    "lexical_blend_weight": 0.45,
+    "contradiction_hit_weight": 34.0,
+    "contradiction_saturation_k": 1.4,
+    "min_active_score": 12.0,
+    "top_k_labels_per_facet": 3,
+    "top_k_overall_labels": 8,
+    "top_k_question_sets": 4,
+    "ambiguity_gap_warn": 12.0,
+    "question_set_label_weight": 0.65,
+    "question_set_embed_weight": 0.35,
+    "existing_tag_boost": 18.0
+  },
+  "bands": {
+    "strong_match_min": 68.0,
+    "moderate_match_min": 42.0,
+    "weak_match_min": 18.0
+  },
+  "backend_slots": {
+    "deterministic_hash_tfidf_local": {
+      "kind": "offline_deterministic",
+      "requires_network": false,
+      "requires_api_key": false,
+      "env_slots": [],
+      "dimension_default": 256,
+      "notes": "Zero-dependency local feature-hashing baseline with stable Blake2b projections; works air-gapped with zero third-party packages."
+    },
+    "edge_managed_embed": {
+      "kind": "managed_edge_ai",
+      "requires_network": true,
+      "requires_api_key": true,
+      "env_slots": ["EDGE_EMBED_ENDPOINT", "EDGE_EMBED_MODEL", "EDGE_API_TOKEN"],
+      "dimension_default": 768,
+      "notes": "Edge serverless embedding slot suitable for zero-infrastructure hosted Org Brain deployments."
+    },
+    "cloud_api_embed": {
+      "kind": "managed_cloud_api",
+      "requires_network": true,
+      "requires_api_key": true,
+      "env_slots": ["CLOUD_EMBED_ENDPOINT", "CLOUD_EMBED_MODEL", "CLOUD_EMBED_API_KEY"],
+      "dimension_default": 1536,
+      "notes": "Generic OpenAI-compatible cloud embeddings slot; swap providers strictly through env vars."
+    },
+    "cloud_iam_embed": {
+      "kind": "managed_cloud_iam",
+      "requires_network": true,
+      "requires_api_key": false,
+      "env_slots": ["CLOUD_REGION", "CLOUD_IAM_PROFILE", "CLOUD_IAM_EMBED_MODEL"],
+      "dimension_default": 1024,
+      "notes": "Cloud IAM-authenticated foundation embedding model slot for enterprise VPC accounts."
+    },
+    "external_https_embed": {
+      "kind": "custom_https_gateway",
+      "requires_network": true,
+      "requires_api_key": true,
+      "env_slots": ["CUSTOM_EMBED_URL", "CUSTOM_EMBED_AUTH_HEADER"],
+      "dimension_default": 1024,
+      "notes": "Bring-your-own HTTPS embedding gateway behind corporate proxy or multi-provider router."
+    }
+  }
+}
