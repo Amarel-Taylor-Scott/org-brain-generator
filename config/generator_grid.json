@@ -93,7 +93,12 @@
     },
     "vector_dimensions": {
       "kind": "choice",
-      "choices": [384, 768, 1024, 1536]
+      "choices": [
+        384,
+        768,
+        1024,
+        1536
+      ]
     },
     "backup_retention_days": {
       "kind": "integer_range",
@@ -429,49 +434,115 @@
     "adapter_env_slots": {
       "storage_backend": {
         "sqlite_fts5_local": [],
-        "edge_sql_object_kv": ["EDGE_SQL_DATABASE_ID", "OBJECT_STORE_BUCKET", "KV_FLAGS_NAMESPACE_ID"],
-        "postgres_pgvector": ["POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD", "DATABASE_URL"],
-        "libsql_turso": ["LIBSQL_DATABASE_URL", "LIBSQL_AUTH_TOKEN"],
-        "qdrant_plus_sql": ["QDRANT_ENDPOINT_URL", "QDRANT_API_KEY", "SQL_STORE_DSN"]
+        "edge_sql_object_kv": [
+          "EDGE_SQL_DATABASE_ID",
+          "OBJECT_STORE_BUCKET",
+          "KV_FLAGS_NAMESPACE_ID"
+        ],
+        "postgres_pgvector": [
+          "POSTGRES_DB",
+          "POSTGRES_USER",
+          "POSTGRES_PASSWORD",
+          "DATABASE_URL"
+        ],
+        "libsql_turso": [
+          "LIBSQL_DATABASE_URL",
+          "LIBSQL_AUTH_TOKEN"
+        ],
+        "qdrant_plus_sql": [
+          "QDRANT_ENDPOINT_URL",
+          "QDRANT_API_KEY",
+          "SQL_STORE_DSN"
+        ]
       },
       "graph_backend": {
         "sqlite_recursive_cte": [],
-        "edge_sql_recursive_cte": ["EDGE_SQL_DATABASE_ID"],
-        "postgres_recursive_cte": ["DATABASE_URL"],
+        "edge_sql_recursive_cte": [
+          "EDGE_SQL_DATABASE_ID"
+        ],
+        "postgres_recursive_cte": [
+          "DATABASE_URL"
+        ],
         "embedded_property_graph": [],
-        "external_graph_db": ["GRAPH_DB_ENDPOINT_URL", "GRAPH_DB_AUTH_TOKEN"]
+        "external_graph_db": [
+          "GRAPH_DB_ENDPOINT_URL",
+          "GRAPH_DB_AUTH_TOKEN"
+        ]
       },
       "embedding_backend": {
         "deterministic_lexical_only": [],
-        "edge_managed_embed": ["EDGE_EMBED_BINDING_TOKEN"],
-        "cloud_api_embed": ["EMBEDDING_API_KEY", "EMBEDDING_API_ENDPOINT"],
-        "managed_cloud_bedrock_slot": ["AWS_REGION", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "CLOUD_EMBED_MODEL_ID"],
-        "precomputed_vector_import": ["PRECOMPUTED_VECTOR_MANIFEST_PATH"]
+        "edge_managed_embed": [
+          "EDGE_EMBED_BINDING_TOKEN"
+        ],
+        "cloud_api_embed": [
+          "EMBEDDING_API_KEY",
+          "EMBEDDING_API_ENDPOINT"
+        ],
+        "managed_cloud_bedrock_slot": [
+          "AWS_REGION",
+          "AWS_ACCESS_KEY_ID",
+          "AWS_SECRET_ACCESS_KEY",
+          "CLOUD_EMBED_MODEL_ID"
+        ],
+        "precomputed_vector_import": [
+          "PRECOMPUTED_VECTOR_MANIFEST_PATH"
+        ]
       },
       "inference_provider": {
         "deterministic_zero_llm": [],
-        "edge_managed_ai": ["EDGE_AI_BINDING_TOKEN"],
-        "cloud_frontier_api_slot": ["INFERENCE_API_KEY", "INFERENCE_API_ENDPOINT"],
-        "cloud_managed_bedrock_slot": ["AWS_REGION", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "CLOUD_INFERENCE_MODEL_ID"],
-        "openai_compat_https_slot": ["OPENAI_COMPAT_API_KEY", "OPENAI_COMPAT_BASE_URL", "OPENAI_COMPAT_MODEL"]
+        "edge_managed_ai": [
+          "EDGE_AI_BINDING_TOKEN"
+        ],
+        "cloud_frontier_api_slot": [
+          "INFERENCE_API_KEY",
+          "INFERENCE_API_ENDPOINT"
+        ],
+        "cloud_managed_bedrock_slot": [
+          "AWS_REGION",
+          "AWS_ACCESS_KEY_ID",
+          "AWS_SECRET_ACCESS_KEY",
+          "CLOUD_INFERENCE_MODEL_ID"
+        ],
+        "openai_compat_https_slot": [
+          "OPENAI_COMPAT_API_KEY",
+          "OPENAI_COMPAT_BASE_URL",
+          "OPENAI_COMPAT_MODEL"
+        ]
       },
       "queue_backend": {
         "inline_sync": [],
         "sqlite_poll_queue": [],
-        "edge_async_queue_dlq": ["QUEUE_SIGNING_SECRET", "EDGE_INGEST_QUEUE_NAME"],
-        "external_broker_slot": ["BROKER_ENDPOINT_URL", "BROKER_AUTH_TOKEN"]
+        "edge_async_queue_dlq": [
+          "QUEUE_SIGNING_SECRET",
+          "EDGE_INGEST_QUEUE_NAME"
+        ],
+        "external_broker_slot": [
+          "BROKER_ENDPOINT_URL",
+          "BROKER_AUTH_TOKEN"
+        ]
       },
       "handshake_and_auth": {
         "none_loopback": [],
-        "scoped_api_key_slots": ["API_AUTH_TOKEN_SLOT"],
-        "tenant_handshake_v1": ["HANDSHAKE_SIGNING_SECRET", "EDGE_MCP_AUTH_TOKEN"]
+        "scoped_api_key_slots": [
+          "API_AUTH_TOKEN_SLOT"
+        ],
+        "tenant_handshake_v1": [
+          "HANDSHAKE_SIGNING_SECRET",
+          "EDGE_MCP_AUTH_TOKEN"
+        ]
       }
     },
     "identifier_regex": "^[a-z][a-z0-9_\\-]{1,63}$",
     "namespace_regex": "^[a-z][a-z0-9_]{1,47}$",
     "semver_regex": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.\\-]+)?$",
     "env_slot_regex": "^[A-Z][A-Z0-9_]{1,63}$",
-    "allowed_numeric_literals": [0, 1, -1, 0.0, 1.0],
+    "allowed_numeric_literals": [
+      0,
+      1,
+      -1,
+      0.0,
+      1.0
+    ],
     "em_dash_codepoint": 8212,
     "home_path_pattern": "/(?:home|Users)/[A-Za-z0-9_.-]+",
     "disallowed_local_inference_pattern": "(?i)(?:127\\.0\\.0\\.1|localhost):11434",
@@ -550,8 +621,14 @@
       "exact_query_token": "quartz_ledger_calibration",
       "prefix_query_token": "calibrat*",
       "synonym_map": {
-        "calibration": ["tuning", "alignment"],
-        "verification": ["attestation", "validation"]
+        "calibration": [
+          "tuning",
+          "alignment"
+        ],
+        "verification": [
+          "attestation",
+          "validation"
+        ]
       },
       "scd2_entity_key": "entity_revision_subject",
       "scd2_title_v1": "Revision One Baseline",
@@ -579,27 +656,41 @@
       "sqlite_fts5_local": {
         "family": "storage_adapter",
         "runtime_target": "local_python",
-        "data_backend_compat": ["sqlite_fts5_local"]
+        "data_backend_compat": [
+          "sqlite_fts5_local"
+        ]
       },
       "edge_sql_object_kv": {
         "family": "edge_middleware",
         "runtime_target": "edge_worker",
-        "data_backend_compat": ["edge_sql_object_kv", "sqlite_fts5_local"]
+        "data_backend_compat": [
+          "edge_sql_object_kv",
+          "sqlite_fts5_local"
+        ]
       },
       "postgres_pgvector": {
         "family": "storage_adapter",
         "runtime_target": "hybrid",
-        "data_backend_compat": ["postgres_pgvector", "sqlite_fts5_local"]
+        "data_backend_compat": [
+          "postgres_pgvector",
+          "sqlite_fts5_local"
+        ]
       },
       "libsql_turso": {
         "family": "storage_adapter",
         "runtime_target": "hybrid",
-        "data_backend_compat": ["libsql_turso", "sqlite_fts5_local"]
+        "data_backend_compat": [
+          "libsql_turso",
+          "sqlite_fts5_local"
+        ]
       },
       "qdrant_plus_sql": {
         "family": "storage_adapter",
         "runtime_target": "hybrid",
-        "data_backend_compat": ["qdrant_plus_sql", "sqlite_fts5_local"]
+        "data_backend_compat": [
+          "qdrant_plus_sql",
+          "sqlite_fts5_local"
+        ]
       }
     },
     "plugin_license_tier": "mit_core",
@@ -644,6 +735,7 @@
     "max_matrix_combos_display": 25,
     "min_tenant_namespaces_for_smoke": 2,
     "min_commons_namespaces_for_smoke": 1,
-    "digest_hex_length": 16
+    "digest_hex_length": 16,
+    "banned_analog_copy_regex_hex": "5c6272756c65626f6f5b6b745d5b612d7a5f5d2a7c5c6272756c655b2d5f205d7061636b733f5c627c5c62617070726f7665645c732b283f3a6974656d733f7c72756c65733f7c7265636f7264733f7c636f6e74726f6c733f7c706f6c6963283f3a797c696573297c736f75726365733f7c616e73776572733f7c66656564295c627c5c626163746976655c732b76657269666965645c732b72756c65733f5c62"
   }
 }

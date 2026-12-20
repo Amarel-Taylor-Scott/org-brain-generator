@@ -8,6 +8,7 @@ from pathlib import Path
 from org_brain_generator.blueprint import list_presets, load_preset
 from org_brain_generator.gates import (
     AbsoluteHomePathGate,
+    AnalogEpistemicLanguageGate,
     DomainAgnosticNamingGate,
     SecretFirewallGate,
     StdlibOnlyImportGate,
@@ -56,6 +57,9 @@ def test_repo_passes_naming_em_dash_home_path_and_secret_gates() -> None:
     secrets = SecretFirewallGate().scan_tree(REPO_ROOT)
     assert secrets.passed, [f"{x.location}: {x.message}" for x in secrets.findings]
 
+    analog_copy = AnalogEpistemicLanguageGate().scan_tree(REPO_ROOT)
+    assert analog_copy.passed, [f"{x.location}: {x.message}" for x in analog_copy.findings]
+
 
 def test_generated_workspaces_pass_all_hygiene_gates(tmp_path: Path) -> None:
     for entry in list_presets():
@@ -66,6 +70,7 @@ def test_generated_workspaces_pass_all_hygiene_gates(tmp_path: Path) -> None:
         assert ZeroEmDashGate().scan_tree(out_dir).passed
         assert AbsoluteHomePathGate().scan_tree(out_dir).passed
         assert SecretFirewallGate().scan_tree(out_dir).passed
+        assert AnalogEpistemicLanguageGate().scan_tree(out_dir).passed
 
 
 def test_gates_catch_synthetic_violations() -> None:
@@ -78,6 +83,12 @@ def test_gates_catch_synthetic_violations() -> None:
     assert not DomainAgnosticNamingGate().scan_text(f"class {banned_word}_store: pass").passed
     fake_secret = "gh" + "p_" + ("Zz99Yy88" * 4)
     assert not SecretFirewallGate().scan_text(f"token={fake_secret}").passed
+    banned_rb = "rule" + "book"
+    banned_rb_typo = "rule" + "boot"
+    banned_ai = "approved" + " " + "items"
+    assert not AnalogEpistemicLanguageGate().scan_text(f"open {banned_rb}").passed
+    assert not AnalogEpistemicLanguageGate().scan_text(f"open {banned_rb_typo}").passed
+    assert not AnalogEpistemicLanguageGate().scan_text(f"only {banned_ai}").passed
 
 
 def test_skill_md_parity_with_installed_skill() -> None:
