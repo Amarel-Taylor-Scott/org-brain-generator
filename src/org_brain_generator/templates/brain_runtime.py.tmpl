@@ -690,8 +690,10 @@ def merge_crdt_events(
             """
             SELECT event_id, namespace, writer_id, lamport_ts, entity_key, op, payload_json, created_at
             FROM crdt_events
+            WHERE namespace = ?
             ORDER BY lamport_ts, writer_id, event_id
-            """
+            """,
+            (namespace,),
         ).fetchall()
     merged = [dict(row) for row in rows]
     final_clock = max((int(item["lamport_ts"]) for item in merged), default=max_clock)
