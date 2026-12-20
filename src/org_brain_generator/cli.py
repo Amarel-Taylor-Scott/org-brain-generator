@@ -67,6 +67,7 @@ from .canonical_bridge import (
     onboard_canonical_org,
     search_canonical_orgs,
 )
+from .edge_exporter import export_edge_bundle
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -243,6 +244,19 @@ def _build_parser() -> argparse.ArgumentParser:
     p_co.add_argument("--regime", default=None, help="Optional blueprint grid regime override.")
     p_co.add_argument("--budget", type=int, default=None, help="Optional interview pack question-set count.")
     p_co.add_argument("--smoke-test", action="store_true", help="Run 6-case adversarial smoke verification on output workspace.")
+
+    p_eb = sub.add_parser(
+        "export-edge-bundle",
+        help="Export a bulk-upsert hosted_edge_vault JSON bundle with draft-gated contradiction holds and tier recommendation.",
+    )
+    p_eb.add_argument("--org-db", default=None, help="Canonical org testbed SQLite path.")
+    p_eb.add_argument("--org-id", default=None, help="Target canonical_org_id when exporting from --org-db.")
+    p_eb.add_argument("--qset-db", default=None, help="Optional question-set SQLite path for pending interrogatory drafts.")
+    p_eb.add_argument("--workspace-dir", default=None, help="Generated Org Brain workspace directory (alternative to --org-db/--org-id).")
+    p_eb.add_argument("--out", required=True, help="Output JSON path for universal.edge_vault_upsert_bundle.v1.")
+    p_eb.add_argument("--regime", default=None, help="Optional blueprint grid regime override.")
+    p_eb.add_argument("--qset-budget", type=int, default=None, help="Optional pending interrogatory count when --qset-db is used.")
+    p_eb.add_argument("--vault-count", type=int, default=None, help="Optional target vault count for multi-vault tier fit.")
 
     return parser
 
@@ -641,6 +655,33 @@ def main(argv: Sequence[str] | None = None) -> int:
                     budget=args.budget,
                     run_smoke=bool(args.smoke_test),
                 ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "export-edge-bundle":
+            out_path = Path(args.out)
+            bundle = export_edge_bundle(
+                out_path=out_path,
+                org_db_path=Path(args.org_db) if args.org_db else None,
+                canonical_org_id=args.org_id,
+                qset_db_path=Path(args.qset_db) if args.qset_db else None,
+                workspace_dir=Path(args.workspace_dir) if args.workspace_dir else None,
+                regime=args.regime,
+                qset_budget=args.qset_budget,
+                vault_count=args.vault_count,
+            )
+            _emit_json(
+                {
+                    "ok": True,
+                    "schema_id": bundle["schema_id"],
+                    "brain_id": bundle["brain_id"],
+                    "target_namespace": bundle["target_namespace"],
+                    "out_path": str(out_path),
+                    "record_counts": bundle["record_counts"],
+                    "tier_fit_recommendation": bundle["tier_fit_recommendation"],
+                    "required_env_vars": bundle["upload_instructions"]["required_env_vars"],
+                },
                 indent=indent,
             )
             return 0

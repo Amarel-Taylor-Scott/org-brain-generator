@@ -1,11 +1,11 @@
 ---
 name: org-brain-generator
-description: Pure-stdlib generator and companion skill for producing self-contained, tenant-isolated Org Brain workspaces across 6 composable architecture axes and 7 built-in presets, plus 0-100 analog epistemic scoring, 120.8B-context multi-probe question-set catalogs, synthetic virtual-enterprise fleets, and canonical organization onboarding.
+description: Pure-stdlib generator and companion skill for producing self-contained, tenant-isolated Org Brain workspaces across 6 composable architecture axes and 7 built-in presets, plus 0-100 analog epistemic scoring, 120.8B-context multi-probe question-set catalogs, synthetic virtual-enterprise fleets, canonical organization onboarding, and hosted_edge_vault bulk-upsert bundle export.
 ---
 
 # org-brain-generator
 
-Use this skill when generating a standalone Org Brain workspace from a declarative JSON blueprint (`universal.org_brain_blueprint.v1`) or one of 7 built-in presets, scoring non-binary `0-100` analog contentions and calibration, synthesizing or searching `200,000+` multi-probe question sets across `120.8B` organizational contexts, building virtual-enterprise test fleets, or onboarding a `canonical_org_id` into a runnable workspace and tailored interview pack.
+Use this skill when generating a standalone Org Brain workspace from a declarative JSON blueprint (`universal.org_brain_blueprint.v1`) or one of 7 built-in presets, scoring non-binary `0-100` analog contentions and calibration, synthesizing or searching `200,000+` multi-probe question sets across `120.8B` organizational contexts, building virtual-enterprise test fleets, onboarding a `canonical_org_id` into a runnable workspace and tailored interview pack, or exporting a `universal.edge_vault_upsert_bundle.v1` JSON payload for bulk upsert into a `hosted_edge_vault`.
 
 ## Scope and Guarantees
 
@@ -26,7 +26,7 @@ Use this skill when generating a standalone Org Brain workspace from a declarati
 - `handshake_and_auth`: `none_loopback`, `scoped_api_key_slots`, `tenant_handshake_v1`.
 - Presets: `solo_local_sqlite`, `edge_serverless_stack`, `self_hosted_sovereign`, `multi_tenant_agency_fleet`, `research_verification_brain`, `hybrid_local_plus_edge_sync`, `zero_llm_airgapped_catalog`.
 
-## Complete 30-Subcommand CLI Reference
+## Complete 34-Subcommand CLI Reference
 
 ### 1. Workspace Blueprint and Adversarial Smoke Commands (`6`)
 ```bash
@@ -71,7 +71,7 @@ org-brain-generator qset-readiness --db /tmp/question_sets_200k.sqlite --org-id 
 org-brain-generator qset-explorer --db /tmp/question_sets_200k.sqlite --out-html /tmp/QUESTION_SET_EXPLORER.html
 ```
 
-### 5. Virtual Enterprise Fleet and Canonical Org Onboarding Commands (`6`)
+### 5. Virtual Enterprise Fleet, Canonical Onboarding, and Edge Bundle Export Commands (`7`)
 ```bash
 org-brain-generator org-fleet-build --db /tmp/virtual_org_fleet.sqlite --count 1000
 org-brain-generator org-fleet-export-tree --db /tmp/virtual_org_fleet.sqlite --org-id org_0 --out-dir /tmp/org_tree
@@ -79,6 +79,7 @@ org-brain-generator org-fleet-export-shards --db /tmp/virtual_org_fleet.sqlite -
 org-brain-generator org-fleet-bench --db /tmp/virtual_org_fleet.sqlite
 org-brain-generator canonical-search --org-db /tmp/org_testbed.sqlite --query "Pittsburgh" --tier real_public_smb
 org-brain-generator onboard-canonical-org --org-db /tmp/org_testbed.sqlite --qset-db /tmp/question_sets_200k.sqlite --org-id smb::SAMPLE_01 --out-dir /tmp/onboarded --smoke-test
+org-brain-generator export-edge-bundle --org-db /tmp/org_testbed.sqlite --qset-db /tmp/question_sets_200k.sqlite --org-id smb::SAMPLE_01 --out /tmp/edge_bundle.json
 ```
 
 ## Adversarial Smoke Suite (6 Cases)

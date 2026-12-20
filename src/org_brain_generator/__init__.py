@@ -91,6 +91,11 @@ from .situation_matrix import (
     prioritize_for_business,
 )
 from .smoke_tester import SmokeCaseResult, SmokeReport, run_smoke_test
+from .edge_exporter import (
+    export_edge_bundle,
+    load_edge_exporter_grid,
+    recommend_tier_fit,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -99,7 +104,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "__version__",
@@ -149,6 +154,7 @@ __all__ = [
     "evaluate_calibration",
     "evaluate_contention",
     "export_catalog_sqlite",
+    "export_edge_bundle",
     "export_explorer_html",
     "export_interview_pack",
     "export_sharded_drive_packs",
@@ -164,6 +170,7 @@ __all__ = [
     "load_analog_grid",
     "load_blueprint",
     "load_config",
+    "load_edge_exporter_grid",
     "load_embedding_router_grid",
     "load_factory_grid",
     "load_families_catalog",
@@ -176,6 +183,7 @@ __all__ = [
     "load_virtual_org_grid",
     "prioritize_for_business",
     "rank_candidates",
+    "recommend_tier_fit",
     "resolve_analog_grid_path",
     "resolve_analog_regime",
     "run_contention_benchmark",

@@ -1,0 +1,83 @@
+{
+  "schema_id": "universal.edge_exporter_grid.v1",
+  "version": "1.0.0",
+  "bundle_schema_id": "universal.edge_vault_upsert_bundle.v1",
+  "limits": {
+    "json_indent": 2,
+    "default_qset_budget": 6,
+    "min_qset_budget": 1,
+    "max_qset_budget": 200,
+    "default_workspace_probe_count": 3,
+    "max_synthetic_contradiction_placeholders": 25,
+    "max_topic_key_length": 96,
+    "max_records_per_bundle": 5000,
+    "default_vault_count": 1,
+    "score_round_digits": 2
+  },
+  "statuses": {
+    "baseline_fact_or_control": "approved",
+    "contradiction_or_pending_probe": "draft",
+    "hold_signal_code": "HOLD_PENDING_DRAFT"
+  },
+  "tier_thresholds": [
+    {
+      "tier_id": "free_sandbox",
+      "label": "Free Sandbox",
+      "max_rules": 25,
+      "max_vaults": 1,
+      "multi_vault": false,
+      "summary": "Single hosted_edge_vault up to 25 scoped rules for evaluation and policy grading."
+    },
+    {
+      "tier_id": "pro",
+      "label": "Pro Single-Vault",
+      "max_rules": 250,
+      "max_vaults": 1,
+      "multi_vault": false,
+      "summary": "Production hosted_edge_vault up to 250 active and draft-gated rules."
+    },
+    {
+      "tier_id": "team_ops",
+      "label": "Team Operations",
+      "max_rules": 1000,
+      "max_vaults": 1,
+      "multi_vault": false,
+      "summary": "High-density hosted_edge_vault up to 1000 rules with multi-role contention holds."
+    },
+    {
+      "tier_id": "agency",
+      "label": "Multi-Vault Partner Fleet",
+      "max_rules": null,
+      "max_vaults": null,
+      "multi_vault": true,
+      "summary": "Multi-vault fleet management exceeding 1000 rules or spanning multiple isolated tenant vaults."
+    }
+  ],
+  "upload_contract": {
+    "target_surface": "hosted_edge_vault",
+    "endpoint_slot_kind": "managed_edge_endpoint",
+    "http_method": "POST",
+    "endpoint_path": "/api/v1/scoped-records/bulk-upsert",
+    "endpoint_env_var": "MANAGED_EDGE_ENDPOINT_URL",
+    "api_key_env_var": "TELEION_API_KEY",
+    "namespace_header": "X-Tenant-Namespace",
+    "draft_gate_note": "Records exported with status='draft' activate HOLD_PENDING_DRAFT immediately inside the hosted_edge_vault until reviewed and promoted to status='approved'."
+  },
+  "default_tags": {
+    "baseline": [
+      "baseline",
+      "verified_control"
+    ],
+    "contradiction": [
+      "contradiction",
+      "hold_pending_draft"
+    ],
+    "interrogatory": [
+      "interrogatory",
+      "hold_pending_draft"
+    ],
+    "workspace_record": [
+      "workspace_record"
+    ]
+  }
+}
