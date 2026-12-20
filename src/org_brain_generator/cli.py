@@ -8,6 +8,17 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
+from .analog_epistemic import (
+    AnalogConfigError,
+    evaluate_calibration,
+    evaluate_contention,
+    list_dimension_sets,
+    load_analog_grid,
+    rank_candidates,
+    score_profile,
+    score_question,
+    validate_analog_payload,
+)
 from .blueprint import (
     BlueprintValidationError,
     apply_blueprint_overrides,
@@ -67,6 +78,34 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_grid = sub.add_parser("grid-status", help="Inspect active configuration settings grid.")
     p_grid.add_argument("--regime", default=None, help="Grid regime override.")
+
+    p_dims = sub.add_parser("analog-dimensions", help="List declared 0-100 analog dimension sets.")
+    p_dims.add_argument("--analog-grid", default=None, help="Optional analog grid JSON path.")
+
+    p_cont = sub.add_parser("analog-contention", help="Evaluate dual-channel contention JSON.")
+    p_cont.add_argument("input_json", help="Path to contention payload JSON.")
+    p_cont.add_argument("--regime", default=None, help="Analog regime override.")
+    p_cont.add_argument("--analog-grid", default=None, help="Optional analog grid JSON path.")
+
+    p_q = sub.add_parser("analog-question", help="Score an interrogatory question analogly.")
+    p_q.add_argument("input_json", help="Path to question payload JSON.")
+    p_q.add_argument("--regime", default=None, help="Analog regime override.")
+    p_q.add_argument("--analog-grid", default=None, help="Optional analog grid JSON path.")
+
+    p_score = sub.add_parser("analog-score", help="Score a single entity profile analogly.")
+    p_score.add_argument("input_json", help="Path to entity profile JSON.")
+    p_score.add_argument("--regime", default=None, help="Analog regime override.")
+    p_score.add_argument("--analog-grid", default=None, help="Optional analog grid JSON path.")
+
+    p_rank = sub.add_parser("analog-rank", help="Rank candidates with intervals and Pareto frontier.")
+    p_rank.add_argument("input_json", help="Path to candidates JSON.")
+    p_rank.add_argument("--regime", default=None, help="Analog regime override.")
+    p_rank.add_argument("--analog-grid", default=None, help="Optional analog grid JSON path.")
+
+    p_cal = sub.add_parser("analog-calibrate", help="Compute Brier Skill, ECE, and sharpness.")
+    p_cal.add_argument("input_json", help="Path to calibration observations JSON.")
+    p_cal.add_argument("--regime", default=None, help="Analog regime override.")
+    p_cal.add_argument("--analog-grid", default=None, help="Optional analog grid JSON path.")
 
     return parser
 
@@ -138,9 +177,101 @@ def main(argv: Sequence[str] | None = None) -> int:
             _emit_json(grid.summary(args.regime), indent=indent)
             return 0
 
+        if args.command == "analog-dimensions":
+            a_grid = load_analog_grid(args.analog_grid)
+            _emit_json(list_dimension_sets(a_grid), indent=indent)
+            return 0
+
+        if args.command == "analog-contention":
+            a_grid = load_analog_grid(args.analog_grid)
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                evaluate_contention(
+                    contention_id=str(payload["contention_id"]),
+                    support_0_100=payload.get("support_0_100"),
+                    refutation_0_100=payload.get("refutation_0_100"),
+                    support_mentions=payload.get("support_mentions"),
+                    refutation_mentions=payload.get("refutation_mentions"),
+                    comments=payload.get("comments"),
+                    regime=args.regime,
+                    grid=a_grid,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "analog-question":
+            a_grid = load_analog_grid(args.analog_grid)
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                score_question(
+                    question_id=str(payload["question_id"]),
+                    dimensions=dict(payload.get("dimensions", {})),
+                    abstained_with_reason=bool(payload.get("abstained_with_reason", False)),
+                    has_missing_ref=bool(payload.get("has_missing_ref", False)),
+                    regime=args.regime,
+                    grid=a_grid,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "analog-score":
+            a_grid = load_analog_grid(args.analog_grid)
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                score_profile(
+                    entity_id=str(payload["entity_id"]),
+                    dimensions=dict(payload.get("dimensions", {})),
+                    contention=payload.get("contention"),
+                    hard_invariants=payload.get("hard_invariants"),
+                    regime=args.regime,
+                    grid=a_grid,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "analog-rank":
+            a_grid = load_analog_grid(args.analog_grid)
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                rank_candidates(
+                    list(payload.get("candidates", [])),
+                    regime=args.regime,
+                    grid=a_grid,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "analog-calibrate":
+            a_grid = load_analog_grid(args.analog_grid)
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                evaluate_calibration(
+                    list(payload.get("observations", [])),
+                    regime=args.regime,
+                    grid=a_grid,
+                ),
+                indent=indent,
+            )
+            return 0
+
         parser.error(f"Unknown command: {args.command}")
         return 1
     except (
+        AnalogConfigError,
         BlueprintValidationError,
         GridValidationError,
         FileNotFoundError,

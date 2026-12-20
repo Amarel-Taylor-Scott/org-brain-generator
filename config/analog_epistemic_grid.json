@@ -1,0 +1,344 @@
+{
+  "schema_id": "universal.analog_epistemic_grid.v1",
+  "grid_id": "analog_epistemic_default_grid",
+  "generation": 1,
+  "default_regime": "default",
+  "lifecycle_order": [
+    "represented",
+    "applicable",
+    "proposed",
+    "dispatched",
+    "evaluated",
+    "verified",
+    "promoted"
+  ],
+  "scale": {
+    "min": 0.0,
+    "max": 100.0,
+    "signed_min": -100.0,
+    "signed_max": 100.0,
+    "half": 50.0,
+    "rounding_digits": 2,
+    "harmonic_factor": 2.0
+  },
+  "epistemic_origins": [
+    "measured",
+    "inferred",
+    "modeled",
+    "synthetic",
+    "unknown"
+  ],
+  "hard_invariant_keys": [
+    "secret_firewall_violation",
+    "tenant_isolation_violation",
+    "cannot_link_violation",
+    "integrity_hash_mismatch"
+  ],
+  "dimension_sets": {
+    "D1_epistemic_grounding": {
+      "axes": [
+        "confidence",
+        "strength",
+        "evidence_coverage",
+        "specificity",
+        "falsifiability",
+        "corroboration_depth",
+        "abstention_honesty"
+      ]
+    },
+    "D2_contentions": {
+      "axes": [
+        "support_strength",
+        "refutation_strength",
+        "tension_index",
+        "signed_balance",
+        "hypothesis_diversity",
+        "unresolved_objections",
+        "dispute_volatility"
+      ]
+    },
+    "D3_comments_annotations": {
+      "axes": [
+        "comment_salience",
+        "author_authority",
+        "critique_specificity",
+        "constructiveness",
+        "resolution_progress",
+        "signal_intensity",
+        "consensus_convergence"
+      ]
+    },
+    "D4_mentions_lineage": {
+      "axes": [
+        "mention_density",
+        "effective_independent_sources",
+        "echo_duplication_ratio",
+        "primary_source_share",
+        "quote_span_alignment",
+        "entity_link_confidence",
+        "source_independence"
+      ]
+    },
+    "D5_temporal_decay": {
+      "axes": [
+        "freshness",
+        "temporal_stability",
+        "effective_window_coverage",
+        "supersession_pressure",
+        "lead_time_margin",
+        "cadence_regularity",
+        "decay_rate_sensitivity"
+      ]
+    },
+    "D6_questions_interrogatory": {
+      "axes": [
+        "question_clarity",
+        "answer_completeness",
+        "premise_validity",
+        "dependency_satisfaction",
+        "scope_boundedness",
+        "decision_leverage",
+        "evidence_sufficiency"
+      ]
+    },
+    "D7_graph_topology": {
+      "axes": [
+        "path_reliability",
+        "bridge_betweenness",
+        "neighborhood_coherence",
+        "ontology_conformance",
+        "redundancy_resilience",
+        "isolation_margin",
+        "cross_partition_sensitivity"
+      ]
+    },
+    "D8_operational_safety": {
+      "axes": [
+        "reversibility",
+        "blast_radius",
+        "rate_limit_headroom",
+        "policy_alignment",
+        "human_review_urgency",
+        "auditability",
+        "escalation_need"
+      ]
+    },
+    "D9_economic_priority": {
+      "axes": [
+        "expected_value",
+        "urgency",
+        "cost_efficiency",
+        "confidence_adjusted_ev",
+        "compounding_leverage",
+        "optionality",
+        "capacity_fit"
+      ]
+    },
+    "D10_calibration_meta": {
+      "axes": [
+        "historical_brier_skill",
+        "calibration_alignment",
+        "sharpness",
+        "sample_adequacy",
+        "judge_disagreement",
+        "model_variance",
+        "drift_sensitivity"
+      ]
+    }
+  },
+  "lower_is_better_axes": [
+    "blast_radius",
+    "unresolved_objections",
+    "echo_duplication_ratio",
+    "tension_index",
+    "dispute_volatility",
+    "supersession_pressure",
+    "decay_rate_sensitivity",
+    "cross_partition_sensitivity",
+    "human_review_urgency",
+    "escalation_need",
+    "judge_disagreement",
+    "model_variance",
+    "drift_sensitivity"
+  ],
+  "axes": {
+    "tension_min_blend": { "type": "float_range", "low": 0.0, "high": 1.0, "default": 0.5 },
+    "echo_decay_factor": { "type": "float_range", "low": 0.0, "high": 0.9, "default": 0.15 },
+    "source_half_saturation": { "type": "float_range", "low": 0.5, "high": 12.0, "default": 2.5 },
+    "mention_blend_weight": { "type": "float_range", "low": 0.0, "high": 1.0, "default": 0.5 },
+    "comment_blend_weight": { "type": "float_range", "low": 0.0, "high": 1.0, "default": 0.5 },
+    "tension_penalty_weight": { "type": "float_range", "low": 0.0, "high": 0.6, "default": 0.18 },
+    "staleness_penalty_weight": { "type": "float_range", "low": 0.0, "high": 0.5, "default": 0.12 },
+    "interval_missing_spread": { "type": "float_range", "low": 0.0, "high": 50.0, "default": 24.0 },
+    "interval_tension_spread": { "type": "float_range", "low": 0.0, "high": 40.0, "default": 16.0 },
+    "interval_echo_spread": { "type": "float_range", "low": 0.0, "high": 30.0, "default": 10.0 },
+    "low_independence_threshold": { "type": "float_range", "low": 0.0, "high": 100.0, "default": 35.0 },
+    "low_independence_ceiling": { "type": "float_range", "low": 10.0, "high": 100.0, "default": 62.0 },
+    "unverified_ceiling": { "type": "float_range", "low": 0.0, "high": 100.0, "default": 48.0 },
+    "high_objection_threshold": { "type": "float_range", "low": 0.0, "high": 100.0, "default": 65.0 },
+    "high_objection_ceiling": { "type": "float_range", "low": 10.0, "high": 100.0, "default": 58.0 },
+    "sparse_signal_max": { "type": "float_range", "low": 1.0, "high": 50.0, "default": 15.0 },
+    "contested_tension_min": { "type": "float_range", "low": 20.0, "high": 95.0, "default": 55.0 },
+    "strong_balance_min": { "type": "float_range", "low": 20.0, "high": 95.0, "default": 50.0 },
+    "leaning_balance_min": { "type": "float_range", "low": 5.0, "high": 60.0, "default": 18.0 },
+    "leading_score_min": { "type": "float_range", "low": 50.0, "high": 99.0, "default": 78.0 },
+    "caveat_score_min": { "type": "float_range", "low": 30.0, "high": 85.0, "default": 58.0 },
+    "weak_score_max": { "type": "float_range", "low": 5.0, "high": 50.0, "default": 35.0 },
+    "comment_weight_salience": { "type": "float_range", "low": 0.0, "high": 5.0, "default": 1.4 },
+    "comment_weight_authority": { "type": "float_range", "low": 0.0, "high": 5.0, "default": 1.3 },
+    "comment_weight_specificity": { "type": "float_range", "low": 0.0, "high": 5.0, "default": 1.5 },
+    "comment_weight_freshness": { "type": "float_range", "low": 0.0, "high": 5.0, "default": 0.9 },
+    "comment_weight_constructiveness": { "type": "float_range", "low": 0.0, "high": 5.0, "default": 0.7 },
+    "comment_dispersion_weight": { "type": "float_range", "low": 0.0, "high": 2.0, "default": 1.0 },
+    "abstention_honesty_floor": { "type": "float_range", "low": 0.0, "high": 100.0, "default": 75.0 },
+    "abstention_honesty_with_ref": { "type": "float_range", "low": 0.0, "high": 100.0, "default": 90.0 },
+    "action_ready_min": { "type": "float_range", "low": 50.0, "high": 99.0, "default": 80.0 },
+    "usable_caveat_min": { "type": "float_range", "low": 30.0, "high": 85.0, "default": 60.0 },
+    "needs_evidence_min": { "type": "float_range", "low": 10.0, "high": 65.0, "default": 35.0 },
+    "blocked_dep_max": { "type": "float_range", "low": 0.0, "high": 70.0, "default": 35.0 },
+    "calibration_bins": { "type": "integer_range", "low": 2, "high": 20, "default": 10 },
+    "baseline_brier_reference": { "type": "float_range", "low": 0.05, "high": 0.5, "default": 0.25 }
+  },
+  "question_weights": {
+    "question_clarity": 1.0,
+    "answer_completeness": 1.6,
+    "evidence_sufficiency": 2.0,
+    "premise_validity": 1.4,
+    "dependency_satisfaction": 1.3,
+    "scope_boundedness": 0.9,
+    "freshness": 1.0,
+    "falsifiability": 1.1,
+    "abstention_honesty": 1.2,
+    "decision_leverage": 0.8
+  },
+  "regimes": {
+    "default": {
+      "description": "Balanced analog epistemic scoring across grounding, freshness, and strategic value.",
+      "params": {},
+      "ranking_weights": {
+        "confidence": 2.0,
+        "strength": 1.8,
+        "evidence_coverage": 1.6,
+        "source_independence": 1.4,
+        "freshness": 1.1,
+        "expected_value": 1.5,
+        "cost_efficiency": 0.9,
+        "policy_alignment": 1.1,
+        "reversibility": 0.8,
+        "blast_radius": 1.0,
+        "ontology_conformance": 1.0,
+        "path_reliability": 0.9,
+        "consensus_convergence": 0.8,
+        "calibration_alignment": 0.9
+      }
+    },
+    "strict_audit": {
+      "description": "Verification-heavy regime prioritizing primary evidence, independence, and low tension.",
+      "params": {
+        "tension_penalty_weight": 0.3,
+        "staleness_penalty_weight": 0.2,
+        "low_independence_threshold": 50.0,
+        "low_independence_ceiling": 52.0,
+        "unverified_ceiling": 35.0,
+        "high_objection_threshold": 45.0,
+        "high_objection_ceiling": 48.0,
+        "echo_decay_factor": 0.05,
+        "leading_score_min": 85.0,
+        "caveat_score_min": 65.0
+      },
+      "ranking_weights": {
+        "confidence": 2.2,
+        "strength": 2.0,
+        "evidence_coverage": 2.6,
+        "source_independence": 2.4,
+        "quote_span_alignment": 2.0,
+        "falsifiability": 1.8,
+        "freshness": 1.4,
+        "policy_alignment": 1.6,
+        "ontology_conformance": 1.5,
+        "calibration_alignment": 1.4,
+        "blast_radius": 1.4,
+        "expected_value": 0.5
+      }
+    },
+    "fast_triage": {
+      "description": "Rapid operational triage weighting urgency, leverage, and freshness with wider intervals.",
+      "params": {
+        "tension_penalty_weight": 0.1,
+        "staleness_penalty_weight": 0.18,
+        "interval_missing_spread": 30.0,
+        "leading_score_min": 74.0,
+        "caveat_score_min": 54.0
+      },
+      "ranking_weights": {
+        "urgency": 2.4,
+        "decision_leverage": 2.2,
+        "freshness": 1.8,
+        "expected_value": 1.7,
+        "confidence": 1.2,
+        "strength": 1.0,
+        "reversibility": 1.2,
+        "blast_radius": 1.4,
+        "cost_efficiency": 1.0
+      }
+    },
+    "exploratory": {
+      "description": "Discovery regime surfacing novel hypotheses and upside without zeroing early sparse leads.",
+      "params": {
+        "tension_penalty_weight": 0.06,
+        "staleness_penalty_weight": 0.05,
+        "unverified_ceiling": 72.0,
+        "low_independence_ceiling": 74.0,
+        "interval_missing_spread": 28.0,
+        "leading_score_min": 72.0,
+        "caveat_score_min": 50.0
+      },
+      "ranking_weights": {
+        "expected_value": 2.4,
+        "hypothesis_diversity": 2.0,
+        "optionality": 1.8,
+        "compounding_leverage": 1.6,
+        "strength": 1.2,
+        "confidence": 1.0,
+        "evidence_coverage": 0.8,
+        "reversibility": 1.1,
+        "cost_efficiency": 1.0
+      }
+    }
+  },
+  "pareto_objectives": [
+    { "axis": "confidence", "direction": "max" },
+    { "axis": "strength", "direction": "max" },
+    { "axis": "expected_value", "direction": "max" },
+    { "axis": "tension_index", "direction": "min" },
+    { "axis": "blast_radius", "direction": "min" }
+  ],
+  "constants": {
+    "json_indent": 2,
+    "contention_states": {
+      "unobserved": "unobserved_sparse",
+      "contested": "actively_contested",
+      "supported": "strongly_supported",
+      "refuted": "strongly_refuted",
+      "lean_supported": "leaning_supported",
+      "lean_refuted": "leaning_refuted",
+      "mixed": "mixed_moderate"
+    },
+    "question_bands": {
+      "blocked": "blocked_on_dependencies",
+      "ready": "action_ready",
+      "caveat": "usable_with_caveats",
+      "needs_evidence": "needs_evidence",
+      "open": "open_unknown"
+    },
+    "rank_bands": {
+      "blocked": "invariant_blocked",
+      "contested": "contested_needs_evidence",
+      "sparse": "sparse_insufficient_signal",
+      "leading": "strongly_leading",
+      "caveat": "leading_with_caveats",
+      "moderate": "competitive_band",
+      "weak": "weak_or_refuted"
+    }
+  }
+}
