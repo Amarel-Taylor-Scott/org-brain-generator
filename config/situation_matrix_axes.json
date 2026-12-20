@@ -1,160 +1,3238 @@
 {
   "schema_id": "universal.situation_matrix_axes.v1",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "roles": [
-    { "id": "chief_executive", "tier": "executive", "focus_axes": ["expected_value", "optionality", "compounding_leverage"], "implicit_bias": "overweights narrative coherence over frontline friction", "base_risk_0_100": 82.0 },
-    { "id": "chief_operating", "tier": "executive", "focus_axes": ["cadence_regularity", "capacity_fit", "dependency_satisfaction"], "implicit_bias": "assumes documented SOPs reflect live execution", "base_risk_0_100": 78.0 },
-    { "id": "chief_financial", "tier": "executive", "focus_axes": ["cost_efficiency", "confidence_adjusted_ev", "auditability"], "implicit_bias": "delays reversible experiments waiting for exact ROI", "base_risk_0_100": 80.0 },
-    { "id": "chief_technology", "tier": "executive", "focus_axes": ["ontology_conformance", "redundancy_resilience", "reversibility"], "implicit_bias": "prefers architectural elegance over adoption speed", "base_risk_0_100": 84.0 },
-    { "id": "chief_security", "tier": "executive", "focus_axes": ["isolation_margin", "cross_partition_sensitivity", "policy_alignment"], "implicit_bias": "treats low-probability exposure as uniform blocker", "base_risk_0_100": 92.0 },
-    { "id": "general_counsel", "tier": "executive", "focus_axes": ["quote_span_alignment", "policy_alignment", "blast_radius"], "implicit_bias": "optimizes defensibility over iteration velocity", "base_risk_0_100": 90.0 },
-    { "id": "product_manager", "tier": "product", "focus_axes": ["decision_leverage", "expected_value", "question_clarity"], "implicit_bias": "mistakes vocal requests for representative demand", "base_risk_0_100": 66.0 },
-    { "id": "program_manager", "tier": "product", "focus_axes": ["lead_time_margin", "dependency_satisfaction", "cadence_regularity"], "implicit_bias": "tracks green milestones instead of hidden technical debt", "base_risk_0_100": 62.0 },
-    { "id": "ux_designer", "tier": "product", "focus_axes": ["question_clarity", "constructiveness", "critique_specificity"], "implicit_bias": "assumes ideal happy-path flows mirror stressed user behavior", "base_risk_0_100": 52.0 },
-    { "id": "ux_researcher", "tier": "product", "focus_axes": ["sample_adequacy", "source_independence", "abstention_honesty"], "implicit_bias": "over-qualifies findings until action windows close", "base_risk_0_100": 50.0 },
-    { "id": "technical_writer", "tier": "product", "focus_axes": ["answer_completeness", "freshness", "specificity"], "implicit_bias": "documents intended behavior before verifying runtime reality", "base_risk_0_100": 46.0 },
-    { "id": "staff_engineer", "tier": "engineering", "focus_axes": ["path_reliability", "reversibility", "redundancy_resilience"], "implicit_bias": "builds durable abstractions for hypothetical future scale", "base_risk_0_100": 76.0 },
-    { "id": "backend_engineer", "tier": "engineering", "focus_axes": ["isolation_margin", "strength", "temporal_stability"], "implicit_bias": "treats database contracts as static across deployments", "base_risk_0_100": 70.0 },
-    { "id": "frontend_engineer", "tier": "engineering", "focus_axes": ["freshness", "drift_sensitivity", "critique_specificity"], "implicit_bias": "assumes backend payloads stay shape-stable and timely", "base_risk_0_100": 56.0 },
-    { "id": "platform_sre", "tier": "engineering", "focus_axes": ["rate_limit_headroom", "redundancy_resilience", "blast_radius"], "implicit_bias": "measures uptime proxies rather than user-facing correctness", "base_risk_0_100": 86.0 },
-    { "id": "security_engineer", "tier": "engineering", "focus_axes": ["isolation_margin", "auditability", "escalation_need"], "implicit_bias": "focuses on technical controls while missing social workflow bypasses", "base_risk_0_100": 88.0 },
-    { "id": "data_engineer", "tier": "engineering", "focus_axes": ["primary_source_share", "echo_duplication_ratio", "effective_window_coverage"], "implicit_bias": "assumes upstream schemas preserve semantic units", "base_risk_0_100": 74.0 },
-    { "id": "ml_engineer", "tier": "engineering", "focus_axes": ["calibration_alignment", "historical_brier_skill", "model_variance"], "implicit_bias": "trusts offline aggregate scores over worst-slice failures", "base_risk_0_100": 78.0 },
-    { "id": "qa_automation_engineer", "tier": "engineering", "focus_axes": ["falsifiability", "evidence_coverage", "judge_disagreement"], "implicit_bias": "anchors on scripted assertions while missing emergent misuse", "base_risk_0_100": 68.0 },
-    { "id": "growth_lead", "tier": "revenue", "focus_axes": ["expected_value", "urgency", "compounding_leverage"], "implicit_bias": "attributes correlated lifts to single campaigns without controls", "base_risk_0_100": 64.0 },
-    { "id": "account_executive", "tier": "revenue", "focus_axes": ["urgency", "lead_time_margin", "optionality"], "implicit_bias": "commits flexible promises ahead of delivery verification", "base_risk_0_100": 62.0 },
-    { "id": "solutions_architect", "tier": "revenue", "focus_axes": ["ontology_conformance", "capacity_fit", "reversibility"], "implicit_bias": "underestimates customer operational maturity gaps", "base_risk_0_100": 72.0 },
-    { "id": "customer_success", "tier": "revenue", "focus_axes": ["resolution_progress", "freshness", "consensus_convergence"], "implicit_bias": "smooths over systemic defects with manual heroics", "base_risk_0_100": 58.0 },
-    { "id": "community_operator", "tier": "revenue", "focus_axes": ["rate_limit_headroom", "signal_intensity", "comment_salience"], "implicit_bias": "equates high engagement volume with durable retention", "base_risk_0_100": 60.0 },
-    { "id": "partnerships_lead", "tier": "revenue", "focus_axes": ["optionality", "source_independence", "dispute_volatility"], "implicit_bias": "reads handshake enthusiasm as committed execution", "base_risk_0_100": 64.0 },
-    { "id": "operations_lead", "tier": "operations", "focus_axes": ["capacity_fit", "cadence_regularity", "cost_efficiency"], "implicit_bias": "patches recurring bottlenecks manually instead of automating root causes", "base_risk_0_100": 68.0 },
-    { "id": "procurement_specialist", "tier": "operations", "focus_axes": ["cost_efficiency", "reversibility", "primary_source_share"], "implicit_bias": "optimizes unit price while discounting exit switching costs", "base_risk_0_100": 70.0 },
-    { "id": "compliance_auditor", "tier": "operations", "focus_axes": ["quote_span_alignment", "auditability", "abstention_honesty"], "implicit_bias": "accepts checkbox artifacts even when incentives undermine controls", "base_risk_0_100": 86.0 },
-    { "id": "support_lead", "tier": "operations", "focus_axes": ["critique_specificity", "human_review_urgency", "resolution_progress"], "implicit_bias": "closes symptoms fast before tracing upstream root patterns", "base_risk_0_100": 60.0 },
-    { "id": "finance_controller", "tier": "operations", "focus_axes": ["auditability", "temporal_stability", "confidence_adjusted_ev"], "implicit_bias": "treats variance outside budget windows as lower priority", "base_risk_0_100": 76.0 },
-    { "id": "data_scientist", "tier": "engineering", "focus_axes": ["control_group_validity", "confounder_control", "selection_bias_risk"], "implicit_bias": "optimizes model fit before validating data-generating drift", "base_risk_0_100": 70.0 },
-    { "id": "analytics_engineer", "tier": "engineering", "focus_axes": ["effective_window_coverage", "lineage", "schema_evolution"], "implicit_bias": "assumes downstream dashboards preserve metric caveats", "base_risk_0_100": 68.0 },
-    { "id": "site_reliability_lead", "tier": "engineering", "focus_axes": ["graceful_degradation", "recovery_speed", "stress_headroom"], "implicit_bias": "treats alert silence as proof of reliability", "base_risk_0_100": 88.0 },
-    { "id": "release_manager", "tier": "engineering", "focus_axes": ["migration_friction", "reversal_ease", "pinning_completeness"], "implicit_bias": "optimizes release dates ahead of incomplete rollback checks", "base_risk_0_100": 76.0 },
-    { "id": "field_technician", "tier": "operations", "focus_axes": ["tooling_ergonomics", "workflow_compatibility", "offline_resilience"], "implicit_bias": "works around broken checklists silently to finish urgent tasks", "base_risk_0_100": 62.0 },
-    { "id": "regional_director", "tier": "executive", "focus_axes": ["distributional_skew", "jurisdiction_coverage", "coordination_overhead"], "implicit_bias": "extrapolates flagship site results uniformly across distinct regions", "base_risk_0_100": 78.0 },
-    { "id": "treasury_analyst", "tier": "operations", "focus_axes": ["cost_bound_enforcement", "concentration_risk", "temporal_stability"], "implicit_bias": "discounts illiquid tail exposure during calm windows", "base_risk_0_100": 74.0 },
-    { "id": "tax_specialist", "tier": "operations", "focus_axes": ["jurisdiction_coverage", "quote_span_alignment", "auditability"], "implicit_bias": "treats operational restructuring labels as determinative over substance", "base_risk_0_100": 82.0 },
-    { "id": "privacy_officer", "tier": "executive", "focus_axes": ["privacy_minimization", "consent_clarity", "cross_partition_sensitivity"], "implicit_bias": "misses indirect re-identification risk inside aggregated logs", "base_risk_0_100": 90.0 },
-    { "id": "internal_auditor", "tier": "operations", "focus_axes": ["originality_confidence", "attribution_completeness", "source_independence"], "implicit_bias": "samples documented workflows while missing informal side channels", "base_risk_0_100": 84.0 },
-    { "id": "vendor_manager", "tier": "operations", "focus_axes": ["deprecation_exposure", "fallback_availability", "upstream_maintainer_health"], "implicit_bias": "treats renewal discounts as lower risk than hidden switching friction", "base_risk_0_100": 70.0 },
-    { "id": "supply_chain_planner", "tier": "operations", "focus_axes": ["transitive_dependency_depth", "single_point_fragility", "concentration_risk"], "implicit_bias": "relies on tier-one vendor assurances without checking sub-tier bottlenecks", "base_risk_0_100": 80.0 },
-    { "id": "pricing_analyst", "tier": "revenue", "focus_axes": ["conversion_efficiency", "free_rider_risk", "incentive_alignment"], "implicit_bias": "assumes historical elasticity persists across free-to-paid shifts", "base_risk_0_100": 68.0 },
-    { "id": "revops_lead", "tier": "revenue", "focus_axes": ["funnel_measurability", "retention_durability", "goodhart_exposure"], "implicit_bias": "optimizes top-of-funnel signups while discounting activation quality", "base_risk_0_100": 66.0 },
-    { "id": "developer_advocate", "tier": "revenue", "focus_axes": ["discovery_surface_area", "activation_clarity", "documentation_clarity"], "implicit_bias": "underestimates enterprise governance friction behind grassroots excitement", "base_risk_0_100": 56.0 },
-    { "id": "content_strategist", "tier": "revenue", "focus_axes": ["audience_fit", "claim_precision", "attribution_completeness"], "implicit_bias": "prefers narrative punch over nuanced uncertainty caveats", "base_risk_0_100": 58.0 },
-    { "id": "brand_lead", "tier": "revenue", "focus_axes": ["trademark_clearance", "misinterpretation_risk", "channel_diversification"], "implicit_bias": "overweights aesthetic polish over verifiable product utility", "base_risk_0_100": 60.0 },
-    { "id": "trust_and_safety_lead", "tier": "operations", "focus_axes": ["gaming_resistance", "external_harm_exposure", "human_in_loop_coverage"], "implicit_bias": "tunes thresholds on known abuse while missing emergent evasion patterns", "base_risk_0_100": 92.0 },
-    { "id": "research_scientist", "tier": "engineering", "focus_axes": ["replication_strength", "counterfactual_depth", "pre_registration_clarity"], "implicit_bias": "dismisses pragmatic field heuristics lacking formal controlled trials", "base_risk_0_100": 72.0 },
-    { "id": "ethics_reviewer", "tier": "executive", "focus_axes": ["fairness_balance", "vulnerability_sensitivity", "remedy_accessibility"], "implicit_bias": "prioritizes worst-case theoretical harms over graduated mitigations", "base_risk_0_100": 86.0 }
+    {
+      "id": "chief_executive",
+      "tier": "executive",
+      "focus_axes": [
+        "expected_value",
+        "optionality",
+        "compounding_leverage"
+      ],
+      "implicit_bias": "overweights narrative coherence over frontline friction",
+      "base_risk_0_100": 82.0
+    },
+    {
+      "id": "chief_operating",
+      "tier": "executive",
+      "focus_axes": [
+        "cadence_regularity",
+        "capacity_fit",
+        "dependency_satisfaction"
+      ],
+      "implicit_bias": "assumes documented SOPs reflect live execution",
+      "base_risk_0_100": 78.0
+    },
+    {
+      "id": "chief_financial",
+      "tier": "executive",
+      "focus_axes": [
+        "cost_efficiency",
+        "confidence_adjusted_ev",
+        "auditability"
+      ],
+      "implicit_bias": "delays reversible experiments waiting for exact ROI",
+      "base_risk_0_100": 80.0
+    },
+    {
+      "id": "chief_technology",
+      "tier": "executive",
+      "focus_axes": [
+        "ontology_conformance",
+        "redundancy_resilience",
+        "reversibility"
+      ],
+      "implicit_bias": "prefers architectural elegance over adoption speed",
+      "base_risk_0_100": 84.0
+    },
+    {
+      "id": "chief_security",
+      "tier": "executive",
+      "focus_axes": [
+        "isolation_margin",
+        "cross_partition_sensitivity",
+        "policy_alignment"
+      ],
+      "implicit_bias": "treats low-probability exposure as uniform blocker",
+      "base_risk_0_100": 92.0
+    },
+    {
+      "id": "general_counsel",
+      "tier": "executive",
+      "focus_axes": [
+        "quote_span_alignment",
+        "policy_alignment",
+        "blast_radius"
+      ],
+      "implicit_bias": "optimizes defensibility over iteration velocity",
+      "base_risk_0_100": 90.0
+    },
+    {
+      "id": "product_manager",
+      "tier": "product",
+      "focus_axes": [
+        "decision_leverage",
+        "expected_value",
+        "question_clarity"
+      ],
+      "implicit_bias": "mistakes vocal requests for representative demand",
+      "base_risk_0_100": 66.0
+    },
+    {
+      "id": "program_manager",
+      "tier": "product",
+      "focus_axes": [
+        "lead_time_margin",
+        "dependency_satisfaction",
+        "cadence_regularity"
+      ],
+      "implicit_bias": "tracks green milestones instead of hidden technical debt",
+      "base_risk_0_100": 62.0
+    },
+    {
+      "id": "ux_designer",
+      "tier": "product",
+      "focus_axes": [
+        "question_clarity",
+        "constructiveness",
+        "critique_specificity"
+      ],
+      "implicit_bias": "assumes ideal happy-path flows mirror stressed user behavior",
+      "base_risk_0_100": 52.0
+    },
+    {
+      "id": "ux_researcher",
+      "tier": "product",
+      "focus_axes": [
+        "sample_adequacy",
+        "source_independence",
+        "abstention_honesty"
+      ],
+      "implicit_bias": "over-qualifies findings until action windows close",
+      "base_risk_0_100": 50.0
+    },
+    {
+      "id": "technical_writer",
+      "tier": "product",
+      "focus_axes": [
+        "answer_completeness",
+        "freshness",
+        "specificity"
+      ],
+      "implicit_bias": "documents intended behavior before verifying runtime reality",
+      "base_risk_0_100": 46.0
+    },
+    {
+      "id": "staff_engineer",
+      "tier": "engineering",
+      "focus_axes": [
+        "path_reliability",
+        "reversibility",
+        "redundancy_resilience"
+      ],
+      "implicit_bias": "builds durable abstractions for hypothetical future scale",
+      "base_risk_0_100": 76.0
+    },
+    {
+      "id": "backend_engineer",
+      "tier": "engineering",
+      "focus_axes": [
+        "isolation_margin",
+        "strength",
+        "temporal_stability"
+      ],
+      "implicit_bias": "treats database contracts as static across deployments",
+      "base_risk_0_100": 70.0
+    },
+    {
+      "id": "frontend_engineer",
+      "tier": "engineering",
+      "focus_axes": [
+        "freshness",
+        "drift_sensitivity",
+        "critique_specificity"
+      ],
+      "implicit_bias": "assumes backend payloads stay shape-stable and timely",
+      "base_risk_0_100": 56.0
+    },
+    {
+      "id": "platform_sre",
+      "tier": "engineering",
+      "focus_axes": [
+        "rate_limit_headroom",
+        "redundancy_resilience",
+        "blast_radius"
+      ],
+      "implicit_bias": "measures uptime proxies rather than user-facing correctness",
+      "base_risk_0_100": 86.0
+    },
+    {
+      "id": "security_engineer",
+      "tier": "engineering",
+      "focus_axes": [
+        "isolation_margin",
+        "auditability",
+        "escalation_need"
+      ],
+      "implicit_bias": "focuses on technical controls while missing social workflow bypasses",
+      "base_risk_0_100": 88.0
+    },
+    {
+      "id": "data_engineer",
+      "tier": "engineering",
+      "focus_axes": [
+        "primary_source_share",
+        "echo_duplication_ratio",
+        "effective_window_coverage"
+      ],
+      "implicit_bias": "assumes upstream schemas preserve semantic units",
+      "base_risk_0_100": 74.0
+    },
+    {
+      "id": "ml_engineer",
+      "tier": "engineering",
+      "focus_axes": [
+        "calibration_alignment",
+        "historical_brier_skill",
+        "model_variance"
+      ],
+      "implicit_bias": "trusts offline aggregate scores over worst-slice failures",
+      "base_risk_0_100": 78.0
+    },
+    {
+      "id": "qa_automation_engineer",
+      "tier": "engineering",
+      "focus_axes": [
+        "falsifiability",
+        "evidence_coverage",
+        "judge_disagreement"
+      ],
+      "implicit_bias": "anchors on scripted assertions while missing emergent misuse",
+      "base_risk_0_100": 68.0
+    },
+    {
+      "id": "growth_lead",
+      "tier": "revenue",
+      "focus_axes": [
+        "expected_value",
+        "urgency",
+        "compounding_leverage"
+      ],
+      "implicit_bias": "attributes correlated lifts to single campaigns without controls",
+      "base_risk_0_100": 64.0
+    },
+    {
+      "id": "account_executive",
+      "tier": "revenue",
+      "focus_axes": [
+        "urgency",
+        "lead_time_margin",
+        "optionality"
+      ],
+      "implicit_bias": "commits flexible promises ahead of delivery verification",
+      "base_risk_0_100": 62.0
+    },
+    {
+      "id": "solutions_architect",
+      "tier": "revenue",
+      "focus_axes": [
+        "ontology_conformance",
+        "capacity_fit",
+        "reversibility"
+      ],
+      "implicit_bias": "underestimates customer operational maturity gaps",
+      "base_risk_0_100": 72.0
+    },
+    {
+      "id": "customer_success",
+      "tier": "revenue",
+      "focus_axes": [
+        "resolution_progress",
+        "freshness",
+        "consensus_convergence"
+      ],
+      "implicit_bias": "smooths over systemic defects with manual heroics",
+      "base_risk_0_100": 58.0
+    },
+    {
+      "id": "community_operator",
+      "tier": "revenue",
+      "focus_axes": [
+        "rate_limit_headroom",
+        "signal_intensity",
+        "comment_salience"
+      ],
+      "implicit_bias": "equates high engagement volume with durable retention",
+      "base_risk_0_100": 60.0
+    },
+    {
+      "id": "partnerships_lead",
+      "tier": "revenue",
+      "focus_axes": [
+        "optionality",
+        "source_independence",
+        "dispute_volatility"
+      ],
+      "implicit_bias": "reads handshake enthusiasm as committed execution",
+      "base_risk_0_100": 64.0
+    },
+    {
+      "id": "operations_lead",
+      "tier": "operations",
+      "focus_axes": [
+        "capacity_fit",
+        "cadence_regularity",
+        "cost_efficiency"
+      ],
+      "implicit_bias": "patches recurring bottlenecks manually instead of automating root causes",
+      "base_risk_0_100": 68.0
+    },
+    {
+      "id": "procurement_specialist",
+      "tier": "operations",
+      "focus_axes": [
+        "cost_efficiency",
+        "reversibility",
+        "primary_source_share"
+      ],
+      "implicit_bias": "optimizes unit price while discounting exit switching costs",
+      "base_risk_0_100": 70.0
+    },
+    {
+      "id": "compliance_auditor",
+      "tier": "operations",
+      "focus_axes": [
+        "quote_span_alignment",
+        "auditability",
+        "abstention_honesty"
+      ],
+      "implicit_bias": "accepts checkbox artifacts even when incentives undermine controls",
+      "base_risk_0_100": 86.0
+    },
+    {
+      "id": "support_lead",
+      "tier": "operations",
+      "focus_axes": [
+        "critique_specificity",
+        "human_review_urgency",
+        "resolution_progress"
+      ],
+      "implicit_bias": "closes symptoms fast before tracing upstream root patterns",
+      "base_risk_0_100": 60.0
+    },
+    {
+      "id": "finance_controller",
+      "tier": "operations",
+      "focus_axes": [
+        "auditability",
+        "temporal_stability",
+        "confidence_adjusted_ev"
+      ],
+      "implicit_bias": "treats variance outside budget windows as lower priority",
+      "base_risk_0_100": 76.0
+    },
+    {
+      "id": "data_scientist",
+      "tier": "engineering",
+      "focus_axes": [
+        "control_group_validity",
+        "confounder_control",
+        "selection_bias_risk"
+      ],
+      "implicit_bias": "optimizes model fit before validating data-generating drift",
+      "base_risk_0_100": 70.0
+    },
+    {
+      "id": "analytics_engineer",
+      "tier": "engineering",
+      "focus_axes": [
+        "effective_window_coverage",
+        "lineage",
+        "schema_evolution"
+      ],
+      "implicit_bias": "assumes downstream dashboards preserve metric caveats",
+      "base_risk_0_100": 68.0
+    },
+    {
+      "id": "site_reliability_lead",
+      "tier": "engineering",
+      "focus_axes": [
+        "graceful_degradation",
+        "recovery_speed",
+        "stress_headroom"
+      ],
+      "implicit_bias": "treats alert silence as proof of reliability",
+      "base_risk_0_100": 88.0
+    },
+    {
+      "id": "release_manager",
+      "tier": "engineering",
+      "focus_axes": [
+        "migration_friction",
+        "reversal_ease",
+        "pinning_completeness"
+      ],
+      "implicit_bias": "optimizes release dates ahead of incomplete rollback checks",
+      "base_risk_0_100": 76.0
+    },
+    {
+      "id": "field_technician",
+      "tier": "operations",
+      "focus_axes": [
+        "tooling_ergonomics",
+        "workflow_compatibility",
+        "offline_resilience"
+      ],
+      "implicit_bias": "works around broken checklists silently to finish urgent tasks",
+      "base_risk_0_100": 62.0
+    },
+    {
+      "id": "regional_director",
+      "tier": "executive",
+      "focus_axes": [
+        "distributional_skew",
+        "jurisdiction_coverage",
+        "coordination_overhead"
+      ],
+      "implicit_bias": "extrapolates flagship site results uniformly across distinct regions",
+      "base_risk_0_100": 78.0
+    },
+    {
+      "id": "treasury_analyst",
+      "tier": "operations",
+      "focus_axes": [
+        "cost_bound_enforcement",
+        "concentration_risk",
+        "temporal_stability"
+      ],
+      "implicit_bias": "discounts illiquid tail exposure during calm windows",
+      "base_risk_0_100": 74.0
+    },
+    {
+      "id": "tax_specialist",
+      "tier": "operations",
+      "focus_axes": [
+        "jurisdiction_coverage",
+        "quote_span_alignment",
+        "auditability"
+      ],
+      "implicit_bias": "treats operational restructuring labels as determinative over substance",
+      "base_risk_0_100": 82.0
+    },
+    {
+      "id": "privacy_officer",
+      "tier": "executive",
+      "focus_axes": [
+        "privacy_minimization",
+        "consent_clarity",
+        "cross_partition_sensitivity"
+      ],
+      "implicit_bias": "misses indirect re-identification risk inside aggregated logs",
+      "base_risk_0_100": 90.0
+    },
+    {
+      "id": "internal_auditor",
+      "tier": "operations",
+      "focus_axes": [
+        "originality_confidence",
+        "attribution_completeness",
+        "source_independence"
+      ],
+      "implicit_bias": "samples documented workflows while missing informal side channels",
+      "base_risk_0_100": 84.0
+    },
+    {
+      "id": "vendor_manager",
+      "tier": "operations",
+      "focus_axes": [
+        "deprecation_exposure",
+        "fallback_availability",
+        "upstream_maintainer_health"
+      ],
+      "implicit_bias": "treats renewal discounts as lower risk than hidden switching friction",
+      "base_risk_0_100": 70.0
+    },
+    {
+      "id": "supply_chain_planner",
+      "tier": "operations",
+      "focus_axes": [
+        "transitive_dependency_depth",
+        "single_point_fragility",
+        "concentration_risk"
+      ],
+      "implicit_bias": "relies on tier-one vendor assurances without checking sub-tier bottlenecks",
+      "base_risk_0_100": 80.0
+    },
+    {
+      "id": "pricing_analyst",
+      "tier": "revenue",
+      "focus_axes": [
+        "conversion_efficiency",
+        "free_rider_risk",
+        "incentive_alignment"
+      ],
+      "implicit_bias": "assumes historical elasticity persists across free-to-paid shifts",
+      "base_risk_0_100": 68.0
+    },
+    {
+      "id": "revops_lead",
+      "tier": "revenue",
+      "focus_axes": [
+        "funnel_measurability",
+        "retention_durability",
+        "goodhart_exposure"
+      ],
+      "implicit_bias": "optimizes top-of-funnel signups while discounting activation quality",
+      "base_risk_0_100": 66.0
+    },
+    {
+      "id": "developer_advocate",
+      "tier": "revenue",
+      "focus_axes": [
+        "discovery_surface_area",
+        "activation_clarity",
+        "documentation_clarity"
+      ],
+      "implicit_bias": "underestimates enterprise governance friction behind grassroots excitement",
+      "base_risk_0_100": 56.0
+    },
+    {
+      "id": "content_strategist",
+      "tier": "revenue",
+      "focus_axes": [
+        "audience_fit",
+        "claim_precision",
+        "attribution_completeness"
+      ],
+      "implicit_bias": "prefers narrative punch over nuanced uncertainty caveats",
+      "base_risk_0_100": 58.0
+    },
+    {
+      "id": "brand_lead",
+      "tier": "revenue",
+      "focus_axes": [
+        "trademark_clearance",
+        "misinterpretation_risk",
+        "channel_diversification"
+      ],
+      "implicit_bias": "overweights aesthetic polish over verifiable product utility",
+      "base_risk_0_100": 60.0
+    },
+    {
+      "id": "trust_and_safety_lead",
+      "tier": "operations",
+      "focus_axes": [
+        "gaming_resistance",
+        "external_harm_exposure",
+        "human_in_loop_coverage"
+      ],
+      "implicit_bias": "tunes thresholds on known abuse while missing emergent evasion patterns",
+      "base_risk_0_100": 92.0
+    },
+    {
+      "id": "research_scientist",
+      "tier": "engineering",
+      "focus_axes": [
+        "replication_strength",
+        "counterfactual_depth",
+        "pre_registration_clarity"
+      ],
+      "implicit_bias": "dismisses pragmatic field heuristics lacking formal controlled trials",
+      "base_risk_0_100": 72.0
+    },
+    {
+      "id": "ethics_reviewer",
+      "tier": "executive",
+      "focus_axes": [
+        "fairness_balance",
+        "vulnerability_sensitivity",
+        "remedy_accessibility"
+      ],
+      "implicit_bias": "prioritizes worst-case theoretical harms over graduated mitigations",
+      "base_risk_0_100": 86.0
+    },
+    {
+      "id": "finops_analyst",
+      "tier": "operations",
+      "focus_axes": [
+        "unit_cost",
+        "quota_efficiency",
+        "variance"
+      ],
+      "implicit_bias": "optimizes spend cuts over latency headroom",
+      "base_risk_0_100": 68.0
+    },
+    {
+      "id": "localization_lead",
+      "tier": "product",
+      "focus_axes": [
+        "linguistic_accuracy",
+        "regional_fit",
+        "parity"
+      ],
+      "implicit_bias": "flags tone nuance over release cadence",
+      "base_risk_0_100": 54.0
+    },
+    {
+      "id": "field_dispatcher",
+      "tier": "operations",
+      "focus_axes": [
+        "routing_sla",
+        "coverage",
+        "handoff_speed"
+      ],
+      "implicit_bias": "prefers familiar routes over optimal rebalancing",
+      "base_risk_0_100": 72.0
+    },
+    {
+      "id": "community_moderator",
+      "tier": "community",
+      "focus_axes": [
+        "policy_consistency",
+        "escalation_safety",
+        "pace"
+      ],
+      "implicit_bias": "over-indexes on loud vocal threads",
+      "base_risk_0_100": 66.0
+    },
+    {
+      "id": "data_steward",
+      "tier": "governance",
+      "focus_axes": [
+        "lineage",
+        "schema_hygiene",
+        "freshness"
+      ],
+      "implicit_bias": "delays ingestion waiting for spotless schemas",
+      "base_risk_0_100": 70.0
+    },
+    {
+      "id": "knowledge_curator",
+      "tier": "governance",
+      "focus_axes": [
+        "deduplication",
+        "retrieval_recall",
+        "scd_history"
+      ],
+      "implicit_bias": "keeps obsolete notes for completeness",
+      "base_risk_0_100": 58.0
+    },
+    {
+      "id": "incident_commander",
+      "tier": "reliability",
+      "focus_axes": [
+        "containment",
+        "rollback_speed",
+        "comms_clarity"
+      ],
+      "implicit_bias": "favors temporary mitigations over root fixes",
+      "base_risk_0_100": 88.0
+    },
+    {
+      "id": "accessibility_tester",
+      "tier": "quality",
+      "focus_axes": [
+        "keyboard_nav",
+        "contrast",
+        "screen_reader"
+      ],
+      "implicit_bias": "catches edge flows missed by core teams",
+      "base_risk_0_100": 60.0
+    },
+    {
+      "id": "eval_red_teamer",
+      "tier": "research",
+      "focus_axes": [
+        "adversarial_cases",
+        "failure_modes",
+        "abstention"
+      ],
+      "implicit_bias": "treats rare breakages as immediate blockers",
+      "base_risk_0_100": 84.0
+    },
+    {
+      "id": "billing_ops_specialist",
+      "tier": "operations",
+      "focus_axes": [
+        "reconciliation",
+        "entitlements",
+        "audit_trails"
+      ],
+      "implicit_bias": "assumes source exports match invoices",
+      "base_risk_0_100": 74.0
+    },
+    {
+      "id": "partner_integrations_eng",
+      "tier": "engineering",
+      "focus_axes": [
+        "api_contracts",
+        "retry_safety",
+        "webhooks"
+      ],
+      "implicit_bias": "assumes external partners keep schemas stable",
+      "base_risk_0_100": 75.0
+    },
+    {
+      "id": "capacity_planner",
+      "tier": "reliability",
+      "focus_axes": [
+        "headroom",
+        "burst_buffers",
+        "cost_curve"
+      ],
+      "implicit_bias": "extrapolates linear growth during step changes",
+      "base_risk_0_100": 73.0
+    },
+    {
+      "id": "contract_specialist",
+      "tier": "governance",
+      "focus_axes": [
+        "obligations",
+        "renewals",
+        "exit_terms"
+      ],
+      "implicit_bias": "misses runtime realities behind written clauses",
+      "base_risk_0_100": 71.0
+    },
+    {
+      "id": "benchmark_steward",
+      "tier": "research",
+      "focus_axes": [
+        "reproducibility",
+        "drift",
+        "fairness"
+      ],
+      "implicit_bias": "favors clean lab scores over messy field variance",
+      "base_risk_0_100": 69.0
+    }
   ],
   "personalities": [
-    { "id": "analytical_skeptic", "label": "Analytical Skeptic", "vector": { "rigor": 95, "speed": 35, "risk_caution": 78, "collaboration": 48, "novelty": 52 }, "blind_spot": "analysis delay when low-cost reversible probes beat further debate", "implicit_probe": "What reversible small experiment would settle this faster than more review?" },
-    { "id": "speed_biased_builder", "label": "Speed-Biased Builder", "vector": { "rigor": 42, "speed": 96, "risk_caution": 28, "collaboration": 55, "novelty": 76 }, "blind_spot": "silent edge-case breakage, skipped rollback proof, and unverified assumptions", "implicit_probe": "What hidden irreversible step or edge failure is bypassed by shipping fast?" },
-    { "id": "risk_averse_guardian", "label": "Risk-Averse Guardian", "vector": { "rigor": 84, "speed": 30, "risk_caution": 97, "collaboration": 58, "novelty": 25 }, "blind_spot": "cost of inaction and missed upside from blocking bounded experiments", "implicit_probe": "What quantified harm occurs if we delay action by one full cycle?" },
-    { "id": "systems_architect", "label": "Systems Architect", "vector": { "rigor": 86, "speed": 46, "risk_caution": 68, "collaboration": 60, "novelty": 70 }, "blind_spot": "over-generalizing abstractions beyond current operational capacity", "implicit_probe": "Which coupling layer could be removed today without losing reliability?" },
-    { "id": "consensus_mediator", "label": "Consensus Mediator", "vector": { "rigor": 56, "speed": 48, "risk_caution": 64, "collaboration": 96, "novelty": 50 }, "blind_spot": "blending conflicting hard facts into diplomatic middle-ground averages", "implicit_probe": "Where is apparent agreement masking an unresolved factual contradiction?" },
-    { "id": "metric_optimizer", "label": "Metric Optimizer", "vector": { "rigor": 82, "speed": 72, "risk_caution": 52, "collaboration": 50, "novelty": 58 }, "blind_spot": "Goodhart gaming where the tracked proxy improves while core value erodes", "implicit_probe": "Which unmeasured side metric degrades if this target KPI hits 100?" },
-    { "id": "detail_custodian", "label": "Detail Custodian", "vector": { "rigor": 94, "speed": 38, "risk_caution": 80, "collaboration": 52, "novelty": 30 }, "blind_spot": "missing strategic regime shifts while perfecting minor formatting", "implicit_probe": "Would fixing this discrepancy materially change the ranking or decision?" },
-    { "id": "big_picture_strategist", "label": "Big-Picture Strategist", "vector": { "rigor": 54, "speed": 70, "risk_caution": 42, "collaboration": 68, "novelty": 92 }, "blind_spot": "underestimating execution friction, unit bugs, and maintenance load", "implicit_probe": "Which concrete operational failure mode could invalidate the thesis this month?" },
-    { "id": "crisis_responder", "label": "Crisis Responder", "vector": { "rigor": 58, "speed": 94, "risk_caution": 62, "collaboration": 64, "novelty": 40 }, "blind_spot": "normalizing emergency patches that silently become permanent architecture", "implicit_probe": "What expiry condition retires this temporary workaround automatically?" },
-    { "id": "creative_explorer", "label": "Creative Explorer", "vector": { "rigor": 44, "speed": 74, "risk_caution": 34, "collaboration": 66, "novelty": 97 }, "blind_spot": "insufficient grounding, lineage collapse, and over-indexing on rare outliers", "implicit_probe": "Which independent primary fact would disprove this hypothesis early?" },
-    { "id": "empirical_pragmatist", "label": "Empirical Pragmatist", "vector": { "rigor": 78, "speed": 68, "risk_caution": 60, "collaboration": 62, "novelty": 56 }, "blind_spot": "discounting low-frequency structural risks absent from recent samples", "implicit_probe": "Which unseen tail failure never appeared inside our short measurement window?" },
-    { "id": "devil_advocate", "label": "Devil's Advocate", "vector": { "rigor": 88, "speed": 42, "risk_caution": 82, "collaboration": 32, "novelty": 74 }, "blind_spot": "generating critique fatigue when objections lack proportional ranking", "implicit_probe": "Which single objection carries the highest expected downside if left unresolved?" },
-    { "id": "coalition_builder", "label": "Coalition Builder", "vector": { "rigor": 52, "speed": 56, "risk_caution": 58, "collaboration": 94, "novelty": 60 }, "blind_spot": "granting equal weight to echoed low-evidence voices alongside primary data", "implicit_probe": "How many objections survive after collapsing duplicated stakeholder echoes?" },
-    { "id": "process_stabilizer", "label": "Process Stabilizer", "vector": { "rigor": 86, "speed": 44, "risk_caution": 88, "collaboration": 72, "novelty": 22 }, "blind_spot": "defending legacy procedures after workload regimes shift underneath them", "implicit_probe": "Which ritual check no longer reduces measurable failure risk today?" },
-    { "id": "opportunity_hunter", "label": "Opportunity Hunter", "vector": { "rigor": 48, "speed": 88, "risk_caution": 32, "collaboration": 64, "novelty": 90 }, "blind_spot": "chasing shiny new channels before securing retention or abuse defense", "implicit_probe": "What breaks first if this new channel delivers 10x traffic tomorrow?" },
-    { "id": "quality_perfectionist", "label": "Quality Perfectionist", "vector": { "rigor": 96, "speed": 26, "risk_caution": 86, "collaboration": 44, "novelty": 36 }, "blind_spot": "starving market learning loops by postponing reversible releases", "implicit_probe": "Which subset already exceeds threshold for safe staged feedback?" }
+    {
+      "id": "analytical_skeptic",
+      "label": "Analytical Skeptic",
+      "vector": {
+        "rigor": 95,
+        "speed": 35,
+        "risk_caution": 78,
+        "collaboration": 48,
+        "novelty": 52
+      },
+      "blind_spot": "analysis delay when low-cost reversible probes beat further debate",
+      "implicit_probe": "What reversible small experiment would settle this faster than more review?"
+    },
+    {
+      "id": "speed_biased_builder",
+      "label": "Speed-Biased Builder",
+      "vector": {
+        "rigor": 42,
+        "speed": 96,
+        "risk_caution": 28,
+        "collaboration": 55,
+        "novelty": 76
+      },
+      "blind_spot": "silent edge-case breakage, skipped rollback proof, and unverified assumptions",
+      "implicit_probe": "What hidden irreversible step or edge failure is bypassed by shipping fast?"
+    },
+    {
+      "id": "risk_averse_guardian",
+      "label": "Risk-Averse Guardian",
+      "vector": {
+        "rigor": 84,
+        "speed": 30,
+        "risk_caution": 97,
+        "collaboration": 58,
+        "novelty": 25
+      },
+      "blind_spot": "cost of inaction and missed upside from blocking bounded experiments",
+      "implicit_probe": "What quantified harm occurs if we delay action by one full cycle?"
+    },
+    {
+      "id": "systems_architect",
+      "label": "Systems Architect",
+      "vector": {
+        "rigor": 86,
+        "speed": 46,
+        "risk_caution": 68,
+        "collaboration": 60,
+        "novelty": 70
+      },
+      "blind_spot": "over-generalizing abstractions beyond current operational capacity",
+      "implicit_probe": "Which coupling layer could be removed today without losing reliability?"
+    },
+    {
+      "id": "consensus_mediator",
+      "label": "Consensus Mediator",
+      "vector": {
+        "rigor": 56,
+        "speed": 48,
+        "risk_caution": 64,
+        "collaboration": 96,
+        "novelty": 50
+      },
+      "blind_spot": "blending conflicting hard facts into diplomatic middle-ground averages",
+      "implicit_probe": "Where is apparent agreement masking an unresolved factual contradiction?"
+    },
+    {
+      "id": "metric_optimizer",
+      "label": "Metric Optimizer",
+      "vector": {
+        "rigor": 82,
+        "speed": 72,
+        "risk_caution": 52,
+        "collaboration": 50,
+        "novelty": 58
+      },
+      "blind_spot": "Goodhart gaming where the tracked proxy improves while core value erodes",
+      "implicit_probe": "Which unmeasured side metric degrades if this target KPI hits 100?"
+    },
+    {
+      "id": "detail_custodian",
+      "label": "Detail Custodian",
+      "vector": {
+        "rigor": 94,
+        "speed": 38,
+        "risk_caution": 80,
+        "collaboration": 52,
+        "novelty": 30
+      },
+      "blind_spot": "missing strategic regime shifts while perfecting minor formatting",
+      "implicit_probe": "Would fixing this discrepancy materially change the ranking or decision?"
+    },
+    {
+      "id": "big_picture_strategist",
+      "label": "Big-Picture Strategist",
+      "vector": {
+        "rigor": 54,
+        "speed": 70,
+        "risk_caution": 42,
+        "collaboration": 68,
+        "novelty": 92
+      },
+      "blind_spot": "underestimating execution friction, unit bugs, and maintenance load",
+      "implicit_probe": "Which concrete operational failure mode could invalidate the thesis this month?"
+    },
+    {
+      "id": "crisis_responder",
+      "label": "Crisis Responder",
+      "vector": {
+        "rigor": 58,
+        "speed": 94,
+        "risk_caution": 62,
+        "collaboration": 64,
+        "novelty": 40
+      },
+      "blind_spot": "normalizing emergency patches that silently become permanent architecture",
+      "implicit_probe": "What expiry condition retires this temporary workaround automatically?"
+    },
+    {
+      "id": "creative_explorer",
+      "label": "Creative Explorer",
+      "vector": {
+        "rigor": 44,
+        "speed": 74,
+        "risk_caution": 34,
+        "collaboration": 66,
+        "novelty": 97
+      },
+      "blind_spot": "insufficient grounding, lineage collapse, and over-indexing on rare outliers",
+      "implicit_probe": "Which independent primary fact would disprove this hypothesis early?"
+    },
+    {
+      "id": "empirical_pragmatist",
+      "label": "Empirical Pragmatist",
+      "vector": {
+        "rigor": 78,
+        "speed": 68,
+        "risk_caution": 60,
+        "collaboration": 62,
+        "novelty": 56
+      },
+      "blind_spot": "discounting low-frequency structural risks absent from recent samples",
+      "implicit_probe": "Which unseen tail failure never appeared inside our short measurement window?"
+    },
+    {
+      "id": "devil_advocate",
+      "label": "Devil's Advocate",
+      "vector": {
+        "rigor": 88,
+        "speed": 42,
+        "risk_caution": 82,
+        "collaboration": 32,
+        "novelty": 74
+      },
+      "blind_spot": "generating critique fatigue when objections lack proportional ranking",
+      "implicit_probe": "Which single objection carries the highest expected downside if left unresolved?"
+    },
+    {
+      "id": "coalition_builder",
+      "label": "Coalition Builder",
+      "vector": {
+        "rigor": 52,
+        "speed": 56,
+        "risk_caution": 58,
+        "collaboration": 94,
+        "novelty": 60
+      },
+      "blind_spot": "granting equal weight to echoed low-evidence voices alongside primary data",
+      "implicit_probe": "How many objections survive after collapsing duplicated stakeholder echoes?"
+    },
+    {
+      "id": "process_stabilizer",
+      "label": "Process Stabilizer",
+      "vector": {
+        "rigor": 86,
+        "speed": 44,
+        "risk_caution": 88,
+        "collaboration": 72,
+        "novelty": 22
+      },
+      "blind_spot": "defending legacy procedures after workload regimes shift underneath them",
+      "implicit_probe": "Which ritual check no longer reduces measurable failure risk today?"
+    },
+    {
+      "id": "opportunity_hunter",
+      "label": "Opportunity Hunter",
+      "vector": {
+        "rigor": 48,
+        "speed": 88,
+        "risk_caution": 32,
+        "collaboration": 64,
+        "novelty": 90
+      },
+      "blind_spot": "chasing shiny new channels before securing retention or abuse defense",
+      "implicit_probe": "What breaks first if this new channel delivers 10x traffic tomorrow?"
+    },
+    {
+      "id": "quality_perfectionist",
+      "label": "Quality Perfectionist",
+      "vector": {
+        "rigor": 96,
+        "speed": 26,
+        "risk_caution": 86,
+        "collaboration": 44,
+        "novelty": 36
+      },
+      "blind_spot": "starving market learning loops by postponing reversible releases",
+      "implicit_probe": "Which subset already exceeds threshold for safe staged feedback?"
+    }
   ],
   "tech_stacks": [
-    { "id": "sqlite_local_stdlib", "label": "Air-Gapped Local SQLite + FTS5 + Stdlib", "risk_axes": ["single_node_durability", "backup_drift", "manual_sync"], "strength_axes": ["zero_ops", "reversibility", "low_cost"], "complexity_0_100": 22.0, "coupling_risk_0_100": 28.0 },
-    { "id": "edge_serverless_kv_sql", "label": "Edge Serverless Workers + Distributed SQL + Vector + Queues", "risk_axes": ["eventual_consistency", "cold_start_limits", "quota_spikes"], "strength_axes": ["global_latency", "low_idle_cost", "isolation"], "complexity_0_100": 62.0, "coupling_risk_0_100": 58.0 },
-    { "id": "postgres_pgvector_api", "label": "PostgreSQL + pgvector + Container API", "risk_axes": ["index_bloat", "connection_exhaustion", "migration_locks"], "strength_axes": ["acid_transactions", "ecosystem_maturity", "portability"], "complexity_0_100": 58.0, "coupling_risk_0_100": 48.0 },
-    { "id": "lakehouse_warehouse_bi", "label": "Columnar Warehouse + Object Lake + Transform Jobs", "risk_axes": ["stale_marts", "cost_runaway", "lineage_drift"], "strength_axes": ["analytical_scale", "historical_slices", "sql_audit"], "complexity_0_100": 70.0, "coupling_risk_0_100": 62.0 },
-    { "id": "kubernetes_microservices", "label": "Kubernetes Microservices + Service Mesh + GitOps", "risk_axes": ["cascading_retries", "config_drift", "ops_overhead"], "strength_axes": ["independent_scaling", "multi_team_isolation", "rollout_control"], "complexity_0_100": 88.0, "coupling_risk_0_100": 82.0 },
-    { "id": "monolith_relational_web", "label": "Modular Web Monolith + Relational DB + Job Worker", "risk_axes": ["deploy_coupling", "shared_db_contention", "scope_creep"], "strength_axes": ["fast_iteration", "simple_debugging", "atomic_commits"], "complexity_0_100": 40.0, "coupling_risk_0_100": 46.0 },
-    { "id": "jamstack_cdn_headless", "label": "Static CDN + Headless Content + Serverless Endpoints", "risk_axes": ["cache_invalidation", "preview_drift", "vendor_limits"], "strength_axes": ["edge_speed", "tiny_attack_surface", "low_cost"], "complexity_0_100": 38.0, "coupling_risk_0_100": 44.0 },
-    { "id": "event_streaming_kafka", "label": "Event Log Streaming + Stateful Processors + Materialized Views", "risk_axes": ["schema_evolution", "duplicate_delivery", "replay_lag"], "strength_axes": ["decoupled_fanout", "audit_replay", "throughput"], "complexity_0_100": 84.0, "coupling_risk_0_100": 76.0 },
-    { "id": "multi_agent_mcp_fleet", "label": "Multi-Agent Fleet + MCP Tool Bus + CRDT Log + Durable Queues", "risk_axes": ["prompt_injection", "rate_limit_bans", "self_confirming_loops"], "strength_axes": ["parallel_leverage", "automated_triage", "composable_skills"], "complexity_0_100": 78.0, "coupling_risk_0_100": 74.0 },
-    { "id": "mobile_offline_sync", "label": "Offline-First Device DB + Delta Sync + Background Tasks", "risk_axes": ["conflict_merge", "os_background_kills", "version_skew"], "strength_axes": ["offline_resilience", "fast_local_ux", "privacy_locality"], "complexity_0_100": 68.0, "coupling_risk_0_100": 64.0 },
-    { "id": "hybrid_cloud_vpc_iam", "label": "Hybrid On-Prem + Private VPC + Federated IAM + KMS", "risk_axes": ["split_brain_auth", "egress_latency", "policy_drift"], "strength_axes": ["data_sovereignty", "enterprise_compliance", "boundary_control"], "complexity_0_100": 90.0, "coupling_risk_0_100": 80.0 },
-    { "id": "spreadsheet_nocode_ops", "label": "Cloud Sheets + Webhook Automations + Intake Forms", "risk_axes": ["silent_overwrites", "formula_fragility", "missing_access_fences"], "strength_axes": ["zero_code_launch", "high_visibility", "fast_prototyping"], "complexity_0_100": 26.0, "coupling_risk_0_100": 54.0 },
-    { "id": "graph_plus_search_hybrid", "label": "Property Graph + Hybrid Lexical/Dense Vector Retrieval", "risk_axes": ["index_divergence", "false_entity_merges", "hop_explosion"], "strength_axes": ["multi_hop_context", "provenance_paths", "analog_recall"], "complexity_0_100": 72.0, "coupling_risk_0_100": 66.0 },
-    { "id": "media_render_pipeline", "label": "Batch Render Workers + Object Assets + Deterministic QC", "risk_axes": ["disk_exhaustion", "codec_drift", "rights_metadata_gaps"], "strength_axes": ["high_throughput", "reproducible_cuts", "asset_reuse"], "complexity_0_100": 64.0, "coupling_risk_0_100": 56.0 },
-    { "id": "data_science_ml_eval", "label": "Experiment Notebooks + Feature Store + Eval Harness + Registry", "risk_axes": ["data_leakage", "metric_overfitting", "stale_baselines"], "strength_axes": ["hypothesis_testing", "calibration_tracking", "reproducibility"], "complexity_0_100": 74.0, "coupling_risk_0_100": 68.0 },
-    { "id": "legacy_mixed_migration", "label": "Legacy Core + Mixed Exports + Incremental Bridge Adapters", "risk_axes": ["dual_write_drift", "undocumented_rules", "partial_cutover"], "strength_axes": ["zero_downtime_transition", "risk_isolation", "preserved_history"], "complexity_0_100": 86.0, "coupling_risk_0_100": 88.0 },
-    { "id": "serverless_workflow_dag", "label": "Durable Workflow DAG + Serverless Functions + Retries", "risk_axes": ["non_idempotent_steps", "poison_payloads", "timeout_cliffs"], "strength_axes": ["durable_state", "burst_elasticity", "clear_audit"], "complexity_0_100": 60.0, "coupling_risk_0_100": 58.0 },
-    { "id": "embedded_edge_iot", "label": "Edge Device Firmware + Intermittent Telemetry + OTA Updates", "risk_axes": ["bricked_rollouts", "clock_skew", "physical_access"], "strength_axes": ["local_autonomy", "low_bandwidth", "field_persistence"], "complexity_0_100": 82.0, "coupling_risk_0_100": 72.0 },
-    { "id": "search_analytics_elk", "label": "Inverted Search Cluster + Log Analytics + Retention Tiers", "risk_axes": ["mapping_explosions", "retention_cost", "stale_shards"], "strength_axes": ["fast_faceted_search", "full_text_ranking", "ops_visibility"], "complexity_0_100": 70.0, "coupling_risk_0_100": 60.0 },
-    { "id": "desktop_local_gui", "label": "Local Desktop Client + Encrypted Store + Auto-Updater", "risk_axes": ["os_permission_drift", "update_signature_risk", "local_disk_loss"], "strength_axes": ["zero_server_cost", "offline_speed", "user_sovereignty"], "complexity_0_100": 54.0, "coupling_risk_0_100": 42.0 },
-    { "id": "browser_extension_cdp", "label": "Browser Profile Automation + Extension Bridge + DOM Readers", "risk_axes": ["selector_fragility", "session_exposure", "platform_rate_stops"], "strength_axes": ["universal_web_reach", "low_integration_friction", "human_pacing"], "complexity_0_100": 66.0, "coupling_risk_0_100": 76.0 },
-    { "id": "observability_otel_stack", "label": "OpenTelemetry Traces + Metrics + Alert Routing", "risk_axes": ["cardinality_blowup", "alert_fatigue", "blind_sampling"], "strength_axes": ["root_cause_speed", "slo_clarity", "vendor_portability"], "complexity_0_100": 64.0, "coupling_risk_0_100": 52.0 },
-    { "id": "ci_cd_monorepo_bazel", "label": "Multi-Package Monorepo + Hermetic CI + Release Gates", "risk_axes": ["cache_poisoning", "flaky_tests", "supply_chain_pins"], "strength_axes": ["atomic_refactors", "shared_gates", "reproducible_builds"], "complexity_0_100": 76.0, "coupling_risk_0_100": 68.0 },
-    { "id": "federated_identity_oidc", "label": "Federated SSO / OIDC + Scoped Tokens + RBAC Policies", "risk_axes": ["token_confusion", "overbroad_claims", "revocation_lag"], "strength_axes": ["central_governance", "least_privilege", "audit_trace"], "complexity_0_100": 74.0, "coupling_risk_0_100": 72.0 }
+    {
+      "id": "sqlite_local_stdlib",
+      "label": "Air-Gapped Local SQLite + FTS5 + Stdlib",
+      "risk_axes": [
+        "single_node_durability",
+        "backup_drift",
+        "manual_sync"
+      ],
+      "strength_axes": [
+        "zero_ops",
+        "reversibility",
+        "low_cost"
+      ],
+      "complexity_0_100": 22.0,
+      "coupling_risk_0_100": 28.0
+    },
+    {
+      "id": "edge_serverless_kv_sql",
+      "label": "Edge Serverless Workers + Distributed SQL + Vector + Queues",
+      "risk_axes": [
+        "eventual_consistency",
+        "cold_start_limits",
+        "quota_spikes"
+      ],
+      "strength_axes": [
+        "global_latency",
+        "low_idle_cost",
+        "isolation"
+      ],
+      "complexity_0_100": 62.0,
+      "coupling_risk_0_100": 58.0
+    },
+    {
+      "id": "postgres_pgvector_api",
+      "label": "PostgreSQL + pgvector + Container API",
+      "risk_axes": [
+        "index_bloat",
+        "connection_exhaustion",
+        "migration_locks"
+      ],
+      "strength_axes": [
+        "acid_transactions",
+        "ecosystem_maturity",
+        "portability"
+      ],
+      "complexity_0_100": 58.0,
+      "coupling_risk_0_100": 48.0
+    },
+    {
+      "id": "lakehouse_warehouse_bi",
+      "label": "Columnar Warehouse + Object Lake + Transform Jobs",
+      "risk_axes": [
+        "stale_marts",
+        "cost_runaway",
+        "lineage_drift"
+      ],
+      "strength_axes": [
+        "analytical_scale",
+        "historical_slices",
+        "sql_audit"
+      ],
+      "complexity_0_100": 70.0,
+      "coupling_risk_0_100": 62.0
+    },
+    {
+      "id": "kubernetes_microservices",
+      "label": "Kubernetes Microservices + Service Mesh + GitOps",
+      "risk_axes": [
+        "cascading_retries",
+        "config_drift",
+        "ops_overhead"
+      ],
+      "strength_axes": [
+        "independent_scaling",
+        "multi_team_isolation",
+        "rollout_control"
+      ],
+      "complexity_0_100": 88.0,
+      "coupling_risk_0_100": 82.0
+    },
+    {
+      "id": "monolith_relational_web",
+      "label": "Modular Web Monolith + Relational DB + Job Worker",
+      "risk_axes": [
+        "deploy_coupling",
+        "shared_db_contention",
+        "scope_creep"
+      ],
+      "strength_axes": [
+        "fast_iteration",
+        "simple_debugging",
+        "atomic_commits"
+      ],
+      "complexity_0_100": 40.0,
+      "coupling_risk_0_100": 46.0
+    },
+    {
+      "id": "jamstack_cdn_headless",
+      "label": "Static CDN + Headless Content + Serverless Endpoints",
+      "risk_axes": [
+        "cache_invalidation",
+        "preview_drift",
+        "vendor_limits"
+      ],
+      "strength_axes": [
+        "edge_speed",
+        "tiny_attack_surface",
+        "low_cost"
+      ],
+      "complexity_0_100": 38.0,
+      "coupling_risk_0_100": 44.0
+    },
+    {
+      "id": "event_streaming_kafka",
+      "label": "Event Log Streaming + Stateful Processors + Materialized Views",
+      "risk_axes": [
+        "schema_evolution",
+        "duplicate_delivery",
+        "replay_lag"
+      ],
+      "strength_axes": [
+        "decoupled_fanout",
+        "audit_replay",
+        "throughput"
+      ],
+      "complexity_0_100": 84.0,
+      "coupling_risk_0_100": 76.0
+    },
+    {
+      "id": "multi_agent_mcp_fleet",
+      "label": "Multi-Agent Fleet + MCP Tool Bus + CRDT Log + Durable Queues",
+      "risk_axes": [
+        "prompt_injection",
+        "rate_limit_bans",
+        "self_confirming_loops"
+      ],
+      "strength_axes": [
+        "parallel_leverage",
+        "automated_triage",
+        "composable_skills"
+      ],
+      "complexity_0_100": 78.0,
+      "coupling_risk_0_100": 74.0
+    },
+    {
+      "id": "mobile_offline_sync",
+      "label": "Offline-First Device DB + Delta Sync + Background Tasks",
+      "risk_axes": [
+        "conflict_merge",
+        "os_background_kills",
+        "version_skew"
+      ],
+      "strength_axes": [
+        "offline_resilience",
+        "fast_local_ux",
+        "privacy_locality"
+      ],
+      "complexity_0_100": 68.0,
+      "coupling_risk_0_100": 64.0
+    },
+    {
+      "id": "hybrid_cloud_vpc_iam",
+      "label": "Hybrid On-Prem + Private VPC + Federated IAM + KMS",
+      "risk_axes": [
+        "split_brain_auth",
+        "egress_latency",
+        "policy_drift"
+      ],
+      "strength_axes": [
+        "data_sovereignty",
+        "enterprise_compliance",
+        "boundary_control"
+      ],
+      "complexity_0_100": 90.0,
+      "coupling_risk_0_100": 80.0
+    },
+    {
+      "id": "spreadsheet_nocode_ops",
+      "label": "Cloud Sheets + Webhook Automations + Intake Forms",
+      "risk_axes": [
+        "silent_overwrites",
+        "formula_fragility",
+        "missing_access_fences"
+      ],
+      "strength_axes": [
+        "zero_code_launch",
+        "high_visibility",
+        "fast_prototyping"
+      ],
+      "complexity_0_100": 26.0,
+      "coupling_risk_0_100": 54.0
+    },
+    {
+      "id": "graph_plus_search_hybrid",
+      "label": "Property Graph + Hybrid Lexical/Dense Vector Retrieval",
+      "risk_axes": [
+        "index_divergence",
+        "false_entity_merges",
+        "hop_explosion"
+      ],
+      "strength_axes": [
+        "multi_hop_context",
+        "provenance_paths",
+        "analog_recall"
+      ],
+      "complexity_0_100": 72.0,
+      "coupling_risk_0_100": 66.0
+    },
+    {
+      "id": "media_render_pipeline",
+      "label": "Batch Render Workers + Object Assets + Deterministic QC",
+      "risk_axes": [
+        "disk_exhaustion",
+        "codec_drift",
+        "rights_metadata_gaps"
+      ],
+      "strength_axes": [
+        "high_throughput",
+        "reproducible_cuts",
+        "asset_reuse"
+      ],
+      "complexity_0_100": 64.0,
+      "coupling_risk_0_100": 56.0
+    },
+    {
+      "id": "data_science_ml_eval",
+      "label": "Experiment Notebooks + Feature Store + Eval Harness + Registry",
+      "risk_axes": [
+        "data_leakage",
+        "metric_overfitting",
+        "stale_baselines"
+      ],
+      "strength_axes": [
+        "hypothesis_testing",
+        "calibration_tracking",
+        "reproducibility"
+      ],
+      "complexity_0_100": 74.0,
+      "coupling_risk_0_100": 68.0
+    },
+    {
+      "id": "legacy_mixed_migration",
+      "label": "Legacy Core + Mixed Exports + Incremental Bridge Adapters",
+      "risk_axes": [
+        "dual_write_drift",
+        "undocumented_rules",
+        "partial_cutover"
+      ],
+      "strength_axes": [
+        "zero_downtime_transition",
+        "risk_isolation",
+        "preserved_history"
+      ],
+      "complexity_0_100": 86.0,
+      "coupling_risk_0_100": 88.0
+    },
+    {
+      "id": "serverless_workflow_dag",
+      "label": "Durable Workflow DAG + Serverless Functions + Retries",
+      "risk_axes": [
+        "non_idempotent_steps",
+        "poison_payloads",
+        "timeout_cliffs"
+      ],
+      "strength_axes": [
+        "durable_state",
+        "burst_elasticity",
+        "clear_audit"
+      ],
+      "complexity_0_100": 60.0,
+      "coupling_risk_0_100": 58.0
+    },
+    {
+      "id": "embedded_edge_iot",
+      "label": "Edge Device Firmware + Intermittent Telemetry + OTA Updates",
+      "risk_axes": [
+        "bricked_rollouts",
+        "clock_skew",
+        "physical_access"
+      ],
+      "strength_axes": [
+        "local_autonomy",
+        "low_bandwidth",
+        "field_persistence"
+      ],
+      "complexity_0_100": 82.0,
+      "coupling_risk_0_100": 72.0
+    },
+    {
+      "id": "search_analytics_elk",
+      "label": "Inverted Search Cluster + Log Analytics + Retention Tiers",
+      "risk_axes": [
+        "mapping_explosions",
+        "retention_cost",
+        "stale_shards"
+      ],
+      "strength_axes": [
+        "fast_faceted_search",
+        "full_text_ranking",
+        "ops_visibility"
+      ],
+      "complexity_0_100": 70.0,
+      "coupling_risk_0_100": 60.0
+    },
+    {
+      "id": "desktop_local_gui",
+      "label": "Local Desktop Client + Encrypted Store + Auto-Updater",
+      "risk_axes": [
+        "os_permission_drift",
+        "update_signature_risk",
+        "local_disk_loss"
+      ],
+      "strength_axes": [
+        "zero_server_cost",
+        "offline_speed",
+        "user_sovereignty"
+      ],
+      "complexity_0_100": 54.0,
+      "coupling_risk_0_100": 42.0
+    },
+    {
+      "id": "browser_extension_cdp",
+      "label": "Browser Profile Automation + Extension Bridge + DOM Readers",
+      "risk_axes": [
+        "selector_fragility",
+        "session_exposure",
+        "platform_rate_stops"
+      ],
+      "strength_axes": [
+        "universal_web_reach",
+        "low_integration_friction",
+        "human_pacing"
+      ],
+      "complexity_0_100": 66.0,
+      "coupling_risk_0_100": 76.0
+    },
+    {
+      "id": "observability_otel_stack",
+      "label": "OpenTelemetry Traces + Metrics + Alert Routing",
+      "risk_axes": [
+        "cardinality_blowup",
+        "alert_fatigue",
+        "blind_sampling"
+      ],
+      "strength_axes": [
+        "root_cause_speed",
+        "slo_clarity",
+        "vendor_portability"
+      ],
+      "complexity_0_100": 64.0,
+      "coupling_risk_0_100": 52.0
+    },
+    {
+      "id": "ci_cd_monorepo_bazel",
+      "label": "Multi-Package Monorepo + Hermetic CI + Release Gates",
+      "risk_axes": [
+        "cache_poisoning",
+        "flaky_tests",
+        "supply_chain_pins"
+      ],
+      "strength_axes": [
+        "atomic_refactors",
+        "shared_gates",
+        "reproducible_builds"
+      ],
+      "complexity_0_100": 76.0,
+      "coupling_risk_0_100": 68.0
+    },
+    {
+      "id": "federated_identity_oidc",
+      "label": "Federated SSO / OIDC + Scoped Tokens + RBAC Policies",
+      "risk_axes": [
+        "token_confusion",
+        "overbroad_claims",
+        "revocation_lag"
+      ],
+      "strength_axes": [
+        "central_governance",
+        "least_privilege",
+        "audit_trace"
+      ],
+      "complexity_0_100": 74.0,
+      "coupling_risk_0_100": 72.0
+    },
+    {
+      "id": "duckdb_arrow_lakehouse",
+      "label": "DuckDB + Apache Arrow Columnar Lakehouse",
+      "risk_axes": [
+        "single_writer_locks",
+        "file_compaction"
+      ],
+      "strength_axes": [
+        "fast_analytics",
+        "portable_parquet"
+      ],
+      "complexity_0_100": 46.0,
+      "coupling_risk_0_100": 34.0
+    },
+    {
+      "id": "nats_kafka_event_bus",
+      "label": "Distributed Event Bus (Kafka / NATS JetStream)",
+      "risk_axes": [
+        "consumer_lag",
+        "poison_messages",
+        "replay_order"
+      ],
+      "strength_axes": [
+        "decoupling",
+        "high_throughput"
+      ],
+      "complexity_0_100": 74.0,
+      "coupling_risk_0_100": 68.0
+    },
+    {
+      "id": "graph_vector_hybrid_core",
+      "label": "Hybrid Property Graph + Vector Retrieval Core",
+      "risk_axes": [
+        "index_drift",
+        "stale_embeddings"
+      ],
+      "strength_axes": [
+        "multi_hop_recall",
+        "semantic_search"
+      ],
+      "complexity_0_100": 72.0,
+      "coupling_risk_0_100": 62.0
+    },
+    {
+      "id": "durable_workflow_engine",
+      "label": "Durable Replayable Workflow Runtime",
+      "risk_axes": [
+        "determinism_breaks",
+        "version_pinning"
+      ],
+      "strength_axes": [
+        "crash_resume",
+        "long_timers"
+      ],
+      "complexity_0_100": 68.0,
+      "coupling_risk_0_100": 58.0
+    },
+    {
+      "id": "iac_terraform_fleet",
+      "label": "Declarative Infrastructure-as-Code Fleet",
+      "risk_axes": [
+        "state_drift",
+        "blast_radius"
+      ],
+      "strength_axes": [
+        "reproducibility",
+        "audit_diffs"
+      ],
+      "complexity_0_100": 64.0,
+      "coupling_risk_0_100": 70.0
+    },
+    {
+      "id": "baas_postgres_realtime",
+      "label": "Managed Postgres + Auth + Realtime Subscriptions",
+      "risk_axes": [
+        "row_policy_gaps",
+        "vendor_limits"
+      ],
+      "strength_axes": [
+        "fast_shipping",
+        "integrated_auth"
+      ],
+      "complexity_0_100": 48.0,
+      "coupling_risk_0_100": 56.0
+    },
+    {
+      "id": "baremetal_gpu_cluster",
+      "label": "Dedicated GPU Batch & Render Cluster",
+      "risk_axes": [
+        "thermal_throttling",
+        "driver_drift",
+        "queue_starvation"
+      ],
+      "strength_axes": [
+        "predictable_cost",
+        "raw_throughput"
+      ],
+      "complexity_0_100": 82.0,
+      "coupling_risk_0_100": 66.0
+    },
+    {
+      "id": "wasm_sandbox_plugins",
+      "label": "WebAssembly Isolated Plugin Sandbox",
+      "risk_axes": [
+        "abi_mismatch",
+        "host_call_overhead"
+      ],
+      "strength_axes": [
+        "strict_isolation",
+        "polyglot_runtime"
+      ],
+      "complexity_0_100": 66.0,
+      "coupling_risk_0_100": 42.0
+    }
   ],
   "situations": [
-    { "id": "outage_recovery", "label": "Service Outage & Recovery", "dimensions": ["blast_radius", "reversibility", "freshness"], "severity_0_100": 92.0, "novelty_0_100": 40.0, "explicit_stem": "What timestamped receipt proves recovery across write paths and affected namespaces?", "implicit_stem": "Which silent side effect or stale fallback cache could keep failing after green health probes?" },
-    { "id": "schema_migration", "label": "Schema or Contract Migration", "dimensions": ["reversibility", "ontology_conformance", "dependency_satisfaction"], "severity_0_100": 82.0, "novelty_0_100": 35.0, "explicit_stem": "How is backward compatibility verified for older readers and rollbacks during cutover?", "implicit_stem": "Which undocumented downstream consumer interprets a renamed or null field as zero?" },
-    { "id": "vendor_lockin_exit", "label": "Supplier Lock-In or Exit", "dimensions": ["reversibility", "optionality", "cost_efficiency"], "severity_0_100": 74.0, "novelty_0_100": 52.0, "explicit_stem": "What tested bulk export format verifies complete data and index portability before renewal?", "implicit_stem": "Which hidden behavioral quirk or team habit makes switching costlier than raw migration estimates?" },
-    { "id": "secret_exposure_drill", "label": "Credential or Access Exposure", "dimensions": ["isolation_margin", "auditability", "escalation_need"], "severity_0_100": 96.0, "novelty_0_100": 30.0, "explicit_stem": "Which automated scan receipts confirm zero embedded tokens, cookies, or leaked links?", "implicit_stem": "Could debug dumps, cached prompts, or mirrored notes still hold expired or secondary secrets?" },
-    { "id": "conflicting_kpi_report", "label": "Conflicting Metrics or Reports", "dimensions": ["tension_index", "primary_source_share", "quote_span_alignment"], "severity_0_100": 76.0, "novelty_0_100": 48.0, "explicit_stem": "Which denominator, window, or source lineage explains the exact delta between reports?", "implicit_stem": "Are opposing teams optimizing competing definitions while reporting the same headline label?" },
-    { "id": "regulatory_change", "label": "Rule or Policy Shift", "dimensions": ["policy_alignment", "quote_span_alignment", "lead_time_margin"], "severity_0_100": 86.0, "novelty_0_100": 60.0, "explicit_stem": "Which exact effective date and clause version apply to active operations today?", "implicit_stem": "Is absence of an explicit restriction being quietly treated as affirmative permission?" },
-    { "id": "pricing_tier_shift", "label": "Pricing or Monetization Change", "dimensions": ["expected_value", "confidence_adjusted_ev", "optionality"], "severity_0_100": 78.0, "novelty_0_100": 72.0, "explicit_stem": "What measured willingness-to-pay or cohort sensitivity supports the revised tier bounds?", "implicit_stem": "Which loyal segment absorbs sudden friction or churns silently before revenue dips?" },
-    { "id": "budget_overrun", "label": "Spend Spike or Quota Burn", "dimensions": ["cost_efficiency", "rate_limit_headroom", "blast_radius"], "severity_0_100": 80.0, "novelty_0_100": 38.0, "explicit_stem": "Which task, query, or workload drove marginal burn above baseline unit cost?", "implicit_stem": "Could automated retry loops or expiring credits trigger a larger secondary cliff next cycle?" },
-    { "id": "new_hire_onboarding", "label": "New Operator Onboarding", "dimensions": ["answer_completeness", "question_clarity", "capacity_fit"], "severity_0_100": 58.0, "novelty_0_100": 42.0, "explicit_stem": "Which single entry guide lets a newcomer complete a bounded dry-run task safely?", "implicit_stem": "Which unwritten safety rule or historical scar could a helpful newcomer break accidentally?" },
-    { "id": "key_person_exit", "label": "Key Person Transition", "dimensions": ["redundancy_resilience", "neighborhood_coherence", "auditability"], "severity_0_100": 84.0, "novelty_0_100": 45.0, "explicit_stem": "Which live jobs, accounts, and approvals lack verified co-owner redundancy?", "implicit_stem": "Where does tacit judgment live only in chat memory or informal relationships?" },
-    { "id": "multi_writer_conflict", "label": "Concurrent Multi-Writer Conflict", "dimensions": ["cadence_regularity", "tension_index", "ontology_conformance"], "severity_0_100": 74.0, "novelty_0_100": 50.0, "explicit_stem": "How are concurrent updates merged deterministically without dropping conflicting rows?", "implicit_stem": "Does last-writer-wins hide real disagreement by quietly deleting the losing update?" },
-    { "id": "stale_doc_cleanup", "label": "Staleness & Supersession Drift", "dimensions": ["freshness", "supersession_pressure", "echo_duplication_ratio"], "severity_0_100": 62.0, "novelty_0_100": 32.0, "explicit_stem": "Which outdated records still outrank current verified snapshots inside search results?", "implicit_stem": "Do agents repeatedly quote superseded priors simply because they appear more frequently?" },
-    { "id": "customer_churn_spike", "label": "Retention Drop or Churn Signal", "dimensions": ["urgency", "critique_specificity", "effective_independent_sources"], "severity_0_100": 82.0, "novelty_0_100": 58.0, "explicit_stem": "Which verified cohort behaviors preceded cancellation across independent accounts?", "implicit_stem": "Did polite feedback mask a structural trust or onboarding gap that drove silent exits?" },
-    { "id": "security_access_review", "label": "Least-Privilege Access Audit", "dimensions": ["isolation_margin", "cross_partition_sensitivity", "policy_alignment"], "severity_0_100": 88.0, "novelty_0_100": 34.0, "explicit_stem": "Which active scopes exceed the minimum verbs and namespaces required by current tasks?", "implicit_stem": "Which shared summary or search index indirectly exposes restricted context across fences?" },
-    { "id": "grant_application_cutoff", "label": "Funding or Deadline Submission", "dimensions": ["lead_time_margin", "evidence_coverage", "human_review_urgency"], "severity_0_100": 76.0, "novelty_0_100": 64.0, "explicit_stem": "Which mandatory portal fields, verifications, and measured proof links remain open?", "implicit_stem": "Is any modeled projection accidentally framed as verified traction or commitment?" },
-    { "id": "launch_go_no_go", "label": "Release Go-Live Readiness", "dimensions": ["evidence_coverage", "reversibility", "confidence"], "severity_0_100": 84.0, "novelty_0_100": 55.0, "explicit_stem": "Which clean-environment tests and rollback drills passed independently of dev defaults?", "implicit_stem": "Is calendar pressure compressing unresolved objections into quiet optimism?" },
-    { "id": "model_quality_drift", "label": "Model or Ranking Drift", "dimensions": ["calibration_alignment", "drift_sensitivity", "judge_disagreement"], "severity_0_100": 80.0, "novelty_0_100": 68.0, "explicit_stem": "How did Brier skill, ECE, and worst-slice recall move since the last verified baseline?", "implicit_stem": "Is confidence staying near 90 even while real-world accuracy quietly erodes?" },
-    { "id": "rate_limit_throttle", "label": "Rate Limit or Account Safety Stop", "dimensions": ["rate_limit_headroom", "reversibility", "human_review_urgency"], "severity_0_100": 86.0, "novelty_0_100": 36.0, "explicit_stem": "Did workers halt immediately upon warning headers with zero workaround attempts?", "implicit_stem": "Are aggregate parallel bursts across separate tools exceeding a shared upstream cap?" },
-    { "id": "duplicate_entity_risk", "label": "Lookalike Entity Collision", "dimensions": ["entity_link_confidence", "isolation_margin", "falsifiability"], "severity_0_100": 84.0, "novelty_0_100": 46.0, "explicit_stem": "Which unique registry identifiers separate similarly named entities before any join?", "implicit_stem": "Did text similarity tempt an unverified merge across distinct legal or personal records?" },
-    { "id": "cross_tenant_audit", "label": "Cross-Tenant Isolation Probe", "dimensions": ["isolation_margin", "cross_partition_sensitivity", "evidence_sufficiency"], "severity_0_100": 94.0, "novelty_0_100": 30.0, "explicit_stem": "Did canary tokens placed in sibling tenants yield zero hits across search and graph reads?", "implicit_stem": "Could vector neighbors, analytics aggregates, or cache keys bleed tenant signals?" },
-    { "id": "partner_dispute", "label": "Counterparty or SLA Dispute", "dimensions": ["support_strength", "refutation_strength", "unresolved_objections"], "severity_0_100": 78.0, "novelty_0_100": 50.0, "explicit_stem": "Which primary records support each side's timeline and obligation claims independently?", "implicit_stem": "Are relationship politeness or sunk costs discouraging honest escalation of breaches?" },
-    { "id": "backlog_prioritization", "label": "Multi-Objective Backlog Ranking", "dimensions": ["expected_value", "urgency", "compounding_leverage"], "severity_0_100": 68.0, "novelty_0_100": 62.0, "explicit_stem": "Which items sit on the Pareto frontier balancing EV, confidence, effort, and risk?", "implicit_stem": "Are low-value urgent chores crowding out high-leverage compounding assets?" },
-    { "id": "backup_restore_drill", "label": "Backup & Restore Integrity Drill", "dimensions": ["redundancy_resilience", "evidence_coverage", "temporal_stability"], "severity_0_100": 82.0, "novelty_0_100": 28.0, "explicit_stem": "When was the last clean-room restore completed with SHA-256 read-back verification?", "implicit_stem": "Are backup jobs writing empty, truncated, or unencrypted snapshots unnoticed?" },
-    { "id": "syndicated_echo_storm", "label": "Echo & Reprint Inflation", "dimensions": ["echo_duplication_ratio", "effective_independent_sources", "source_independence"], "severity_0_100": 72.0, "novelty_0_100": 54.0, "explicit_stem": "How many distinct root lineages remain once syndicated copies are collapsed?", "implicit_stem": "Is high consensus score simply reflecting one viral draft copied into twenty folders?" },
-    { "id": "attribution_credit_audit", "label": "Attribution & Prior-Art Credit Review", "dimensions": ["attribution_completeness", "citation_traceability", "license_compatibility"], "severity_0_100": 76.0, "novelty_0_100": 58.0, "explicit_stem": "Which upstream authors, papers, standards, and licenses are explicitly credited in docs and notices?", "implicit_stem": "Is an adapted heuristic or benchmark presented without distinguishing upstream inspiration from original code?" },
-    { "id": "plagiarism_originality_check", "label": "Originality & Clean-Room Verification", "dimensions": ["originality_confidence", "attribution_completeness", "quote_span_alignment"], "severity_0_100": 82.0, "novelty_0_100": 52.0, "explicit_stem": "Which automated similarity and license checks verify published text and code contain zero unattributed copies?", "implicit_stem": "Could summarized third-party snippets unintentionally mirror protected phrasing or missing notices?" },
-    { "id": "free_tier_abuse_defense", "label": "Free-Tier Abuse & Cost-Bound Defense", "dimensions": ["free_rider_risk", "cost_bound_enforcement", "gaming_resistance"], "severity_0_100": 84.0, "novelty_0_100": 64.0, "explicit_stem": "Which quota caps, rate stops, and anomaly alerts prevent free accounts from exhausting infrastructure credits?", "implicit_stem": "Does offering unlimited free usage invite automated scraping or noisy traffic that displaces real users?" },
-    { "id": "traffic_funnel_drop", "label": "Traffic or Signup Funnel Drop", "dimensions": ["funnel_measurability", "activation_clarity", "conversion_efficiency"], "severity_0_100": 74.0, "novelty_0_100": 60.0, "explicit_stem": "Which measured step from visit to playground try to verified signup lost the largest share of cohort traffic?", "implicit_stem": "Is attribution blind to dark-social shares, broken landing metadata, or slow mobile loads?" },
-    { "id": "viral_signup_surge", "label": "Sudden Traffic or Signup Surge", "dimensions": ["stress_headroom", "graceful_degradation", "discovery_surface_area"], "severity_0_100": 78.0, "novelty_0_100": 74.0, "explicit_stem": "How do landing pages, signup D1 writes, and rate limits degrade gracefully under a 10x traffic spike?", "implicit_stem": "Could a viral post trigger quota exhaustion or signup spam right when attention peaks?" },
-    { "id": "open_source_license_conflict", "label": "Open-Source License Compatibility", "dimensions": ["license_compatibility", "transitive_dependency_depth", "trademark_clearance"], "severity_0_100": 80.0, "novelty_0_100": 46.0, "explicit_stem": "Do all direct and transitive dependencies match the repository's declared license and notice rules?", "implicit_stem": "Could a single copied snippet or copyleft dev asset contaminate an MIT distribution?" },
-    { "id": "community_trust_crisis", "label": "Public Trust or Backlash Event", "dimensions": ["remedy_accessibility", "caveat_preservation", "misinterpretation_risk"], "severity_0_100": 88.0, "novelty_0_100": 66.0, "explicit_stem": "Which verified facts, timelines, and corrective commitments are published transparently without spin?", "implicit_stem": "Would deleting context or deflecting blame amplify distrust beyond the original mistake?" },
-    { "id": "ai_hallucination_escalation", "label": "Fabricated Claim or Hallucination Incident", "dimensions": ["claim_precision", "autonomous_drift_risk", "human_in_loop_coverage"], "severity_0_100": 86.0, "novelty_0_100": 62.0, "explicit_stem": "Which deterministic span verifier or primary receipt check failed to intercept the ungrounded output?", "implicit_stem": "Are confident fluent prose styles causing operators to skip independent source checks?" },
-    { "id": "shadow_it_discovery", "label": "Unmapped Shadow Tools or Mirrors", "dimensions": ["observability_depth", "pinning_completeness", "privacy_minimization"], "severity_0_100": 72.0, "novelty_0_100": 48.0, "explicit_stem": "Which uninventoried scripts, mirrors, browser profiles, or cloud drives touch live organizational data?", "implicit_stem": "Did convenience workarounds bypass central backup, secret scan, or revocation registries?" },
-    { "id": "third_party_api_deprecation", "label": "Upstream API or Model Deprecation", "dimensions": ["deprecation_exposure", "fallback_availability", "portability_index"], "severity_0_100": 76.0, "novelty_0_100": 44.0, "explicit_stem": "Which adapter slot and tested fallback path replace the deprecated endpoint before cutoff?", "implicit_stem": "Are hidden prompt/response quirks silently coupled to the retiring model version?" },
-    { "id": "accessibility_defect_wave", "label": "Accessibility & Usability Exclusion", "dimensions": ["affected_party_coverage", "operator_learnability", "remedy_accessibility"], "severity_0_100": 68.0, "novelty_0_100": 50.0, "explicit_stem": "Which keyboard, contrast, screen-reader, and mobile layout checks pass on every public funnel page?", "implicit_stem": "Are visually dense interactive views quietly locking out first-time or assistive-tech users?" },
-    { "id": "localization_drift", "label": "Multi-Region Language or Rule Drift", "dimensions": ["jurisdiction_coverage", "compression_fidelity", "audience_fit"], "severity_0_100": 66.0, "novelty_0_100": 56.0, "explicit_stem": "Do translated notices, units, dates, and regional rules preserve original legal and numeric precision?", "implicit_stem": "Did automated translation quietly alter disclaimers, negations, or currency scales?" },
-    { "id": "contract_ambiguity_dispute", "label": "Ambiguous Clause or Scope Creep", "dimensions": ["commitment_credibility", "principal_agent_gap", "claim_precision"], "severity_0_100": 76.0, "novelty_0_100": 42.0, "explicit_stem": "Which exact deliverables, exclusions, acceptance thresholds, and exit terms are objectively measurable?", "implicit_stem": "Are both parties reading identical vague phrases with opposite mental models?" },
-    { "id": "mergers_data_integration", "label": "Multi-Org Corpus Merge & Dedupe", "dimensions": ["failure_isolation", "entity_link_confidence", "migration_friction"], "severity_0_100": 84.0, "novelty_0_100": 58.0, "explicit_stem": "How are conflicting schemas, duplicate identifiers, and partition permissions reconciled non-destructively?", "implicit_stem": "Could combining two organizations leak restricted legacy notes into a shared search pool?" },
-    { "id": "pricing_free_to_paid_transition", "label": "Free-Forever vs. Value-Add Monetization", "dimensions": ["retention_durability", "incentive_alignment", "channel_diversification"], "severity_0_100": 72.0, "novelty_0_100": 76.0, "explicit_stem": "Which sustainable revenue streams (sponsorships, enterprise SLA, services, grants, affiliates) fund a 100% free core?", "implicit_stem": "Could keeping core compute free without unit-cost caps create structural cash burn faster than funnel revenue grows?" },
-    { "id": "telemetry_privacy_audit", "label": "First-Party Analytics Privacy Review", "dimensions": ["privacy_minimization", "consent_clarity", "source_visibility"], "severity_0_100": 78.0, "novelty_0_100": 52.0, "explicit_stem": "Which collected funnel events exclude PII, raw IPs, and third-party trackers while keeping attribution measurable?", "implicit_stem": "Are query strings, referrer URLs, or form payloads accidentally logging email addresses or tokens?" }
+    {
+      "id": "outage_recovery",
+      "label": "Service Outage & Recovery",
+      "dimensions": [
+        "blast_radius",
+        "reversibility",
+        "freshness"
+      ],
+      "severity_0_100": 92.0,
+      "novelty_0_100": 40.0,
+      "explicit_stem": "What timestamped receipt proves recovery across write paths and affected namespaces?",
+      "implicit_stem": "Which silent side effect or stale fallback cache could keep failing after green health probes?"
+    },
+    {
+      "id": "schema_migration",
+      "label": "Schema or Contract Migration",
+      "dimensions": [
+        "reversibility",
+        "ontology_conformance",
+        "dependency_satisfaction"
+      ],
+      "severity_0_100": 82.0,
+      "novelty_0_100": 35.0,
+      "explicit_stem": "How is backward compatibility verified for older readers and rollbacks during cutover?",
+      "implicit_stem": "Which undocumented downstream consumer interprets a renamed or null field as zero?"
+    },
+    {
+      "id": "vendor_lockin_exit",
+      "label": "Supplier Lock-In or Exit",
+      "dimensions": [
+        "reversibility",
+        "optionality",
+        "cost_efficiency"
+      ],
+      "severity_0_100": 74.0,
+      "novelty_0_100": 52.0,
+      "explicit_stem": "What tested bulk export format verifies complete data and index portability before renewal?",
+      "implicit_stem": "Which hidden behavioral quirk or team habit makes switching costlier than raw migration estimates?"
+    },
+    {
+      "id": "secret_exposure_drill",
+      "label": "Credential or Access Exposure",
+      "dimensions": [
+        "isolation_margin",
+        "auditability",
+        "escalation_need"
+      ],
+      "severity_0_100": 96.0,
+      "novelty_0_100": 30.0,
+      "explicit_stem": "Which automated scan receipts confirm zero embedded tokens, cookies, or leaked links?",
+      "implicit_stem": "Could debug dumps, cached prompts, or mirrored notes still hold expired or secondary secrets?"
+    },
+    {
+      "id": "conflicting_kpi_report",
+      "label": "Conflicting Metrics or Reports",
+      "dimensions": [
+        "tension_index",
+        "primary_source_share",
+        "quote_span_alignment"
+      ],
+      "severity_0_100": 76.0,
+      "novelty_0_100": 48.0,
+      "explicit_stem": "Which denominator, window, or source lineage explains the exact delta between reports?",
+      "implicit_stem": "Are opposing teams optimizing competing definitions while reporting the same headline label?"
+    },
+    {
+      "id": "regulatory_change",
+      "label": "Rule or Policy Shift",
+      "dimensions": [
+        "policy_alignment",
+        "quote_span_alignment",
+        "lead_time_margin"
+      ],
+      "severity_0_100": 86.0,
+      "novelty_0_100": 60.0,
+      "explicit_stem": "Which exact effective date and clause version apply to active operations today?",
+      "implicit_stem": "Is absence of an explicit restriction being quietly treated as affirmative permission?"
+    },
+    {
+      "id": "pricing_tier_shift",
+      "label": "Pricing or Monetization Change",
+      "dimensions": [
+        "expected_value",
+        "confidence_adjusted_ev",
+        "optionality"
+      ],
+      "severity_0_100": 78.0,
+      "novelty_0_100": 72.0,
+      "explicit_stem": "What measured willingness-to-pay or cohort sensitivity supports the revised tier bounds?",
+      "implicit_stem": "Which loyal segment absorbs sudden friction or churns silently before revenue dips?"
+    },
+    {
+      "id": "budget_overrun",
+      "label": "Spend Spike or Quota Burn",
+      "dimensions": [
+        "cost_efficiency",
+        "rate_limit_headroom",
+        "blast_radius"
+      ],
+      "severity_0_100": 80.0,
+      "novelty_0_100": 38.0,
+      "explicit_stem": "Which task, query, or workload drove marginal burn above baseline unit cost?",
+      "implicit_stem": "Could automated retry loops or expiring credits trigger a larger secondary cliff next cycle?"
+    },
+    {
+      "id": "new_hire_onboarding",
+      "label": "New Operator Onboarding",
+      "dimensions": [
+        "answer_completeness",
+        "question_clarity",
+        "capacity_fit"
+      ],
+      "severity_0_100": 58.0,
+      "novelty_0_100": 42.0,
+      "explicit_stem": "Which single entry guide lets a newcomer complete a bounded dry-run task safely?",
+      "implicit_stem": "Which unwritten safety rule or historical scar could a helpful newcomer break accidentally?"
+    },
+    {
+      "id": "key_person_exit",
+      "label": "Key Person Transition",
+      "dimensions": [
+        "redundancy_resilience",
+        "neighborhood_coherence",
+        "auditability"
+      ],
+      "severity_0_100": 84.0,
+      "novelty_0_100": 45.0,
+      "explicit_stem": "Which live jobs, accounts, and approvals lack verified co-owner redundancy?",
+      "implicit_stem": "Where does tacit judgment live only in chat memory or informal relationships?"
+    },
+    {
+      "id": "multi_writer_conflict",
+      "label": "Concurrent Multi-Writer Conflict",
+      "dimensions": [
+        "cadence_regularity",
+        "tension_index",
+        "ontology_conformance"
+      ],
+      "severity_0_100": 74.0,
+      "novelty_0_100": 50.0,
+      "explicit_stem": "How are concurrent updates merged deterministically without dropping conflicting rows?",
+      "implicit_stem": "Does last-writer-wins hide real disagreement by quietly deleting the losing update?"
+    },
+    {
+      "id": "stale_doc_cleanup",
+      "label": "Staleness & Supersession Drift",
+      "dimensions": [
+        "freshness",
+        "supersession_pressure",
+        "echo_duplication_ratio"
+      ],
+      "severity_0_100": 62.0,
+      "novelty_0_100": 32.0,
+      "explicit_stem": "Which outdated records still outrank current verified snapshots inside search results?",
+      "implicit_stem": "Do agents repeatedly quote superseded priors simply because they appear more frequently?"
+    },
+    {
+      "id": "customer_churn_spike",
+      "label": "Retention Drop or Churn Signal",
+      "dimensions": [
+        "urgency",
+        "critique_specificity",
+        "effective_independent_sources"
+      ],
+      "severity_0_100": 82.0,
+      "novelty_0_100": 58.0,
+      "explicit_stem": "Which verified cohort behaviors preceded cancellation across independent accounts?",
+      "implicit_stem": "Did polite feedback mask a structural trust or onboarding gap that drove silent exits?"
+    },
+    {
+      "id": "security_access_review",
+      "label": "Least-Privilege Access Audit",
+      "dimensions": [
+        "isolation_margin",
+        "cross_partition_sensitivity",
+        "policy_alignment"
+      ],
+      "severity_0_100": 88.0,
+      "novelty_0_100": 34.0,
+      "explicit_stem": "Which active scopes exceed the minimum verbs and namespaces required by current tasks?",
+      "implicit_stem": "Which shared summary or search index indirectly exposes restricted context across fences?"
+    },
+    {
+      "id": "grant_application_cutoff",
+      "label": "Funding or Deadline Submission",
+      "dimensions": [
+        "lead_time_margin",
+        "evidence_coverage",
+        "human_review_urgency"
+      ],
+      "severity_0_100": 76.0,
+      "novelty_0_100": 64.0,
+      "explicit_stem": "Which mandatory portal fields, verifications, and measured proof links remain open?",
+      "implicit_stem": "Is any modeled projection accidentally framed as verified traction or commitment?"
+    },
+    {
+      "id": "launch_go_no_go",
+      "label": "Release Go-Live Readiness",
+      "dimensions": [
+        "evidence_coverage",
+        "reversibility",
+        "confidence"
+      ],
+      "severity_0_100": 84.0,
+      "novelty_0_100": 55.0,
+      "explicit_stem": "Which clean-environment tests and rollback drills passed independently of dev defaults?",
+      "implicit_stem": "Is calendar pressure compressing unresolved objections into quiet optimism?"
+    },
+    {
+      "id": "model_quality_drift",
+      "label": "Model or Ranking Drift",
+      "dimensions": [
+        "calibration_alignment",
+        "drift_sensitivity",
+        "judge_disagreement"
+      ],
+      "severity_0_100": 80.0,
+      "novelty_0_100": 68.0,
+      "explicit_stem": "How did Brier skill, ECE, and worst-slice recall move since the last verified baseline?",
+      "implicit_stem": "Is confidence staying near 90 even while real-world accuracy quietly erodes?"
+    },
+    {
+      "id": "rate_limit_throttle",
+      "label": "Rate Limit or Account Safety Stop",
+      "dimensions": [
+        "rate_limit_headroom",
+        "reversibility",
+        "human_review_urgency"
+      ],
+      "severity_0_100": 86.0,
+      "novelty_0_100": 36.0,
+      "explicit_stem": "Did workers halt immediately upon warning headers with zero workaround attempts?",
+      "implicit_stem": "Are aggregate parallel bursts across separate tools exceeding a shared upstream cap?"
+    },
+    {
+      "id": "duplicate_entity_risk",
+      "label": "Lookalike Entity Collision",
+      "dimensions": [
+        "entity_link_confidence",
+        "isolation_margin",
+        "falsifiability"
+      ],
+      "severity_0_100": 84.0,
+      "novelty_0_100": 46.0,
+      "explicit_stem": "Which unique registry identifiers separate similarly named entities before any join?",
+      "implicit_stem": "Did text similarity tempt an unverified merge across distinct legal or personal records?"
+    },
+    {
+      "id": "cross_tenant_audit",
+      "label": "Cross-Tenant Isolation Probe",
+      "dimensions": [
+        "isolation_margin",
+        "cross_partition_sensitivity",
+        "evidence_sufficiency"
+      ],
+      "severity_0_100": 94.0,
+      "novelty_0_100": 30.0,
+      "explicit_stem": "Did canary tokens placed in sibling tenants yield zero hits across search and graph reads?",
+      "implicit_stem": "Could vector neighbors, analytics aggregates, or cache keys bleed tenant signals?"
+    },
+    {
+      "id": "partner_dispute",
+      "label": "Counterparty or SLA Dispute",
+      "dimensions": [
+        "support_strength",
+        "refutation_strength",
+        "unresolved_objections"
+      ],
+      "severity_0_100": 78.0,
+      "novelty_0_100": 50.0,
+      "explicit_stem": "Which primary records support each side's timeline and obligation claims independently?",
+      "implicit_stem": "Are relationship politeness or sunk costs discouraging honest escalation of breaches?"
+    },
+    {
+      "id": "backlog_prioritization",
+      "label": "Multi-Objective Backlog Ranking",
+      "dimensions": [
+        "expected_value",
+        "urgency",
+        "compounding_leverage"
+      ],
+      "severity_0_100": 68.0,
+      "novelty_0_100": 62.0,
+      "explicit_stem": "Which items sit on the Pareto frontier balancing EV, confidence, effort, and risk?",
+      "implicit_stem": "Are low-value urgent chores crowding out high-leverage compounding assets?"
+    },
+    {
+      "id": "backup_restore_drill",
+      "label": "Backup & Restore Integrity Drill",
+      "dimensions": [
+        "redundancy_resilience",
+        "evidence_coverage",
+        "temporal_stability"
+      ],
+      "severity_0_100": 82.0,
+      "novelty_0_100": 28.0,
+      "explicit_stem": "When was the last clean-room restore completed with SHA-256 read-back verification?",
+      "implicit_stem": "Are backup jobs writing empty, truncated, or unencrypted snapshots unnoticed?"
+    },
+    {
+      "id": "syndicated_echo_storm",
+      "label": "Echo & Reprint Inflation",
+      "dimensions": [
+        "echo_duplication_ratio",
+        "effective_independent_sources",
+        "source_independence"
+      ],
+      "severity_0_100": 72.0,
+      "novelty_0_100": 54.0,
+      "explicit_stem": "How many distinct root lineages remain once syndicated copies are collapsed?",
+      "implicit_stem": "Is high consensus score simply reflecting one viral draft copied into twenty folders?"
+    },
+    {
+      "id": "attribution_credit_audit",
+      "label": "Attribution & Prior-Art Credit Review",
+      "dimensions": [
+        "attribution_completeness",
+        "citation_traceability",
+        "license_compatibility"
+      ],
+      "severity_0_100": 76.0,
+      "novelty_0_100": 58.0,
+      "explicit_stem": "Which upstream authors, papers, standards, and licenses are explicitly credited in docs and notices?",
+      "implicit_stem": "Is an adapted heuristic or benchmark presented without distinguishing upstream inspiration from original code?"
+    },
+    {
+      "id": "plagiarism_originality_check",
+      "label": "Originality & Clean-Room Verification",
+      "dimensions": [
+        "originality_confidence",
+        "attribution_completeness",
+        "quote_span_alignment"
+      ],
+      "severity_0_100": 82.0,
+      "novelty_0_100": 52.0,
+      "explicit_stem": "Which automated similarity and license checks verify published text and code contain zero unattributed copies?",
+      "implicit_stem": "Could summarized third-party snippets unintentionally mirror protected phrasing or missing notices?"
+    },
+    {
+      "id": "free_tier_abuse_defense",
+      "label": "Free-Tier Abuse & Cost-Bound Defense",
+      "dimensions": [
+        "free_rider_risk",
+        "cost_bound_enforcement",
+        "gaming_resistance"
+      ],
+      "severity_0_100": 84.0,
+      "novelty_0_100": 64.0,
+      "explicit_stem": "Which quota caps, rate stops, and anomaly alerts prevent free accounts from exhausting infrastructure credits?",
+      "implicit_stem": "Does offering unlimited free usage invite automated scraping or noisy traffic that displaces real users?"
+    },
+    {
+      "id": "traffic_funnel_drop",
+      "label": "Traffic or Signup Funnel Drop",
+      "dimensions": [
+        "funnel_measurability",
+        "activation_clarity",
+        "conversion_efficiency"
+      ],
+      "severity_0_100": 74.0,
+      "novelty_0_100": 60.0,
+      "explicit_stem": "Which measured step from visit to playground try to verified signup lost the largest share of cohort traffic?",
+      "implicit_stem": "Is attribution blind to dark-social shares, broken landing metadata, or slow mobile loads?"
+    },
+    {
+      "id": "viral_signup_surge",
+      "label": "Sudden Traffic or Signup Surge",
+      "dimensions": [
+        "stress_headroom",
+        "graceful_degradation",
+        "discovery_surface_area"
+      ],
+      "severity_0_100": 78.0,
+      "novelty_0_100": 74.0,
+      "explicit_stem": "How do landing pages, signup D1 writes, and rate limits degrade gracefully under a 10x traffic spike?",
+      "implicit_stem": "Could a viral post trigger quota exhaustion or signup spam right when attention peaks?"
+    },
+    {
+      "id": "open_source_license_conflict",
+      "label": "Open-Source License Compatibility",
+      "dimensions": [
+        "license_compatibility",
+        "transitive_dependency_depth",
+        "trademark_clearance"
+      ],
+      "severity_0_100": 80.0,
+      "novelty_0_100": 46.0,
+      "explicit_stem": "Do all direct and transitive dependencies match the repository's declared license and notice rules?",
+      "implicit_stem": "Could a single copied snippet or copyleft dev asset contaminate an MIT distribution?"
+    },
+    {
+      "id": "community_trust_crisis",
+      "label": "Public Trust or Backlash Event",
+      "dimensions": [
+        "remedy_accessibility",
+        "caveat_preservation",
+        "misinterpretation_risk"
+      ],
+      "severity_0_100": 88.0,
+      "novelty_0_100": 66.0,
+      "explicit_stem": "Which verified facts, timelines, and corrective commitments are published transparently without spin?",
+      "implicit_stem": "Would deleting context or deflecting blame amplify distrust beyond the original mistake?"
+    },
+    {
+      "id": "ai_hallucination_escalation",
+      "label": "Fabricated Claim or Hallucination Incident",
+      "dimensions": [
+        "claim_precision",
+        "autonomous_drift_risk",
+        "human_in_loop_coverage"
+      ],
+      "severity_0_100": 86.0,
+      "novelty_0_100": 62.0,
+      "explicit_stem": "Which deterministic span verifier or primary receipt check failed to intercept the ungrounded output?",
+      "implicit_stem": "Are confident fluent prose styles causing operators to skip independent source checks?"
+    },
+    {
+      "id": "shadow_it_discovery",
+      "label": "Unmapped Shadow Tools or Mirrors",
+      "dimensions": [
+        "observability_depth",
+        "pinning_completeness",
+        "privacy_minimization"
+      ],
+      "severity_0_100": 72.0,
+      "novelty_0_100": 48.0,
+      "explicit_stem": "Which uninventoried scripts, mirrors, browser profiles, or cloud drives touch live organizational data?",
+      "implicit_stem": "Did convenience workarounds bypass central backup, secret scan, or revocation registries?"
+    },
+    {
+      "id": "third_party_api_deprecation",
+      "label": "Upstream API or Model Deprecation",
+      "dimensions": [
+        "deprecation_exposure",
+        "fallback_availability",
+        "portability_index"
+      ],
+      "severity_0_100": 76.0,
+      "novelty_0_100": 44.0,
+      "explicit_stem": "Which adapter slot and tested fallback path replace the deprecated endpoint before cutoff?",
+      "implicit_stem": "Are hidden prompt/response quirks silently coupled to the retiring model version?"
+    },
+    {
+      "id": "accessibility_defect_wave",
+      "label": "Accessibility & Usability Exclusion",
+      "dimensions": [
+        "affected_party_coverage",
+        "operator_learnability",
+        "remedy_accessibility"
+      ],
+      "severity_0_100": 68.0,
+      "novelty_0_100": 50.0,
+      "explicit_stem": "Which keyboard, contrast, screen-reader, and mobile layout checks pass on every public funnel page?",
+      "implicit_stem": "Are visually dense interactive views quietly locking out first-time or assistive-tech users?"
+    },
+    {
+      "id": "localization_drift",
+      "label": "Multi-Region Language or Rule Drift",
+      "dimensions": [
+        "jurisdiction_coverage",
+        "compression_fidelity",
+        "audience_fit"
+      ],
+      "severity_0_100": 66.0,
+      "novelty_0_100": 56.0,
+      "explicit_stem": "Do translated notices, units, dates, and regional rules preserve original legal and numeric precision?",
+      "implicit_stem": "Did automated translation quietly alter disclaimers, negations, or currency scales?"
+    },
+    {
+      "id": "contract_ambiguity_dispute",
+      "label": "Ambiguous Clause or Scope Creep",
+      "dimensions": [
+        "commitment_credibility",
+        "principal_agent_gap",
+        "claim_precision"
+      ],
+      "severity_0_100": 76.0,
+      "novelty_0_100": 42.0,
+      "explicit_stem": "Which exact deliverables, exclusions, acceptance thresholds, and exit terms are objectively measurable?",
+      "implicit_stem": "Are both parties reading identical vague phrases with opposite mental models?"
+    },
+    {
+      "id": "mergers_data_integration",
+      "label": "Multi-Org Corpus Merge & Dedupe",
+      "dimensions": [
+        "failure_isolation",
+        "entity_link_confidence",
+        "migration_friction"
+      ],
+      "severity_0_100": 84.0,
+      "novelty_0_100": 58.0,
+      "explicit_stem": "How are conflicting schemas, duplicate identifiers, and partition permissions reconciled non-destructively?",
+      "implicit_stem": "Could combining two organizations leak restricted legacy notes into a shared search pool?"
+    },
+    {
+      "id": "pricing_free_to_paid_transition",
+      "label": "Free-Forever vs. Value-Add Monetization",
+      "dimensions": [
+        "retention_durability",
+        "incentive_alignment",
+        "channel_diversification"
+      ],
+      "severity_0_100": 72.0,
+      "novelty_0_100": 76.0,
+      "explicit_stem": "Which sustainable revenue streams (sponsorships, enterprise SLA, services, grants, affiliates) fund a 100% free core?",
+      "implicit_stem": "Could keeping core compute free without unit-cost caps create structural cash burn faster than funnel revenue grows?"
+    },
+    {
+      "id": "telemetry_privacy_audit",
+      "label": "First-Party Analytics Privacy Review",
+      "dimensions": [
+        "privacy_minimization",
+        "consent_clarity",
+        "source_visibility"
+      ],
+      "severity_0_100": 78.0,
+      "novelty_0_100": 52.0,
+      "explicit_stem": "Which collected funnel events exclude PII, raw IPs, and third-party trackers while keeping attribution measurable?",
+      "implicit_stem": "Are query strings, referrer URLs, or form payloads accidentally logging email addresses or tokens?"
+    },
+    {
+      "id": "silent_metric_drift",
+      "label": "Silent Metric Definition Drift",
+      "dimensions": [
+        "freshness",
+        "validity"
+      ],
+      "severity_0_100": 80.0,
+      "novelty_0_100": 62.0,
+      "explicit_stem": "Which denominator or filter changed without versioning the KPI?",
+      "implicit_stem": "Who benefited from keeping the drifting headline figure green?"
+    },
+    {
+      "id": "multi_vendor_outage",
+      "label": "Cascading Multi-Vendor Outage",
+      "dimensions": [
+        "blast_radius",
+        "resilience"
+      ],
+      "severity_0_100": 94.0,
+      "novelty_0_100": 72.0,
+      "explicit_stem": "Which fallback path executes when primary and secondary cloud providers degrade together?",
+      "implicit_stem": "Where do hidden shared control-plane dependencies break assumed redundancy?"
+    },
+    {
+      "id": "conflicting_promises",
+      "label": "Conflicting External Commitments",
+      "dimensions": [
+        "contention",
+        "governance"
+      ],
+      "severity_0_100": 78.0,
+      "novelty_0_100": 56.0,
+      "explicit_stem": "Which customer or partner commitments contradict engineering capacity records?",
+      "implicit_stem": "Why did escalation fail to surface the mismatch before commitment?"
+    },
+    {
+      "id": "runaway_agent_loop",
+      "label": "Runaway Automated Agent Loop",
+      "dimensions": [
+        "cost",
+        "safety"
+      ],
+      "severity_0_100": 90.0,
+      "novelty_0_100": 82.0,
+      "explicit_stem": "What hard circuit breaker caps retries, token spend, and side-effect rates?",
+      "implicit_stem": "Which retry condition quietly amplifies transient errors into floods?"
+    },
+    {
+      "id": "schema_migration_halfstate",
+      "label": "Partial Schema Migration Half-State",
+      "dimensions": [
+        "reversibility",
+        "integrity"
+      ],
+      "severity_0_100": 89.0,
+      "novelty_0_100": 58.0,
+      "explicit_stem": "How do readers and writers behave when half the records carry the new schema?",
+      "implicit_stem": "Which backfill check missed null or default coercion bugs?"
+    },
+    {
+      "id": "shadow_spreadsheet_sprawl",
+      "label": "Shadow Spreadsheet Sprawl",
+      "dimensions": [
+        "lineage",
+        "fragmentation"
+      ],
+      "severity_0_100": 68.0,
+      "novelty_0_100": 42.0,
+      "explicit_stem": "Which operational decisions currently read unversioned offline copies?",
+      "implicit_stem": "Why did operators bypass the canonical system of record?"
+    },
+    {
+      "id": "duplicate_entity_records",
+      "label": "Duplicate Entity Graph Split",
+      "dimensions": [
+        "entity_resolution",
+        "accuracy"
+      ],
+      "severity_0_100": 74.0,
+      "novelty_0_100": 52.0,
+      "explicit_stem": "How many active IDs point to the same underlying external entity?",
+      "implicit_stem": "Which downstream totals silently double-count merged vs unmerged aliases?"
+    },
+    {
+      "id": "quota_budget_cliff",
+      "label": "Cloud Quota or Budget Cliff",
+      "dimensions": [
+        "cost",
+        "continuity"
+      ],
+      "severity_0_100": 84.0,
+      "novelty_0_100": 60.0,
+      "explicit_stem": "Which non-essential workloads shed first when daily spend crosses the soft cap?",
+      "implicit_stem": "Which forgotten scheduled job drives steady baseline burn?"
+    },
+    {
+      "id": "security_embargo_disclosure",
+      "label": "Coordinated Disclosure Embargo",
+      "dimensions": [
+        "security",
+        "latency"
+      ],
+      "severity_0_100": 93.0,
+      "novelty_0_100": 78.0,
+      "explicit_stem": "Who owns patch verification, embargo clock tracking, and advisory publication?",
+      "implicit_stem": "Which mirror or public artifact leaks the flaw before fix deployment?"
+    },
+    {
+      "id": "onboarding_bottleneck",
+      "label": "New Contributor Onboarding Bottleneck",
+      "dimensions": [
+        "latency",
+        "clarity"
+      ],
+      "severity_0_100": 62.0,
+      "novelty_0_100": 38.0,
+      "explicit_stem": "Which step accounts for the longest wait before a new operator ships safely?",
+      "implicit_stem": "Which unwritten norms cause avoidable early errors?"
+    },
+    {
+      "id": "license_audit_surprise",
+      "label": "Third-Party License Audit Surprise",
+      "dimensions": [
+        "compliance",
+        "reversibility"
+      ],
+      "severity_0_100": 81.0,
+      "novelty_0_100": 66.0,
+      "explicit_stem": "Which transitive dependencies carry restrictive redistribution clauses?",
+      "implicit_stem": "Which copied snippet or asset lacks recorded origin and license proof?"
+    },
+    {
+      "id": "archival_bitrot_check",
+      "label": "Cold Archive Bit-Rot Discovery",
+      "dimensions": [
+        "durability",
+        "integrity"
+      ],
+      "severity_0_100": 85.0,
+      "novelty_0_100": 50.0,
+      "explicit_stem": "When was the last full checksum verification and sample restore from cold storage?",
+      "implicit_stem": "Which archive manifest reports complete while missing nested chunks?"
+    },
+    {
+      "id": "pricing_backlash_wave",
+      "label": "Pricing Change Community Backlash",
+      "dimensions": [
+        "trust",
+        "retention"
+      ],
+      "severity_0_100": 79.0,
+      "novelty_0_100": 64.0,
+      "explicit_stem": "Which cohort churned or downgraded within 72 hours of the pricing change?",
+      "implicit_stem": "Which value assumption failed to match how users actually adopt the core tool?"
+    },
+    {
+      "id": "timezone_handoff_drop",
+      "label": "Cross-Timezone Handoff Drop",
+      "dimensions": [
+        "latency",
+        "ownership"
+      ],
+      "severity_0_100": 69.0,
+      "novelty_0_100": 44.0,
+      "explicit_stem": "Which open escalations lost context across shift boundaries this week?",
+      "implicit_stem": "Which chat-only summaries skipped canonical ticket updates?"
+    },
+    {
+      "id": "silent_cron_failure",
+      "label": "Silent Scheduled Job Failure",
+      "dimensions": [
+        "observability",
+        "freshness"
+      ],
+      "severity_0_100": 82.0,
+      "novelty_0_100": 48.0,
+      "explicit_stem": "Which recurring routines have not produced a verified fresh receipt on schedule?",
+      "implicit_stem": "Why did missing heartbeat telemetry not raise an alert?"
+    },
+    {
+      "id": "orphaned_cloud_assets",
+      "label": "Orphaned Cloud Resource Accumulation",
+      "dimensions": [
+        "cost",
+        "security"
+      ],
+      "severity_0_100": 65.0,
+      "novelty_0_100": 36.0,
+      "explicit_stem": "Which buckets, volumes, tunnels, or test endpoints have zero active owners?",
+      "implicit_stem": "Which abandoned staging surface still exposes stale data?"
+    },
+    {
+      "id": "community_brigading_spike",
+      "label": "Coordinated Moderation Flood",
+      "dimensions": [
+        "safety",
+        "pace"
+      ],
+      "severity_0_100": 83.0,
+      "novelty_0_100": 74.0,
+      "explicit_stem": "What human-paced rate limits and quarantine queues protect active communities?",
+      "implicit_stem": "Which reactive bulk action risks banning legitimate members?"
+    },
+    {
+      "id": "model_context_poisoning",
+      "label": "Retrieved Context Injection Attempt",
+      "dimensions": [
+        "security",
+        "epistemic"
+      ],
+      "severity_0_100": 91.0,
+      "novelty_0_100": 86.0,
+      "explicit_stem": "Which untrusted documents enter retrieval without sanitization or trust tagging?",
+      "implicit_stem": "How could poisoned text silently override downstream decision rules?"
+    },
+    {
+      "id": "backup_restore_mismatch",
+      "label": "Backup Exists But Restore Fails",
+      "dimensions": [
+        "durability",
+        "verification"
+      ],
+      "severity_0_100": 92.0,
+      "novelty_0_100": 54.0,
+      "explicit_stem": "When did an independent clean-room restore succeed end to end?",
+      "implicit_stem": "Which missing encryption key, schema version, or env slot blocks recovery?"
+    },
+    {
+      "id": "api_contract_breakage",
+      "label": "Unannounced Upstream API Breakage",
+      "dimensions": [
+        "coupling",
+        "resilience"
+      ],
+      "severity_0_100": 80.0,
+      "novelty_0_100": 58.0,
+      "explicit_stem": "Which contract tests fail fast when external field types or pagination change?",
+      "implicit_stem": "Which silent try/except hides dropped records after a breaking response?"
+    },
+    {
+      "id": "experiment_sample_bias",
+      "label": "Biased Experiment Allocation",
+      "dimensions": [
+        "validity",
+        "rigor"
+      ],
+      "severity_0_100": 73.0,
+      "novelty_0_100": 62.0,
+      "explicit_stem": "How are holdout and treatment groups balanced across active regimes?",
+      "implicit_stem": "Which early stopping rule inflated apparent uplift?"
+    },
+    {
+      "id": "queue_poison_backlog",
+      "label": "Poison Message Queue Stall",
+      "dimensions": [
+        "throughput",
+        "isolation"
+      ],
+      "severity_0_100": 77.0,
+      "novelty_0_100": 52.0,
+      "explicit_stem": "How quickly are malformed payloads routed to a dead-letter store?",
+      "implicit_stem": "Does retry amplification starve healthy tasks sharing the worker pool?"
+    },
+    {
+      "id": "feature_flag_rot",
+      "label": "Expired Feature Flag Debt",
+      "dimensions": [
+        "complexity",
+        "correctness"
+      ],
+      "severity_0_100": 60.0,
+      "novelty_0_100": 34.0,
+      "explicit_stem": "Which conditional branches have remained stuck at one value past sunset date?",
+      "implicit_stem": "Which untested flag combination creates latent production bugs?"
+    },
+    {
+      "id": "supply_leadtime_shock",
+      "label": "Upstream Input Lead-Time Shock",
+      "dimensions": [
+        "continuity",
+        "inventory"
+      ],
+      "severity_0_100": 79.0,
+      "novelty_0_100": 68.0,
+      "explicit_stem": "Which critical dependencies lack a qualified secondary source?",
+      "implicit_stem": "How much verified buffer covers the current maximum delay?"
+    },
+    {
+      "id": "webhook_replay_storm",
+      "label": "Duplicate Webhook Replay Storm",
+      "dimensions": [
+        "idempotency",
+        "integrity"
+      ],
+      "severity_0_100": 76.0,
+      "novelty_0_100": 56.0,
+      "explicit_stem": "Do all inbound state mutators enforce idempotency keys?",
+      "implicit_stem": "Which side effect fires twice during retry bursts?"
+    },
+    {
+      "id": "cold_start_latency_spike",
+      "label": "Serverless Cold-Start Latency Spike",
+      "dimensions": [
+        "performance",
+        "ux"
+      ],
+      "severity_0_100": 67.0,
+      "novelty_0_100": 46.0,
+      "explicit_stem": "Which percentile latencies degrade past threshold after idle windows?",
+      "implicit_stem": "Which oversized bundle or synchronous init slows startup?"
+    },
+    {
+      "id": "cross_repo_version_skew",
+      "label": "Multi-Repo Version Skew",
+      "dimensions": [
+        "compatibility",
+        "governance"
+      ],
+      "severity_0_100": 71.0,
+      "novelty_0_100": 48.0,
+      "explicit_stem": "Which shared contracts diverged between producer and consumer repos?",
+      "implicit_stem": "Why did integration CI not block mismatched schema versions?"
+    },
+    {
+      "id": "support_macro_mismatch",
+      "label": "Outdated Support Macro Advice",
+      "dimensions": [
+        "accuracy",
+        "trust"
+      ],
+      "severity_0_100": 66.0,
+      "novelty_0_100": 40.0,
+      "explicit_stem": "Which canned responses contradict current product behavior or policy?",
+      "implicit_stem": "How do frontline teams flag inaccurate templates without friction?"
+    },
+    {
+      "id": "search_recall_regression",
+      "label": "Retrieval Recall Silent Regression",
+      "dimensions": [
+        "quality",
+        "measurement"
+      ],
+      "severity_0_100": 78.0,
+      "novelty_0_100": 60.0,
+      "explicit_stem": "Which golden query suite verifies top-k recall before index promotion?",
+      "implicit_stem": "Which synonym or chunking tweak dropped niche queries silently?"
+    },
+    {
+      "id": "billing_double_charge",
+      "label": "Double-Settlement Billing Defect",
+      "dimensions": [
+        "integrity",
+        "trust"
+      ],
+      "severity_0_100": 90.0,
+      "novelty_0_100": 52.0,
+      "explicit_stem": "What reconciliation check catches duplicate settlements before payout?",
+      "implicit_stem": "Which manual retry path bypassed ledger deduplication?"
+    },
+    {
+      "id": "audit_evidence_gap",
+      "label": "Missing Dated Audit Lineage",
+      "dimensions": [
+        "compliance",
+        "provenance"
+      ],
+      "severity_0_100": 84.0,
+      "novelty_0_100": 58.0,
+      "explicit_stem": "Can every promoted conclusion trace back to immutable dated evidence?",
+      "implicit_stem": "Which verbal approval lacks a durable decision record?"
+    },
+    {
+      "id": "partner_data_leak_risk",
+      "label": "Partner Export Scope Over-Sharing",
+      "dimensions": [
+        "privacy",
+        "isolation"
+      ],
+      "severity_0_100": 89.0,
+      "novelty_0_100": 64.0,
+      "explicit_stem": "Which fields or tenant rows are stripped by default before external export?",
+      "implicit_stem": "Could an unfiltered attachment expose non-partner records?"
+    },
+    {
+      "id": "cache_invalidation_stale",
+      "label": "Stale Edge Cache Serving Old State",
+      "dimensions": [
+        "freshness",
+        "consistency"
+      ],
+      "severity_0_100": 72.0,
+      "novelty_0_100": 46.0,
+      "explicit_stem": "What bounded TTL and purge receipt confirms fresh state after deploy?",
+      "implicit_stem": "Which client caches pin superseded rules after rollback?"
+    },
+    {
+      "id": "release_note_drift",
+      "label": "Release Notes Diverge From Behavior",
+      "dimensions": [
+        "clarity",
+        "trust"
+      ],
+      "severity_0_100": 58.0,
+      "novelty_0_100": 32.0,
+      "explicit_stem": "Who verifies public changelog claims against live probes before announcement?",
+      "implicit_stem": "Which internal shorthand confuses external adopters?"
+    },
+    {
+      "id": "evaluator_gaming_drift",
+      "label": "Metric Gaming / Goodhart Drift",
+      "dimensions": [
+        "alignment",
+        "validity"
+      ],
+      "severity_0_100": 85.0,
+      "novelty_0_100": 76.0,
+      "explicit_stem": "Which independent blind check catches proxy optimization away from user outcomes?",
+      "implicit_stem": "What perverse incentive rewards volume over verified quality?"
+    },
+    {
+      "id": "hardware_thermal_throttle",
+      "label": "Sustained Compute Thermal Throttle",
+      "dimensions": [
+        "throughput",
+        "reliability"
+      ],
+      "severity_0_100": 70.0,
+      "novelty_0_100": 50.0,
+      "explicit_stem": "Which sustained load benchmarks measure throughput after heat soak?",
+      "implicit_stem": "Are job schedulers routing heavy batches to degraded nodes?"
+    },
+    {
+      "id": "dns_tls_expiry_risk",
+      "label": "DNS / TLS Certificate Expiry Drift",
+      "dimensions": [
+        "availability",
+        "security"
+      ],
+      "severity_0_100": 87.0,
+      "novelty_0_100": 44.0,
+      "explicit_stem": "Which automated probe alerts on renewal failure well ahead of expiry?",
+      "implicit_stem": "Which secondary domain sits outside the central monitoring list?"
+    },
+    {
+      "id": "knowledge_graph_cycle",
+      "label": "Recursive Graph Cycle Hang",
+      "dimensions": [
+        "correctness",
+        "stability"
+      ],
+      "severity_0_100": 74.0,
+      "novelty_0_100": 56.0,
+      "explicit_stem": "Do all traversal queries enforce hop bounds and visited-set cycle guards?",
+      "implicit_stem": "Which malformed parent edge triggers runaway recursion?"
+    },
+    {
+      "id": "regional_regulation_split",
+      "label": "Divergent Regional Policy Split",
+      "dimensions": [
+        "compliance",
+        "flexibility"
+      ],
+      "severity_0_100": 83.0,
+      "novelty_0_100": 70.0,
+      "explicit_stem": "Which policy knobs vary cleanly by namespace rather than forked codebases?",
+      "implicit_stem": "Where does a single global default accidentally violate local rules?"
+    },
+    {
+      "id": "tenant_noisy_neighbor",
+      "label": "Multi-Tenant Noisy Neighbor Contention",
+      "dimensions": [
+        "isolation",
+        "latency"
+      ],
+      "severity_0_100": 84.0,
+      "novelty_0_100": 58.0,
+      "explicit_stem": "Which per-tenant rate or quota limit isolates burst traffic across shared queues?",
+      "implicit_stem": "Which unpartitioned cache or shared lock silently lets one tenant degrade peers?"
+    }
   ],
   "org_profiles": [
-    { "id": "solo_creator_operator", "label": "Solo Creator / Operator", "size_band": "tiny", "speed_weight": 85.0, "risk_weight": 48.0, "cost_weight": 92.0, "preferred_stacks": ["sqlite_local_stdlib", "spreadsheet_nocode_ops", "jamstack_cdn_headless", "media_render_pipeline"], "key_roles": ["chief_executive", "growth_lead", "community_operator", "staff_engineer"], "key_situations": ["budget_overrun", "rate_limit_throttle", "backlog_prioritization", "backup_restore_drill", "grant_application_cutoff"] },
-    { "id": "lean_seed_team", "label": "Lean Seed-Stage Team", "size_band": "small", "speed_weight": 92.0, "risk_weight": 54.0, "cost_weight": 84.0, "preferred_stacks": ["edge_serverless_kv_sql", "monolith_relational_web", "postgres_pgvector_api", "multi_agent_mcp_fleet"], "key_roles": ["chief_executive", "product_manager", "staff_engineer", "growth_lead"], "key_situations": ["launch_go_no_go", "pricing_tier_shift", "customer_churn_spike", "schema_migration", "backlog_prioritization"] },
-    { "id": "multi_tenant_saas_platform", "label": "Multi-Tenant SaaS Platform", "size_band": "growth", "speed_weight": 72.0, "risk_weight": 86.0, "cost_weight": 66.0, "preferred_stacks": ["edge_serverless_kv_sql", "postgres_pgvector_api", "graph_plus_search_hybrid", "multi_agent_mcp_fleet"], "key_roles": ["chief_technology", "chief_security", "platform_sre", "backend_engineer", "product_manager"], "key_situations": ["cross_tenant_audit", "secret_exposure_drill", "outage_recovery", "schema_migration", "model_quality_drift"] },
-    { "id": "agency_client_fleet", "label": "Multi-Client Agency / Operator Fleet", "size_band": "small_mid", "speed_weight": 80.0, "risk_weight": 74.0, "cost_weight": 78.0, "preferred_stacks": ["spreadsheet_nocode_ops", "edge_serverless_kv_sql", "multi_agent_mcp_fleet", "media_render_pipeline"], "key_roles": ["operations_lead", "account_executive", "customer_success", "community_operator", "qa_automation_engineer"], "key_situations": ["cross_tenant_audit", "multi_writer_conflict", "rate_limit_throttle", "new_hire_onboarding", "partner_dispute"] },
-    { "id": "research_and_eval_lab", "label": "Research, Benchmark & Verification Lab", "size_band": "small_mid", "speed_weight": 56.0, "risk_weight": 84.0, "cost_weight": 70.0, "preferred_stacks": ["data_science_ml_eval", "sqlite_local_stdlib", "graph_plus_search_hybrid", "lakehouse_warehouse_bi"], "key_roles": ["ml_engineer", "data_engineer", "ux_researcher", "qa_automation_engineer", "technical_writer"], "key_situations": ["model_quality_drift", "conflicting_kpi_report", "syndicated_echo_storm", "duplicate_entity_risk", "grant_application_cutoff"] },
-    { "id": "regulated_enterprise", "label": "Regulated High-Governance Enterprise", "size_band": "enterprise", "speed_weight": 42.0, "risk_weight": 96.0, "cost_weight": 52.0, "preferred_stacks": ["hybrid_cloud_vpc_iam", "kubernetes_microservices", "postgres_pgvector_api", "lakehouse_warehouse_bi"], "key_roles": ["chief_security", "general_counsel", "compliance_auditor", "finance_controller", "platform_sre"], "key_situations": ["regulatory_change", "security_access_review", "secret_exposure_drill", "backup_restore_drill", "vendor_lockin_exit"] },
-    { "id": "field_distributed_ops", "label": "Distributed Field & Regional Ops", "size_band": "mid", "speed_weight": 68.0, "risk_weight": 82.0, "cost_weight": 74.0, "preferred_stacks": ["mobile_offline_sync", "monolith_relational_web", "spreadsheet_nocode_ops", "edge_serverless_kv_sql"], "key_roles": ["chief_operating", "operations_lead", "support_lead", "procurement_specialist", "backend_engineer"], "key_situations": ["multi_writer_conflict", "outage_recovery", "key_person_exit", "partner_dispute", "stale_doc_cleanup"] },
-    { "id": "high_volume_media_studio", "label": "High-Volume Media & Content Studio", "size_band": "small_mid", "speed_weight": 84.0, "risk_weight": 60.0, "cost_weight": 80.0, "preferred_stacks": ["media_render_pipeline", "jamstack_cdn_headless", "multi_agent_mcp_fleet", "edge_serverless_kv_sql"], "key_roles": ["growth_lead", "community_operator", "ux_designer", "operations_lead", "qa_automation_engineer"], "key_situations": ["budget_overrun", "rate_limit_throttle", "backup_restore_drill", "stale_doc_cleanup", "launch_go_no_go"] },
-    { "id": "marketplace_network", "label": "Two-Sided Marketplace / Network", "size_band": "growth", "speed_weight": 76.0, "risk_weight": 80.0, "cost_weight": 68.0, "preferred_stacks": ["event_streaming_kafka", "postgres_pgvector_api", "graph_plus_search_hybrid", "lakehouse_warehouse_bi"], "key_roles": ["product_manager", "data_engineer", "partnerships_lead", "support_lead", "security_engineer"], "key_situations": ["duplicate_entity_risk", "conflicting_kpi_report", "partner_dispute", "customer_churn_spike", "pricing_tier_shift"] },
-    { "id": "legacy_modernizing_org", "label": "Legacy-Modernizing Organization", "size_band": "mid_enterprise", "speed_weight": 48.0, "risk_weight": 88.0, "cost_weight": 62.0, "preferred_stacks": ["legacy_mixed_migration", "hybrid_cloud_vpc_iam", "monolith_relational_web", "postgres_pgvector_api"], "key_roles": ["chief_technology", "solutions_architect", "program_manager", "data_engineer", "compliance_auditor"], "key_situations": ["schema_migration", "vendor_lockin_exit", "key_person_exit", "stale_doc_cleanup", "backup_restore_drill"] },
-    { "id": "open_source_collective", "label": "Open-Source Project / Collective", "size_band": "distributed", "speed_weight": 66.0, "risk_weight": 78.0, "cost_weight": 94.0, "preferred_stacks": ["ci_cd_monorepo_bazel", "sqlite_local_stdlib", "jamstack_cdn_headless", "observability_otel_stack"], "key_roles": ["staff_engineer", "developer_advocate", "release_manager", "internal_auditor", "community_operator"], "key_situations": ["attribution_credit_audit", "open_source_license_conflict", "plagiarism_originality_check", "community_trust_crisis", "viral_signup_surge"] },
-    { "id": "nonprofit_advocacy_org", "label": "Nonprofit / Public-Interest Org", "size_band": "small_mid", "speed_weight": 54.0, "risk_weight": 92.0, "cost_weight": 90.0, "preferred_stacks": ["sqlite_local_stdlib", "spreadsheet_nocode_ops", "graph_plus_search_hybrid", "jamstack_cdn_headless"], "key_roles": ["ethics_reviewer", "privacy_officer", "compliance_auditor", "research_scientist", "operations_lead"], "key_situations": ["grant_application_cutoff", "attribution_credit_audit", "telemetry_privacy_audit", "community_trust_crisis", "duplicate_entity_risk"] },
-    { "id": "academic_research_group", "label": "Academic / Independent Research Group", "size_band": "small", "speed_weight": 50.0, "risk_weight": 82.0, "cost_weight": 88.0, "preferred_stacks": ["data_science_ml_eval", "sqlite_local_stdlib", "graph_plus_search_hybrid", "ci_cd_monorepo_bazel"], "key_roles": ["research_scientist", "data_scientist", "ml_engineer", "technical_writer", "internal_auditor"], "key_situations": ["plagiarism_originality_check", "attribution_credit_audit", "model_quality_drift", "conflicting_kpi_report", "syndicated_echo_storm"] },
-    { "id": "developer_tools_vendor", "label": "Free-Core Developer Tools Platform", "size_band": "small_mid", "speed_weight": 86.0, "risk_weight": 76.0, "cost_weight": 80.0, "preferred_stacks": ["edge_serverless_kv_sql", "ci_cd_monorepo_bazel", "observability_otel_stack", "jamstack_cdn_headless"], "key_roles": ["developer_advocate", "revops_lead", "pricing_analyst", "site_reliability_lead", "trust_and_safety_lead"], "key_situations": ["free_tier_abuse_defense", "traffic_funnel_drop", "viral_signup_surge", "pricing_free_to_paid_transition", "third_party_api_deprecation"] },
-    { "id": "community_media_network", "label": "Community Media & Distribution Network", "size_band": "small_mid", "speed_weight": 82.0, "risk_weight": 70.0, "cost_weight": 84.0, "preferred_stacks": ["browser_extension_cdp", "media_render_pipeline", "search_analytics_elk", "edge_serverless_kv_sql"], "key_roles": ["content_strategist", "brand_lead", "community_operator", "trust_and_safety_lead", "revops_lead"], "key_situations": ["traffic_funnel_drop", "rate_limit_throttle", "community_trust_crisis", "attribution_credit_audit", "localization_drift"] },
-    { "id": "public_sector_unit", "label": "Public-Sector / Civic Service Unit", "size_band": "enterprise", "speed_weight": 38.0, "risk_weight": 96.0, "cost_weight": 68.0, "preferred_stacks": ["hybrid_cloud_vpc_iam", "federated_identity_oidc", "postgres_pgvector_api", "legacy_mixed_migration"], "key_roles": ["privacy_officer", "regional_director", "general_counsel", "compliance_auditor", "ux_designer"], "key_situations": ["regulatory_change", "accessibility_defect_wave", "localization_drift", "telemetry_privacy_audit", "backup_restore_drill"] }
+    {
+      "id": "solo_creator_operator",
+      "label": "Solo Creator / Operator",
+      "size_band": "tiny",
+      "speed_weight": 85.0,
+      "risk_weight": 48.0,
+      "cost_weight": 92.0,
+      "preferred_stacks": [
+        "sqlite_local_stdlib",
+        "spreadsheet_nocode_ops",
+        "jamstack_cdn_headless",
+        "media_render_pipeline"
+      ],
+      "key_roles": [
+        "chief_executive",
+        "growth_lead",
+        "community_operator",
+        "staff_engineer"
+      ],
+      "key_situations": [
+        "budget_overrun",
+        "rate_limit_throttle",
+        "backlog_prioritization",
+        "backup_restore_drill",
+        "grant_application_cutoff"
+      ]
+    },
+    {
+      "id": "lean_seed_team",
+      "label": "Lean Seed-Stage Team",
+      "size_band": "small",
+      "speed_weight": 92.0,
+      "risk_weight": 54.0,
+      "cost_weight": 84.0,
+      "preferred_stacks": [
+        "edge_serverless_kv_sql",
+        "monolith_relational_web",
+        "postgres_pgvector_api",
+        "multi_agent_mcp_fleet"
+      ],
+      "key_roles": [
+        "chief_executive",
+        "product_manager",
+        "staff_engineer",
+        "growth_lead"
+      ],
+      "key_situations": [
+        "launch_go_no_go",
+        "pricing_tier_shift",
+        "customer_churn_spike",
+        "schema_migration",
+        "backlog_prioritization"
+      ]
+    },
+    {
+      "id": "multi_tenant_saas_platform",
+      "label": "Multi-Tenant SaaS Platform",
+      "size_band": "growth",
+      "speed_weight": 72.0,
+      "risk_weight": 86.0,
+      "cost_weight": 66.0,
+      "preferred_stacks": [
+        "edge_serverless_kv_sql",
+        "postgres_pgvector_api",
+        "graph_plus_search_hybrid",
+        "multi_agent_mcp_fleet"
+      ],
+      "key_roles": [
+        "chief_technology",
+        "chief_security",
+        "platform_sre",
+        "backend_engineer",
+        "product_manager"
+      ],
+      "key_situations": [
+        "cross_tenant_audit",
+        "secret_exposure_drill",
+        "outage_recovery",
+        "schema_migration",
+        "model_quality_drift"
+      ]
+    },
+    {
+      "id": "agency_client_fleet",
+      "label": "Multi-Client Agency / Operator Fleet",
+      "size_band": "small_mid",
+      "speed_weight": 80.0,
+      "risk_weight": 74.0,
+      "cost_weight": 78.0,
+      "preferred_stacks": [
+        "spreadsheet_nocode_ops",
+        "edge_serverless_kv_sql",
+        "multi_agent_mcp_fleet",
+        "media_render_pipeline"
+      ],
+      "key_roles": [
+        "operations_lead",
+        "account_executive",
+        "customer_success",
+        "community_operator",
+        "qa_automation_engineer"
+      ],
+      "key_situations": [
+        "cross_tenant_audit",
+        "multi_writer_conflict",
+        "rate_limit_throttle",
+        "new_hire_onboarding",
+        "partner_dispute"
+      ]
+    },
+    {
+      "id": "research_and_eval_lab",
+      "label": "Research, Benchmark & Verification Lab",
+      "size_band": "small_mid",
+      "speed_weight": 56.0,
+      "risk_weight": 84.0,
+      "cost_weight": 70.0,
+      "preferred_stacks": [
+        "data_science_ml_eval",
+        "sqlite_local_stdlib",
+        "graph_plus_search_hybrid",
+        "lakehouse_warehouse_bi"
+      ],
+      "key_roles": [
+        "ml_engineer",
+        "data_engineer",
+        "ux_researcher",
+        "qa_automation_engineer",
+        "technical_writer"
+      ],
+      "key_situations": [
+        "model_quality_drift",
+        "conflicting_kpi_report",
+        "syndicated_echo_storm",
+        "duplicate_entity_risk",
+        "grant_application_cutoff"
+      ]
+    },
+    {
+      "id": "regulated_enterprise",
+      "label": "Regulated High-Governance Enterprise",
+      "size_band": "enterprise",
+      "speed_weight": 42.0,
+      "risk_weight": 96.0,
+      "cost_weight": 52.0,
+      "preferred_stacks": [
+        "hybrid_cloud_vpc_iam",
+        "kubernetes_microservices",
+        "postgres_pgvector_api",
+        "lakehouse_warehouse_bi"
+      ],
+      "key_roles": [
+        "chief_security",
+        "general_counsel",
+        "compliance_auditor",
+        "finance_controller",
+        "platform_sre"
+      ],
+      "key_situations": [
+        "regulatory_change",
+        "security_access_review",
+        "secret_exposure_drill",
+        "backup_restore_drill",
+        "vendor_lockin_exit"
+      ]
+    },
+    {
+      "id": "field_distributed_ops",
+      "label": "Distributed Field & Regional Ops",
+      "size_band": "mid",
+      "speed_weight": 68.0,
+      "risk_weight": 82.0,
+      "cost_weight": 74.0,
+      "preferred_stacks": [
+        "mobile_offline_sync",
+        "monolith_relational_web",
+        "spreadsheet_nocode_ops",
+        "edge_serverless_kv_sql"
+      ],
+      "key_roles": [
+        "chief_operating",
+        "operations_lead",
+        "support_lead",
+        "procurement_specialist",
+        "backend_engineer"
+      ],
+      "key_situations": [
+        "multi_writer_conflict",
+        "outage_recovery",
+        "key_person_exit",
+        "partner_dispute",
+        "stale_doc_cleanup"
+      ]
+    },
+    {
+      "id": "high_volume_media_studio",
+      "label": "High-Volume Media & Content Studio",
+      "size_band": "small_mid",
+      "speed_weight": 84.0,
+      "risk_weight": 60.0,
+      "cost_weight": 80.0,
+      "preferred_stacks": [
+        "media_render_pipeline",
+        "jamstack_cdn_headless",
+        "multi_agent_mcp_fleet",
+        "edge_serverless_kv_sql"
+      ],
+      "key_roles": [
+        "growth_lead",
+        "community_operator",
+        "ux_designer",
+        "operations_lead",
+        "qa_automation_engineer"
+      ],
+      "key_situations": [
+        "budget_overrun",
+        "rate_limit_throttle",
+        "backup_restore_drill",
+        "stale_doc_cleanup",
+        "launch_go_no_go"
+      ]
+    },
+    {
+      "id": "marketplace_network",
+      "label": "Two-Sided Marketplace / Network",
+      "size_band": "growth",
+      "speed_weight": 76.0,
+      "risk_weight": 80.0,
+      "cost_weight": 68.0,
+      "preferred_stacks": [
+        "event_streaming_kafka",
+        "postgres_pgvector_api",
+        "graph_plus_search_hybrid",
+        "lakehouse_warehouse_bi"
+      ],
+      "key_roles": [
+        "product_manager",
+        "data_engineer",
+        "partnerships_lead",
+        "support_lead",
+        "security_engineer"
+      ],
+      "key_situations": [
+        "duplicate_entity_risk",
+        "conflicting_kpi_report",
+        "partner_dispute",
+        "customer_churn_spike",
+        "pricing_tier_shift"
+      ]
+    },
+    {
+      "id": "legacy_modernizing_org",
+      "label": "Legacy-Modernizing Organization",
+      "size_band": "mid_enterprise",
+      "speed_weight": 48.0,
+      "risk_weight": 88.0,
+      "cost_weight": 62.0,
+      "preferred_stacks": [
+        "legacy_mixed_migration",
+        "hybrid_cloud_vpc_iam",
+        "monolith_relational_web",
+        "postgres_pgvector_api"
+      ],
+      "key_roles": [
+        "chief_technology",
+        "solutions_architect",
+        "program_manager",
+        "data_engineer",
+        "compliance_auditor"
+      ],
+      "key_situations": [
+        "schema_migration",
+        "vendor_lockin_exit",
+        "key_person_exit",
+        "stale_doc_cleanup",
+        "backup_restore_drill"
+      ]
+    },
+    {
+      "id": "open_source_collective",
+      "label": "Open-Source Project / Collective",
+      "size_band": "distributed",
+      "speed_weight": 66.0,
+      "risk_weight": 78.0,
+      "cost_weight": 94.0,
+      "preferred_stacks": [
+        "ci_cd_monorepo_bazel",
+        "sqlite_local_stdlib",
+        "jamstack_cdn_headless",
+        "observability_otel_stack"
+      ],
+      "key_roles": [
+        "staff_engineer",
+        "developer_advocate",
+        "release_manager",
+        "internal_auditor",
+        "community_operator"
+      ],
+      "key_situations": [
+        "attribution_credit_audit",
+        "open_source_license_conflict",
+        "plagiarism_originality_check",
+        "community_trust_crisis",
+        "viral_signup_surge"
+      ]
+    },
+    {
+      "id": "nonprofit_advocacy_org",
+      "label": "Nonprofit / Public-Interest Org",
+      "size_band": "small_mid",
+      "speed_weight": 54.0,
+      "risk_weight": 92.0,
+      "cost_weight": 90.0,
+      "preferred_stacks": [
+        "sqlite_local_stdlib",
+        "spreadsheet_nocode_ops",
+        "graph_plus_search_hybrid",
+        "jamstack_cdn_headless"
+      ],
+      "key_roles": [
+        "ethics_reviewer",
+        "privacy_officer",
+        "compliance_auditor",
+        "research_scientist",
+        "operations_lead"
+      ],
+      "key_situations": [
+        "grant_application_cutoff",
+        "attribution_credit_audit",
+        "telemetry_privacy_audit",
+        "community_trust_crisis",
+        "duplicate_entity_risk"
+      ]
+    },
+    {
+      "id": "academic_research_group",
+      "label": "Academic / Independent Research Group",
+      "size_band": "small",
+      "speed_weight": 50.0,
+      "risk_weight": 82.0,
+      "cost_weight": 88.0,
+      "preferred_stacks": [
+        "data_science_ml_eval",
+        "sqlite_local_stdlib",
+        "graph_plus_search_hybrid",
+        "ci_cd_monorepo_bazel"
+      ],
+      "key_roles": [
+        "research_scientist",
+        "data_scientist",
+        "ml_engineer",
+        "technical_writer",
+        "internal_auditor"
+      ],
+      "key_situations": [
+        "plagiarism_originality_check",
+        "attribution_credit_audit",
+        "model_quality_drift",
+        "conflicting_kpi_report",
+        "syndicated_echo_storm"
+      ]
+    },
+    {
+      "id": "developer_tools_vendor",
+      "label": "Free-Core Developer Tools Platform",
+      "size_band": "small_mid",
+      "speed_weight": 86.0,
+      "risk_weight": 76.0,
+      "cost_weight": 80.0,
+      "preferred_stacks": [
+        "edge_serverless_kv_sql",
+        "ci_cd_monorepo_bazel",
+        "observability_otel_stack",
+        "jamstack_cdn_headless"
+      ],
+      "key_roles": [
+        "developer_advocate",
+        "revops_lead",
+        "pricing_analyst",
+        "site_reliability_lead",
+        "trust_and_safety_lead"
+      ],
+      "key_situations": [
+        "free_tier_abuse_defense",
+        "traffic_funnel_drop",
+        "viral_signup_surge",
+        "pricing_free_to_paid_transition",
+        "third_party_api_deprecation"
+      ]
+    },
+    {
+      "id": "community_media_network",
+      "label": "Community Media & Distribution Network",
+      "size_band": "small_mid",
+      "speed_weight": 82.0,
+      "risk_weight": 70.0,
+      "cost_weight": 84.0,
+      "preferred_stacks": [
+        "browser_extension_cdp",
+        "media_render_pipeline",
+        "search_analytics_elk",
+        "edge_serverless_kv_sql"
+      ],
+      "key_roles": [
+        "content_strategist",
+        "brand_lead",
+        "community_operator",
+        "trust_and_safety_lead",
+        "revops_lead"
+      ],
+      "key_situations": [
+        "traffic_funnel_drop",
+        "rate_limit_throttle",
+        "community_trust_crisis",
+        "attribution_credit_audit",
+        "localization_drift"
+      ]
+    },
+    {
+      "id": "public_sector_unit",
+      "label": "Public-Sector / Civic Service Unit",
+      "size_band": "enterprise",
+      "speed_weight": 38.0,
+      "risk_weight": 96.0,
+      "cost_weight": 68.0,
+      "preferred_stacks": [
+        "hybrid_cloud_vpc_iam",
+        "federated_identity_oidc",
+        "postgres_pgvector_api",
+        "legacy_mixed_migration"
+      ],
+      "key_roles": [
+        "privacy_officer",
+        "regional_director",
+        "general_counsel",
+        "compliance_auditor",
+        "ux_designer"
+      ],
+      "key_situations": [
+        "regulatory_change",
+        "accessibility_defect_wave",
+        "localization_drift",
+        "telemetry_privacy_audit",
+        "backup_restore_drill"
+      ]
+    },
+    {
+      "id": "hardware_robotics_lab",
+      "label": "Hardware & Robotics R&D Lab",
+      "size_band": "medium",
+      "speed_weight": 62.0,
+      "risk_weight": 82.0,
+      "cost_weight": 58.0,
+      "preferred_stacks": [
+        "embedded_edge_iot",
+        "baremetal_gpu_cluster",
+        "ci_cd_monorepo_bazel"
+      ],
+      "key_roles": [
+        "systems_architect",
+        "incident_commander",
+        "supply_chain_planner"
+      ],
+      "key_situations": [
+        "hardware_thermal_throttle",
+        "supply_leadtime_shock",
+        "backup_restore_mismatch"
+      ]
+    },
+    {
+      "id": "event_logistics_network",
+      "label": "Event-Driven Logistics & Dispatch Network",
+      "size_band": "large",
+      "speed_weight": 76.0,
+      "risk_weight": 80.0,
+      "cost_weight": 68.0,
+      "preferred_stacks": [
+        "nats_kafka_event_bus",
+        "observability_otel_stack",
+        "duckdb_arrow_lakehouse"
+      ],
+      "key_roles": [
+        "field_dispatcher",
+        "platform_sre",
+        "capacity_planner"
+      ],
+      "key_situations": [
+        "multi_vendor_outage",
+        "timezone_handoff_drop",
+        "queue_poison_backlog"
+      ]
+    },
+    {
+      "id": "federated_game_studio",
+      "label": "Interactive Media & Game Studio",
+      "size_band": "small",
+      "speed_weight": 82.0,
+      "risk_weight": 52.0,
+      "cost_weight": 74.0,
+      "preferred_stacks": [
+        "media_render_pipeline",
+        "baremetal_gpu_cluster",
+        "ci_cd_monorepo_bazel"
+      ],
+      "key_roles": [
+        "staff_engineer",
+        "community_moderator",
+        "release_manager"
+      ],
+      "key_situations": [
+        "cold_start_latency_spike",
+        "license_audit_surprise",
+        "community_brigading_spike"
+      ]
+    },
+    {
+      "id": "compliance_clearing_unit",
+      "label": "High-Assurance Compliance Clearing Unit",
+      "size_band": "enterprise",
+      "speed_weight": 36.0,
+      "risk_weight": 96.0,
+      "cost_weight": 48.0,
+      "preferred_stacks": [
+        "hybrid_cloud_vpc_iam",
+        "durable_workflow_engine",
+        "federated_identity_oidc"
+      ],
+      "key_roles": [
+        "compliance_auditor",
+        "chief_security",
+        "contract_specialist"
+      ],
+      "key_situations": [
+        "audit_evidence_gap",
+        "regional_regulation_split",
+        "partner_data_leak_risk"
+      ]
+    },
+    {
+      "id": "knowledge_analytics_firm",
+      "label": "Independent Analytics & Advisory Firm",
+      "size_band": "small",
+      "speed_weight": 64.0,
+      "risk_weight": 72.0,
+      "cost_weight": 72.0,
+      "preferred_stacks": [
+        "duckdb_arrow_lakehouse",
+        "graph_vector_hybrid_core",
+        "sqlite_local_stdlib"
+      ],
+      "key_roles": [
+        "data_steward",
+        "knowledge_curator",
+        "research_scientist"
+      ],
+      "key_situations": [
+        "shadow_spreadsheet_sprawl",
+        "duplicate_entity_records",
+        "silent_metric_drift"
+      ]
+    },
+    {
+      "id": "creator_commerce_coop",
+      "label": "Member-Owned Creator Cooperative",
+      "size_band": "small",
+      "speed_weight": 74.0,
+      "risk_weight": 62.0,
+      "cost_weight": 82.0,
+      "preferred_stacks": [
+        "baas_postgres_realtime",
+        "jamstack_cdn_headless",
+        "spreadsheet_nocode_ops"
+      ],
+      "key_roles": [
+        "community_operator",
+        "billing_ops_specialist",
+        "growth_lead"
+      ],
+      "key_situations": [
+        "pricing_backlash_wave",
+        "billing_double_charge",
+        "conflicting_promises"
+      ]
+    },
+    {
+      "id": "localization_services_hub",
+      "label": "Global Localization & Editorial Hub",
+      "size_band": "medium",
+      "speed_weight": 68.0,
+      "risk_weight": 66.0,
+      "cost_weight": 70.0,
+      "preferred_stacks": [
+        "serverless_workflow_dag",
+        "search_analytics_elk",
+        "baas_postgres_realtime"
+      ],
+      "key_roles": [
+        "localization_lead",
+        "knowledge_curator",
+        "accessibility_tester"
+      ],
+      "key_situations": [
+        "localization_drift",
+        "timezone_handoff_drop",
+        "support_macro_mismatch"
+      ]
+    },
+    {
+      "id": "plugin_marketplace_core",
+      "label": "Extensible Plugin Marketplace Operator",
+      "size_band": "medium",
+      "speed_weight": 78.0,
+      "risk_weight": 84.0,
+      "cost_weight": 64.0,
+      "preferred_stacks": [
+        "wasm_sandbox_plugins",
+        "edge_serverless_kv_sql",
+        "observability_otel_stack"
+      ],
+      "key_roles": [
+        "security_architect",
+        "partner_integrations_eng",
+        "developer_advocate"
+      ],
+      "key_situations": [
+        "model_context_poisoning",
+        "api_contract_breakage",
+        "license_audit_surprise"
+      ]
+    },
+    {
+      "id": "incident_response_desk",
+      "label": "Managed Reliability & Incident Desk",
+      "size_band": "small",
+      "speed_weight": 80.0,
+      "risk_weight": 92.0,
+      "cost_weight": 60.0,
+      "preferred_stacks": [
+        "observability_otel_stack",
+        "nats_kafka_event_bus",
+        "iac_terraform_fleet"
+      ],
+      "key_roles": [
+        "incident_commander",
+        "platform_sre",
+        "chief_security"
+      ],
+      "key_situations": [
+        "multi_vendor_outage",
+        "silent_cron_failure",
+        "dns_tls_expiry_risk"
+      ]
+    },
+    {
+      "id": "education_learning_network",
+      "label": "Distributed Learning & Cohort Network",
+      "size_band": "medium",
+      "speed_weight": 66.0,
+      "risk_weight": 68.0,
+      "cost_weight": 76.0,
+      "preferred_stacks": [
+        "baas_postgres_realtime",
+        "jamstack_cdn_headless",
+        "media_render_pipeline"
+      ],
+      "key_roles": [
+        "community_moderator",
+        "accessibility_tester",
+        "content_strategist"
+      ],
+      "key_situations": [
+        "accessibility_defect_wave",
+        "onboarding_bottleneck",
+        "community_brigading_spike"
+      ]
+    },
+    {
+      "id": "distributed_edge_telemetry",
+      "label": "Distributed Edge Telemetry Fleet",
+      "size_band": "large",
+      "speed_weight": 70.0,
+      "risk_weight": 82.0,
+      "cost_weight": 66.0,
+      "preferred_stacks": [
+        "embedded_edge_iot",
+        "nats_kafka_event_bus",
+        "duckdb_arrow_lakehouse"
+      ],
+      "key_roles": [
+        "capacity_planner",
+        "platform_sre",
+        "finops_analyst"
+      ],
+      "key_situations": [
+        "quota_budget_cliff",
+        "cache_invalidation_stale",
+        "hardware_thermal_throttle"
+      ]
+    },
+    {
+      "id": "ai_evaluation_consortium",
+      "label": "Independent AI Evaluation Consortium",
+      "size_band": "small",
+      "speed_weight": 58.0,
+      "risk_weight": 88.0,
+      "cost_weight": 66.0,
+      "preferred_stacks": [
+        "data_science_ml_eval",
+        "graph_vector_hybrid_core",
+        "durable_workflow_engine"
+      ],
+      "key_roles": [
+        "eval_red_teamer",
+        "research_scientist",
+        "ethics_reviewer"
+      ],
+      "key_situations": [
+        "evaluator_gaming_drift",
+        "model_context_poisoning",
+        "search_recall_regression"
+      ]
+    },
+    {
+      "id": "multi_region_service_mesh",
+      "label": "Multi-Region API Platform Operator",
+      "size_band": "large",
+      "speed_weight": 74.0,
+      "risk_weight": 86.0,
+      "cost_weight": 62.0,
+      "preferred_stacks": [
+        "iac_terraform_fleet",
+        "kubernetes_microservices",
+        "observability_otel_stack"
+      ],
+      "key_roles": [
+        "release_manager",
+        "partner_integrations_eng",
+        "finops_analyst"
+      ],
+      "key_situations": [
+        "cross_repo_version_skew",
+        "webhook_replay_storm",
+        "schema_migration_halfstate"
+      ]
+    },
+    {
+      "id": "archival_records_trust",
+      "label": "Long-Term Archival & Provenance Trust",
+      "size_band": "small",
+      "speed_weight": 40.0,
+      "risk_weight": 94.0,
+      "cost_weight": 72.0,
+      "preferred_stacks": [
+        "sqlite_local_stdlib",
+        "duckdb_arrow_lakehouse",
+        "hybrid_cloud_vpc_iam"
+      ],
+      "key_roles": [
+        "data_steward",
+        "knowledge_curator",
+        "internal_auditor"
+      ],
+      "key_situations": [
+        "archival_bitrot_check",
+        "backup_restore_mismatch",
+        "audit_evidence_gap"
+      ]
+    },
+    {
+      "id": "automation_agency_guild",
+      "label": "Multi-Client Automation Studio",
+      "size_band": "small",
+      "speed_weight": 84.0,
+      "risk_weight": 68.0,
+      "cost_weight": 78.0,
+      "preferred_stacks": [
+        "multi_agent_mcp_fleet",
+        "serverless_workflow_dag",
+        "edge_serverless_kv_sql"
+      ],
+      "key_roles": [
+        "partner_integrations_eng",
+        "finops_analyst",
+        "revops_lead"
+      ],
+      "key_situations": [
+        "runaway_agent_loop",
+        "orphaned_cloud_assets",
+        "key_person_exit"
+      ]
+    },
+    {
+      "id": "regional_civic_services",
+      "label": "Regional Civic Service Modernization Unit",
+      "size_band": "medium",
+      "speed_weight": 44.0,
+      "risk_weight": 90.0,
+      "cost_weight": 74.0,
+      "preferred_stacks": [
+        "legacy_mixed_migration",
+        "baas_postgres_realtime",
+        "federated_identity_oidc"
+      ],
+      "key_roles": [
+        "accessibility_tester",
+        "contract_specialist",
+        "privacy_officer"
+      ],
+      "key_situations": [
+        "regional_regulation_split",
+        "shadow_spreadsheet_sprawl",
+        "security_embargo_disclosure"
+      ]
+    }
   ]
 }

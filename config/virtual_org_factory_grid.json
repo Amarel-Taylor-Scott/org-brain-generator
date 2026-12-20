@@ -9,7 +9,7 @@
     "json_indent": 2
   },
   "fleet_defaults": {
-    "default_org_count": 1000,
+    "default_org_count": 5000,
     "max_org_count": 25000,
     "default_seed": 20261220,
     "batch_commit_size": 250,
@@ -50,6 +50,22 @@
       "workstations_per_employee_pct": 108,
       "min_contradictions": 5,
       "max_contradictions": 8
+    },
+    {
+      "band": "solo_cell",
+      "min_employees": 1,
+      "max_employees": 4,
+      "workstations_per_employee_pct": 150,
+      "min_contradictions": 2,
+      "max_contradictions": 3
+    },
+    {
+      "band": "global_network",
+      "min_employees": 160,
+      "max_employees": 260,
+      "workstations_per_employee_pct": 106,
+      "min_contradictions": 6,
+      "max_contradictions": 10
     }
   ],
   "thresholds": {
@@ -74,52 +90,235 @@
     "strength_span": 30.0
   },
   "name_prefixes": [
-    "Northstar", "Beacon", "Harborline", "Cinder", "Redwood", "Quarry",
-    "Alder", "Bramble", "Caldera", "Driftwood", "Equinox", "Foundry",
-    "Granite", "Holloway", "Ironwood", "Juniper", "Keystone", "Lattice",
-    "Meridian", "Nautilus", "Oakhaven", "Prism", "Quartz", "Ridgeway",
-    "Solstice", "Timberline", "Updraft", "Vector", "Westbrook", "Zenith",
-    "Aster", "Basalt", "Cobalt", "Delta", "Ember", "Fjord"
+    "Northstar",
+    "Beacon",
+    "Harborline",
+    "Cinder",
+    "Redwood",
+    "Quarry",
+    "Alder",
+    "Bramble",
+    "Caldera",
+    "Driftwood",
+    "Equinox",
+    "Foundry",
+    "Granite",
+    "Holloway",
+    "Ironwood",
+    "Juniper",
+    "Keystone",
+    "Lattice",
+    "Meridian",
+    "Nautilus",
+    "Oakhaven",
+    "Prism",
+    "Quartz",
+    "Ridgeway",
+    "Solstice",
+    "Timberline",
+    "Updraft",
+    "Vector",
+    "Westbrook",
+    "Zenith",
+    "Aster",
+    "Basalt",
+    "Cobalt",
+    "Delta",
+    "Ember",
+    "Fjord"
   ],
   "name_cores": [
-    "Systems", "Collective", "Labs", "Dynamics", "Works", "Operations",
-    "Consortium", "Instruments", "Networks", "Platforms", "Studios",
-    "Fabric", "Dispatch", "Engineering", "Analytics", "Research",
-    "Telemetry", "Foundations", "Infrastructure", "Exchange", "Grid",
-    "Workshop", "Automation", "Robotics"
+    "Systems",
+    "Collective",
+    "Labs",
+    "Dynamics",
+    "Works",
+    "Operations",
+    "Consortium",
+    "Instruments",
+    "Networks",
+    "Platforms",
+    "Studios",
+    "Fabric",
+    "Dispatch",
+    "Engineering",
+    "Analytics",
+    "Research",
+    "Telemetry",
+    "Foundations",
+    "Infrastructure",
+    "Exchange",
+    "Grid",
+    "Workshop",
+    "Automation",
+    "Robotics"
   ],
   "name_suffixes": [
-    "Inc", "LLC", "Co", "Group", "Core", "Net", "Hub", "Unit"
+    "Inc",
+    "LLC",
+    "Co",
+    "Group",
+    "Core",
+    "Net",
+    "Hub",
+    "Unit"
   ],
   "regions": [
-    "us_east_pa", "us_east_ny", "us_east_ma", "us_south_tx", "us_west_ca",
-    "us_mid_il", "us_mid_oh", "us_west_wa", "eu_west_ie", "eu_cent_de",
-    "apac_sg", "ca_on"
+    "us_east_pa",
+    "us_east_ny",
+    "us_east_ma",
+    "us_south_tx",
+    "us_west_ca",
+    "us_mid_il",
+    "us_mid_oh",
+    "us_west_wa",
+    "eu_west_ie",
+    "eu_cent_de",
+    "apac_sg",
+    "ca_on"
   ],
   "workstation_profiles": [
-    {"os": "linux_ubuntu_lts", "kind": "engineering_laptop", "disk_gb": 1024},
-    {"os": "macos_arm64", "kind": "operator_laptop", "disk_gb": 512},
-    {"os": "windows_pro_x64", "kind": "field_workstation", "disk_gb": 512},
-    {"os": "linux_debian_headless", "kind": "build_runner_node", "disk_gb": 2048},
-    {"os": "android_managed_tablet", "kind": "edge_capture_device", "disk_gb": 256}
+    {
+      "os": "linux_ubuntu_lts",
+      "kind": "engineering_laptop",
+      "disk_gb": 1024
+    },
+    {
+      "os": "macos_arm64",
+      "kind": "operator_laptop",
+      "disk_gb": 512
+    },
+    {
+      "os": "windows_pro_x64",
+      "kind": "field_workstation",
+      "disk_gb": 512
+    },
+    {
+      "os": "linux_debian_headless",
+      "kind": "build_runner_node",
+      "disk_gb": 2048
+    },
+    {
+      "os": "android_managed_tablet",
+      "kind": "edge_capture_device",
+      "disk_gb": 256
+    }
   ],
   "saas_systems": [
-    {"id": "chat_workspace", "folder": "chat_threads", "artifact": "channel_digest.json", "owner_axis": "operations"},
-    {"id": "crm_pipeline", "folder": "crm_pipeline", "artifact": "accounts_snapshot.csv", "owner_axis": "growth"},
-    {"id": "issue_tracker", "folder": "issue_tracker", "artifact": "open_issues.json", "owner_axis": "engineering"},
-    {"id": "billing_ledger", "folder": "billing_ledger", "artifact": "period_totals.csv", "owner_axis": "operations"},
-    {"id": "wiki_knowledge", "folder": "wiki_docs", "artifact": "active_sops.md", "owner_axis": "documentation"},
-    {"id": "code_repositories", "folder": "code_repos", "artifact": "repo_manifest.json", "owner_axis": "engineering"},
-    {"id": "support_desk", "folder": "support_tickets", "artifact": "ticket_queue.csv", "owner_axis": "support"},
-    {"id": "email_archive", "folder": "email_dumps", "artifact": "thread_index.json", "owner_axis": "communications"},
-    {"id": "analytics_bi", "folder": "bi_metrics", "artifact": "kpi_export.json", "owner_axis": "measurement"},
-    {"id": "people_directory", "folder": "hr_roster", "artifact": "org_chart_export.csv", "owner_axis": "governance"}
+    {
+      "id": "chat_workspace",
+      "folder": "chat_threads",
+      "artifact": "channel_digest.json",
+      "owner_axis": "operations"
+    },
+    {
+      "id": "crm_pipeline",
+      "folder": "crm_pipeline",
+      "artifact": "accounts_snapshot.csv",
+      "owner_axis": "growth"
+    },
+    {
+      "id": "issue_tracker",
+      "folder": "issue_tracker",
+      "artifact": "open_issues.json",
+      "owner_axis": "engineering"
+    },
+    {
+      "id": "billing_ledger",
+      "folder": "billing_ledger",
+      "artifact": "period_totals.csv",
+      "owner_axis": "operations"
+    },
+    {
+      "id": "wiki_knowledge",
+      "folder": "wiki_docs",
+      "artifact": "active_sops.md",
+      "owner_axis": "documentation"
+    },
+    {
+      "id": "code_repositories",
+      "folder": "code_repos",
+      "artifact": "repo_manifest.json",
+      "owner_axis": "engineering"
+    },
+    {
+      "id": "support_desk",
+      "folder": "support_tickets",
+      "artifact": "ticket_queue.csv",
+      "owner_axis": "support"
+    },
+    {
+      "id": "email_archive",
+      "folder": "email_dumps",
+      "artifact": "thread_index.json",
+      "owner_axis": "communications"
+    },
+    {
+      "id": "analytics_bi",
+      "folder": "bi_metrics",
+      "artifact": "kpi_export.json",
+      "owner_axis": "measurement"
+    },
+    {
+      "id": "people_directory",
+      "folder": "hr_roster",
+      "artifact": "org_chart_export.csv",
+      "owner_axis": "governance"
+    },
+    {
+      "id": "procurement_portal",
+      "folder": "procurement",
+      "artifact": "vendor_orders.csv",
+      "owner_axis": "operations"
+    },
+    {
+      "id": "asset_registry",
+      "folder": "asset_registry",
+      "artifact": "hardware_assets.csv",
+      "owner_axis": "inventory"
+    },
+    {
+      "id": "compliance_vault",
+      "folder": "compliance_vault",
+      "artifact": "control_matrix.json",
+      "owner_axis": "governance"
+    },
+    {
+      "id": "ci_cd_telemetry",
+      "folder": "ci_cd_runs",
+      "artifact": "pipeline_metrics.json",
+      "owner_axis": "engineering"
+    },
+    {
+      "id": "experiment_flags",
+      "folder": "feature_flags",
+      "artifact": "flag_states.json",
+      "owner_axis": "product"
+    },
+    {
+      "id": "partner_exchange",
+      "folder": "partner_exchange",
+      "artifact": "shared_contracts.json",
+      "owner_axis": "alliances"
+    }
   ],
   "system_dumps": [
-    {"id": "db_schema_snapshot", "filename": "db_schema_snapshot.json"},
-    {"id": "queue_depth_dump", "filename": "queue_depth_dump.csv"},
-    {"id": "audit_log_sample", "filename": "audit_log_sample.jsonl"},
-    {"id": "incident_timeline", "filename": "incident_timeline.md"}
+    {
+      "id": "db_schema_snapshot",
+      "filename": "db_schema_snapshot.json"
+    },
+    {
+      "id": "queue_depth_dump",
+      "filename": "queue_depth_dump.csv"
+    },
+    {
+      "id": "audit_log_sample",
+      "filename": "audit_log_sample.jsonl"
+    },
+    {
+      "id": "incident_timeline",
+      "filename": "incident_timeline.md"
+    }
   ],
   "virtual_drives": [
     "shared_drive",
@@ -182,17 +381,87 @@
       "source_b": "wiki_knowledge",
       "summary": "Recurring operational defect reappeared without closing prior belief row in institutional memory.",
       "family_id": "adaptation_and_learning_loop"
+    },
+    {
+      "code": "flag_rot_regression",
+      "source_a": "experiment_flags",
+      "source_b": "ci_cd_telemetry",
+      "summary": "Stale feature flag remains enabled in production while CI runs only default-off path.",
+      "family_id": "resilience_and_recovery_time"
+    },
+    {
+      "code": "vendor_renewal_blindspot",
+      "source_a": "procurement_portal",
+      "source_b": "billing_ledger",
+      "summary": "Auto-renewing contract in procurement_portal omits updated usage tier billed in billing_ledger.",
+      "family_id": "economics_and_unit_cost"
+    },
+    {
+      "code": "asset_owner_orphaned",
+      "source_a": "asset_registry",
+      "source_b": "people_directory",
+      "summary": "Active hardware assets remain assigned to departed personnel records.",
+      "family_id": "dependency_and_blast_radius"
+    },
+    {
+      "code": "partner_scope_drift",
+      "source_a": "partner_exchange",
+      "source_b": "compliance_vault",
+      "summary": "Outbound partner export includes attributes flagged restricted inside compliance_vault.",
+      "family_id": "external_and_compliance_shift"
     }
   ],
   "first_names": [
-    "Elena", "Marcus", "Priya", "Devon", "Hannah", "Caleb", "Nadia", "Owen",
-    "Mei", "Tariq", "Rosa", "Liam", "Sora", "Victor", "Kira", "Jonas",
-    "Amara", "Felix", "Tessa", "Arjun", "Claire", "Mateo", "Ingrid", "Dante"
+    "Elena",
+    "Marcus",
+    "Priya",
+    "Devon",
+    "Hannah",
+    "Caleb",
+    "Nadia",
+    "Owen",
+    "Mei",
+    "Tariq",
+    "Rosa",
+    "Liam",
+    "Sora",
+    "Victor",
+    "Kira",
+    "Jonas",
+    "Amara",
+    "Felix",
+    "Tessa",
+    "Arjun",
+    "Claire",
+    "Mateo",
+    "Ingrid",
+    "Dante"
   ],
   "last_names": [
-    "Vargas", "Brooks", "Nair", "Cho", "Patel", "Mercer", "Sato", "Haddad",
-    "Kowalski", "Okafor", "Reyes", "Lindqvist", "Ibrahim", "Chen", "Morales", "Quinn",
-    "Alvarez", "Novak", "Takahashi", "Bennett", "Singh", "Keller", "Silva", "Park"
+    "Vargas",
+    "Brooks",
+    "Nair",
+    "Cho",
+    "Patel",
+    "Mercer",
+    "Sato",
+    "Haddad",
+    "Kowalski",
+    "Okafor",
+    "Reyes",
+    "Lindqvist",
+    "Ibrahim",
+    "Chen",
+    "Morales",
+    "Quinn",
+    "Alvarez",
+    "Novak",
+    "Takahashi",
+    "Bennett",
+    "Singh",
+    "Keller",
+    "Silva",
+    "Park"
   ],
   "sqlite_build_pragmas": {
     "journal_mode": "OFF",

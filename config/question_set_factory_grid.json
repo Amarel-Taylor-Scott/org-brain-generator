@@ -9,7 +9,7 @@
     "json_indent": 2
   },
   "factory_defaults": {
-    "default_target_sets": 120000,
+    "default_target_sets": 200000,
     "max_target_sets": 500000,
     "batch_insert_size": 4000,
     "id_digest_bytes": 8,
@@ -60,7 +60,7 @@
     "coverage_target_sets": 64,
     "coverage_weight": 0.25,
     "confidence_weight": 0.25,
-    "strength_weight": 0.20,
+    "strength_weight": 0.2,
     "freshness_weight": 0.15,
     "consensus_weight": 0.15
   },

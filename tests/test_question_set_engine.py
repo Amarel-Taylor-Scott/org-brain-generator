@@ -20,31 +20,31 @@ from org_brain_generator.question_set_engine import (
 
 def test_universe_summary_exceeds_billions_with_8_families_stages_topologies() -> None:
     u = compute_universe_summary()
-    assert u["roles_count"] == 50
+    assert u["roles_count"] == 64
     assert u["personalities_count"] == 16
-    assert u["tech_stacks_count"] == 24
-    assert u["situations_count"] == 40
-    assert u["org_profiles_count"] == 16
-    assert u["lifecycle_stages_count"] == 8
-    assert u["system_topologies_count"] == 8
-    assert u["question_families_count"] == 8
-    assert u["total_addressable_question_sets"] == 6_291_456_000
+    assert u["tech_stacks_count"] == 32
+    assert u["situations_count"] == 80
+    assert u["org_profiles_count"] == 32
+    assert u["lifecycle_stages_count"] == 12
+    assert u["system_topologies_count"] == 12
+    assert u["question_families_count"] == 10
+    assert u["total_addressable_question_sets"] == 120_795_955_200
 
 
 def test_build_catalog_search_and_full_axis_coverage(tmp_path: Path) -> None:
     db_path = tmp_path / "qsets.sqlite"
-    receipt = build_question_set_catalog(db_path, target_sets=1200)
-    assert receipt["question_sets_indexed"] == 1200
-    assert receipt["total_probes_indexed"] == 3600
+    receipt = build_question_set_catalog(db_path, target_sets=2400)
+    assert receipt["question_sets_indexed"] == 2400
+    assert receipt["total_probes_indexed"] == 7200
     cov = receipt["coverage"]
-    assert cov["family_id"] == 8
-    assert cov["stage_id"] == 8
-    assert cov["topology_id"] == 8
-    assert cov["org_profile_id"] == 16
-    assert cov["role_id"] == 50
+    assert cov["family_id"] == 10
+    assert cov["stage_id"] == 12
+    assert cov["topology_id"] == 12
+    assert cov["org_profile_id"] == 32
+    assert cov["role_id"] == 64
     assert cov["personality_id"] == 16
-    assert cov["stack_id"] == 24
-    assert cov["situation_id"] == 40
+    assert cov["stack_id"] == 32
+    assert cov["situation_id"] == 80
 
     hits = search_question_sets(db_path, "falsifier OR contention", limit=10)
     assert len(hits) == 10
@@ -154,7 +154,7 @@ def test_closed_loop_answer_contention_followup_and_readiness(tmp_path: Path) ->
     html_text = Path(exp["html_path"]).read_text(encoding="utf-8")
     assert "http://" not in html_text and "https://" not in html_text
     assert "\u2014" not in html_text
-    assert exp["samples_embedded"] == 16
+    assert exp["samples_embedded"] == 20
 
     conn = sqlite3.connect(str(db_path))
     try:

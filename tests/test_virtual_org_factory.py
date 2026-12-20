@@ -18,11 +18,11 @@ def test_build_fleet_export_tree_shards_and_benchmark(tmp_path: Path) -> None:
     db_path = tmp_path / "fleet.sqlite"
     receipt = build_virtual_org_fleet(db_path, count=25, seed=12345)
     assert receipt["orgs_total"] == 25
-    assert receipt["employees_total"] >= 150
+    assert receipt["employees_total"] >= 25
     assert receipt["workstations_total"] >= receipt["employees_total"]
     assert receipt["seeded_contradictions_total"] >= 50
     assert receipt["aligned_controls_total"] == 25
-    assert receipt["saas_systems_per_org"] == 10
+    assert receipt["saas_systems_per_org"] == 16
     assert receipt["system_dumps_per_org"] == 4
     assert receipt["virtual_drives_per_org"] == 3
 

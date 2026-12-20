@@ -21,12 +21,12 @@ from org_brain_generator.situation_matrix import (
 
 def test_matrix_universe_cardinality_and_full_axis_coverage() -> None:
     u = describe_matrix_universe()
-    assert u["roles_count"] == 50
+    assert u["roles_count"] == 64
     assert u["personalities_count"] == 16
-    assert u["tech_stacks_count"] == 24
-    assert u["situations_count"] == 40
-    assert u["org_profiles_count"] == 16
-    assert u["total_theoretical_contexts"] == 12288000
+    assert u["tech_stacks_count"] == 32
+    assert u["situations_count"] == 80
+    assert u["org_profiles_count"] == 32
+    assert u["total_theoretical_contexts"] == 83886080
 
     cat = generate_situation_catalog(target_situations=4800)
     assert cat["situation_count"] == 4800
@@ -34,11 +34,11 @@ def test_matrix_universe_cardinality_and_full_axis_coverage() -> None:
     assert cat["explicit_question_count"] == 4800
     assert cat["implicit_question_count"] == 4800
     assert cat["coverage"] == {
-        "roles_covered": 50,
+        "roles_covered": 64,
         "personalities_covered": 16,
-        "stacks_covered": 24,
-        "situations_covered": 40,
-        "org_profiles_covered": 16,
+        "stacks_covered": 32,
+        "situations_covered": 80,
+        "org_profiles_covered": 32,
     }
 
 
@@ -136,7 +136,7 @@ def test_invalid_target_fails_closed() -> None:
 def test_cli_situation_commands_roundtrip(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert cli_main(["situation-stats"]) == 0
     stats = json.loads(capsys.readouterr().out)
-    assert stats["total_theoretical_contexts"] == 12288000
+    assert stats["total_theoretical_contexts"] == 83886080
 
     db_out = tmp_path / "cli_cat.sqlite"
     assert cli_main(["situation-generate", "--count", "60", "--sqlite-out", str(db_out)]) == 0
