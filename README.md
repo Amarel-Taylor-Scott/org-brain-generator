@@ -76,12 +76,16 @@ Alongside hard fail-closed structural invariants (secret firewall, tenant partit
 - **`config/analog_label_taxonomy.json`** (`24` universal multi-label tags across `5` orthogonal facets carrying both `positive_terms` and `contradicting_terms`).
 - **`config/embedding_router_grid.json`** (zero-dependency deterministic Blake2b `256`-dim feature-hashing embeddings offline plus swappable cloud embedding env-var slots with zero lock-in).
 - **Open-Core Model:** See [OPEN_CORE_MODEL.md](OPEN_CORE_MODEL.md) for how MIT self-hosted "Build Your Own Org Brain" pairs with managed zero-infrastructure hosting.
+- **Combinatorial Situation, Role-Personality & Business-Fit Matrix (`situation_matrix.py`):** `30` job positions, `10` cognitive/working-style archetypes, `16` technology stacks, `24` operational situations, and `10` org archetypes (`1,152,000` theoretical contexts; default stratified export generates `3,600` contexts and `7,200` paired explicit + implicit `0-100` questions into SQLite FTS5), plus analog context diffs and business-fit prioritization blending modeled priors with measured outcome feedback.
 
 ```bash
 org-brain-generator analog-dimensions
 org-brain-generator analog-question-sets
 org-brain-generator analog-tag record.json --regime strict_audit
 org-brain-generator analog-rank candidates.json --regime exploratory
+org-brain-generator situation-stats
+org-brain-generator situation-generate --count 3600 --sqlite-out ./situations.sqlite
+org-brain-generator situation-prioritize business_profile.json --top-k 10
 ```
 
 ## Verification

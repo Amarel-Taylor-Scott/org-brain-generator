@@ -67,6 +67,15 @@ from .grid_runtime import (
     load_config,
     load_grid,
 )
+from .situation_matrix import (
+    compare_contexts,
+    describe_matrix_universe,
+    export_catalog_sqlite,
+    generate_situation_catalog,
+    load_situation_axes,
+    load_situation_grid,
+    prioritize_for_business,
+)
 from .smoke_tester import SmokeCaseResult, SmokeReport, run_smoke_test
 
 __version__ = "0.1.0"
@@ -108,10 +117,14 @@ __all__ = [
     "build_embedding_slot_plan",
     "check_combo_compatibility",
     "collapse_echo_mentions",
+    "compare_contexts",
     "cosine_similarity_0_100",
+    "describe_matrix_universe",
     "embed_text_deterministic",
     "evaluate_calibration",
     "evaluate_contention",
+    "export_catalog_sqlite",
+    "generate_situation_catalog",
     "generate_workspace",
     "list_dimension_sets",
     "list_matrix_combos",
@@ -125,6 +138,9 @@ __all__ = [
     "load_label_taxonomy",
     "load_preset",
     "load_question_sets",
+    "load_situation_axes",
+    "load_situation_grid",
+    "prioritize_for_business",
     "rank_candidates",
     "resolve_analog_grid_path",
     "resolve_analog_regime",

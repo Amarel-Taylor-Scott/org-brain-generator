@@ -1,0 +1,50 @@
+{
+  "schema_id": "universal.situation_matrix_grid.v1",
+  "grid_id": "situation_matrix_default_grid",
+  "generation": 1,
+  "scale": {
+    "min": 0.0,
+    "max": 100.0,
+    "rounding_digits": 2
+  },
+  "generation_defaults": {
+    "default_target_situations": 3600,
+    "max_target_situations": 12000,
+    "questions_per_situation": 2,
+    "default_top_k_prioritized": 12,
+    "default_top_k_differences": 10,
+    "id_digest_bytes": 8
+  },
+  "scoring_weights": {
+    "base_risk_fit_weight": 0.34,
+    "org_situation_match_boost": 0.24,
+    "org_stack_match_boost": 0.14,
+    "org_role_match_boost": 0.10,
+    "pressure_fit_weight": 0.18,
+    "unmatched_situation_floor": 20.0,
+    "unmatched_stack_floor": 30.0,
+    "unmatched_role_floor": 35.0,
+    "severity_weight": 0.34,
+    "coupling_risk_weight": 0.22,
+    "complexity_weight": 0.14,
+    "personality_friction_weight": 0.18,
+    "role_risk_weight": 0.12,
+    "speed_pressure_boost": 0.28,
+    "compliance_pressure_boost": 0.48,
+    "cost_sensitivity_boost": 0.24,
+    "outcome_feedback_blend": 0.35,
+    "implicit_bonus_when_friction_high": 12.0,
+    "friction_high_threshold": 55.0,
+    "missing_feedback_interval_spread": 18.0,
+    "measured_feedback_interval_spread": 6.0,
+    "band_critical_min": 78.0,
+    "band_high_min": 60.0,
+    "band_moderate_min": 40.0
+  },
+  "comparison": {
+    "vector_keys": ["rigor", "speed", "risk_caution", "collaboration", "novelty"],
+    "diff_overlap_threshold": 15.0,
+    "friction_pair_min": 42.0,
+    "max_vector_distance": 100.0
+  }
+}

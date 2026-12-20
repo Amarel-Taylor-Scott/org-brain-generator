@@ -33,6 +33,8 @@ org_brain_generator = ["templates/*"]
     "config/analog_question_sets.json",
     "config/analog_label_taxonomy.json",
     "config/embedding_router_grid.json",
+    "config/situation_matrix_axes.json",
+    "config/situation_matrix_grid.json",
 ]
 "share/org_brain_generator/examples/blueprints" = [
     "examples/blueprints/solo_local_sqlite.json",

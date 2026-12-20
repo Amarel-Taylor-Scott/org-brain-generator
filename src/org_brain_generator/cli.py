@@ -40,6 +40,13 @@ from .blueprint import (
 )
 from .generator import generate_workspace
 from .grid_runtime import GridValidationError, load_config, load_grid
+from .situation_matrix import (
+    compare_contexts,
+    describe_matrix_universe,
+    export_catalog_sqlite,
+    generate_situation_catalog,
+    prioritize_for_business,
+)
 from .smoke_tester import run_smoke_test, write_smoke_report
 
 
@@ -129,6 +136,20 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_route = sub.add_parser("analog-route-questions", help="Route free-text situation to top-k question sets.")
     p_route.add_argument("input_json", help="Path to JSON containing 'text' and optional 'top_k'.")
+
+    sub.add_parser("situation-stats", help="Show role/personality/stack/situation combinatorial universe size.")
+
+    p_sgen = sub.add_parser("situation-generate", help="Generate stratified situations and explicit/implicit questions.")
+    p_sgen.add_argument("--count", type=int, default=None, help="Target situation count (2 questions each).")
+    p_sgen.add_argument("--sqlite-out", default=None, help="Optional SQLite FTS5 export path.")
+    p_sgen.add_argument("--json-out", default=None, help="Optional JSON catalog export path.")
+
+    p_scmp = sub.add_parser("situation-compare", help="Compute analog deltas and friction between two contexts.")
+    p_scmp.add_argument("input_json", help="Path to JSON containing 'context_a' and 'context_b'.")
+
+    p_spri = sub.add_parser("situation-prioritize", help="Prioritize situations and questions for a business profile.")
+    p_spri.add_argument("input_json", help="Path to JSON business profile and optional 'outcome_feedback'.")
+    p_spri.add_argument("--top-k", type=int, default=None, help="Maximum prioritized items to return.")
 
     return parser
 
@@ -344,6 +365,54 @@ def main(argv: Sequence[str] | None = None) -> int:
                     router_grid=load_embedding_router_grid(),
                     taxonomy=load_label_taxonomy(),
                     question_sets=load_question_sets(),
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "situation-stats":
+            _emit_json(describe_matrix_universe(), indent=indent)
+            return 0
+
+        if args.command == "situation-generate":
+            cat = generate_situation_catalog(target_situations=args.count)
+            result: dict[str, object] = {
+                "schema_id": cat["schema_id"],
+                "situation_count": cat["situation_count"],
+                "question_count": cat["question_count"],
+                "explicit_question_count": cat["explicit_question_count"],
+                "implicit_question_count": cat["implicit_question_count"],
+                "coverage": cat["coverage"],
+            }
+            if args.sqlite_out:
+                result["sqlite_export"] = export_catalog_sqlite(cat, args.sqlite_out)
+            if args.json_out:
+                out_path = Path(args.json_out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(cat, indent=indent) + "\n", encoding="utf-8")
+                result["json_export"] = str(out_path)
+            _emit_json(result, indent=indent)
+            return 0
+
+        if args.command == "situation-compare":
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                compare_contexts(dict(payload["context_a"]), dict(payload["context_b"])),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "situation-prioritize":
+            payload = validate_analog_payload(
+                json.loads(Path(args.input_json).read_text(encoding="utf-8"))
+            )
+            _emit_json(
+                prioritize_for_business(
+                    dict(payload.get("business_profile", payload)),
+                    outcome_feedback=payload.get("outcome_feedback"),
+                    top_k=args.top_k,
                 ),
                 indent=indent,
             )
