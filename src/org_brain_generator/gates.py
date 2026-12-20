@@ -231,48 +231,6 @@ class ZeroEmDashGate:
         return result
 
 
-class AnalogEpistemicLanguageGate:
-    """Rejects static rule-book and binary yes/no approval phrasing in Org Brain trees."""
-
-    gate_name = "AnalogEpistemicLanguageGate"
-
-    def __init__(self, grid: NodeGrid | None = None) -> None:
-        active = _resolve_grid(grid)
-        pattern_hex = str(active.const("banned_analog_copy_regex_hex"))
-        pattern_str = bytes.fromhex(pattern_hex).decode("utf-8")
-        self._pattern = re.compile(pattern_str, re.IGNORECASE)
-        self._skip_dirs: set[str] = set(active.const("skip_dir_names"))
-        self._extensions: set[str] = set(active.const("text_scan_extensions"))
-
-    def scan_text(self, text: str, location: str = "<text>") -> GateResult:
-        result = GateResult(gate=self.gate_name)
-        for lineno, line in enumerate(text.splitlines(), start=1):
-            match = self._pattern.search(line)
-            if match:
-                result.findings.append(
-                    GateFinding(
-                        gate=self.gate_name,
-                        location=f"{location}:{lineno}",
-                        message=f"Disallowed static/binary phrase '{match.group(0)}'",
-                    )
-                )
-        return result
-
-    def scan_tree(self, root: str | Path) -> GateResult:
-        base = Path(root)
-        result = GateResult(gate=self.gate_name)
-        for path in sorted(base.rglob("*")):
-            rel = path.relative_to(base)
-            if _should_skip_path(rel, self._skip_dirs) or not path.is_file():
-                continue
-            if path.suffix not in self._extensions:
-                continue
-            text = path.read_text(encoding="utf-8")
-            result.findings.extend(self.scan_text(text, location=str(rel)).findings)
-        return result
-
-
-
 class AbsoluteHomePathGate:
     """Rejects machine-local absolute home directory paths in repo files."""
 
@@ -312,48 +270,6 @@ class AbsoluteHomePathGate:
             text = path.read_text(encoding="utf-8")
             result.findings.extend(self.scan_text(text, location=str(rel)).findings)
         return result
-
-
-class AnalogEpistemicLanguageGate:
-    """Rejects static rule-book and binary yes/no approval phrasing in Org Brain trees."""
-
-    gate_name = "AnalogEpistemicLanguageGate"
-
-    def __init__(self, grid: NodeGrid | None = None) -> None:
-        active = _resolve_grid(grid)
-        pattern_hex = str(active.const("banned_analog_copy_regex_hex"))
-        pattern_str = bytes.fromhex(pattern_hex).decode("utf-8")
-        self._pattern = re.compile(pattern_str, re.IGNORECASE)
-        self._skip_dirs: set[str] = set(active.const("skip_dir_names"))
-        self._extensions: set[str] = set(active.const("text_scan_extensions"))
-
-    def scan_text(self, text: str, location: str = "<text>") -> GateResult:
-        result = GateResult(gate=self.gate_name)
-        for lineno, line in enumerate(text.splitlines(), start=1):
-            match = self._pattern.search(line)
-            if match:
-                result.findings.append(
-                    GateFinding(
-                        gate=self.gate_name,
-                        location=f"{location}:{lineno}",
-                        message=f"Disallowed static/binary phrase '{match.group(0)}'",
-                    )
-                )
-        return result
-
-    def scan_tree(self, root: str | Path) -> GateResult:
-        base = Path(root)
-        result = GateResult(gate=self.gate_name)
-        for path in sorted(base.rglob("*")):
-            rel = path.relative_to(base)
-            if _should_skip_path(rel, self._skip_dirs) or not path.is_file():
-                continue
-            if path.suffix not in self._extensions:
-                continue
-            text = path.read_text(encoding="utf-8")
-            result.findings.extend(self.scan_text(text, location=str(rel)).findings)
-        return result
-
 
 
 class StdlibOnlyImportGate:
