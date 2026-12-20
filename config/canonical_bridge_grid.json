@@ -1,0 +1,50 @@
+{
+  "schema_id": "universal.canonical_bridge_grid.v1",
+  "version": "1.0.0",
+  "limits": {
+    "max_identifier_length": 63,
+    "slug_prefix_max_chars": 46,
+    "digest_bytes": 6,
+    "default_search_limit": 25,
+    "max_search_limit": 500,
+    "json_indent": 2
+  },
+  "defaults": {
+    "fallback_preset": "hybrid_local_plus_edge_sync",
+    "fallback_stage_id": "stabilization",
+    "fallback_stack_id": "sqlite_local_stdlib",
+    "id_prefix": "org"
+  },
+  "topology_to_preset": {
+    "single_node_local": "solo_local_sqlite",
+    "airgapped_enclave": "zero_llm_airgapped_catalog",
+    "multi_tenant_saas_core": "multi_tenant_agency_fleet",
+    "edge_worker_mesh": "edge_serverless_stack",
+    "hybrid_human_agent_desk": "hybrid_local_plus_edge_sync",
+    "federated_partner_network": "multi_tenant_agency_fleet",
+    "event_sourced_pipeline": "self_hosted_sovereign",
+    "multi_region_active_active": "edge_serverless_stack",
+    "batch_warehouse_lake": "research_verification_brain",
+    "embedded_edge_fleet": "hybrid_local_plus_edge_sync",
+    "regulated_vault_split": "self_hosted_sovereign",
+    "legacy_erp_bridge": "self_hosted_sovereign"
+  },
+  "role_aliases": {
+    "owner_operator": "chief_operating",
+    "bookkeeper": "finance_controller",
+    "lead_dispatcher": "field_dispatcher",
+    "leasing_agent": "contract_specialist",
+    "office_manager": "operations_lead",
+    "project_foreman": "program_manager",
+    "senior_estimator": "pricing_analyst",
+    "field_technician": "field_technician"
+  },
+  "personality_aliases": {
+    "customer_empath": "consensus_mediator",
+    "detail_auditor": "detail_custodian",
+    "pragmatic_operator": "empirical_pragmatist",
+    "analytical_skeptic": "analytical_skeptic",
+    "risk_averse_guardian": "risk_averse_guardian",
+    "speed_biased_builder": "speed_biased_builder"
+  }
+}

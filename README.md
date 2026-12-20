@@ -76,8 +76,9 @@ Alongside hard fail-closed structural invariants (secret firewall, tenant partit
 - **`config/analog_label_taxonomy.json`** (`24` universal multi-label tags across `5` orthogonal facets carrying both `positive_terms` and `contradicting_terms`).
 - **`config/embedding_router_grid.json`** (zero-dependency deterministic Blake2b `256`-dim feature-hashing embeddings offline plus swappable cloud embedding env-var slots with zero lock-in).
 - **Open-Core Model & Attribution:** See [OPEN_CORE_MODEL.md](OPEN_CORE_MODEL.md) (100% free MIT self-hosted core + free hosted sandbox options), [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md) (full prior-art and academic citations), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Combinatorial Situation, Role-Personality & Business-Fit Matrix (`situation_matrix.py`):** `50` job positions, `16` cognitive/working-style archetypes, `24` technology stacks, `40` operational situations, and `16` org archetypes (`12,288,000` theoretical contexts; default stratified export generates `12,000` contexts and `24,000` paired explicit + implicit `0-100` questions into SQLite FTS5), plus analog context diffs and business-fit prioritization blending modeled priors with measured outcome feedback.
-- **100K+ Multi-Probe Question-Set Factory & Closed-Loop Adaptation Engine (`question_set_engine.py`):** Extends the 5 core axes with `8` universal question families (`epistemic_baseline`, `incentive_and_conflict`, `dependency_and_blast_radius`, `measurement_and_falsifier`, `constraint_and_reversibility`, `execution_and_owner_clarity`, `external_and_compliance_shift`, `adaptation_and_learning_loop`), `8` lifecycle stages, and `8` system topologies (`6,291,456,000` addressable question-set contexts; default stratified catalog builds `120,000` uniquely hashed question sets and `360,000` explicit + implicit + falsifier probes in SQLite FTS5). Closes the Ask -> Answer -> Contention -> Follow-Up -> Readiness loop with immutable append-only `0-100` answer events, inter-role disagreement detection, expected-information-gain batch selection, round-trip JSON/Markdown interview packs, and an offline interactive HTML explorer.
+- **Combinatorial Situation, Role-Personality & Business-Fit Matrix (`situation_matrix.py`):** `64` job positions, `16` cognitive/working-style archetypes, `32` technology stacks, `80` operational situations, and `32` org profiles (`83,886,080` 5-axis contexts; stratified export builds SQLite FTS5 catalogs of paired explicit + implicit `0-100` questions), plus analog context diffs and business-fit prioritization blending modeled priors with measured outcome feedback.
+- **120.8B-Context Multi-Probe Question-Set Factory & Closed-Loop Adaptation Engine (`question_set_engine.py`):** Extends the 5 core axes with `10` universal question families (`epistemic_baseline`, `incentive_and_conflict`, `dependency_and_blast_radius`, `measurement_and_falsifier`, `constraint_and_reversibility`, `execution_and_owner_clarity`, `external_and_compliance_shift`, `adaptation_and_learning_loop`, `resilience_and_recovery_time`, `handoff_and_interface_contract`), `12` lifecycle stages, and `12` system topologies (`120,795,955,200` addressable question-set contexts via collision-free coprime mixed-radix bijection; default stratified catalog builds `200,000` uniquely hashed question sets and `600,000` explicit + implicit + falsifier probes in SQLite FTS5). Closes the Ask -> Answer -> Contention -> Follow-Up -> Readiness loop with immutable append-only `0-100` answer events, inter-role disagreement detection, expected-information-gain batch selection, round-trip JSON/Markdown interview packs, and an offline interactive HTML explorer.
+- **Virtual Organization Fleet & Canonical Multi-Tier Onboarding Bridge (`virtual_org_factory.py` + `canonical_bridge.py`):** Generates synthetic multi-department enterprise fleets (`5,000+` organizations, workstations, virtual drives, SaaS snapshots, and seeded inter-role contradictions with `100%` recall/precision benchmark verification) and onboards any `canonical_org_id` from multi-tier organization catalogs into a validated 6-axis workspace, separated `universal.tenant_context_envelope.v1` metadata envelope, and tailored `qset-pack` interview pack.
 
 ```bash
 org-brain-generator analog-dimensions
@@ -88,15 +89,18 @@ org-brain-generator situation-stats
 org-brain-generator situation-generate --count 3600 --sqlite-out ./situations.sqlite
 org-brain-generator situation-prioritize business_profile.json --top-k 10
 org-brain-generator qset-stats
-org-brain-generator qset-build --db ./question_sets_120k.sqlite --count 120000
-org-brain-generator qset-search --db ./question_sets_120k.sqlite --query "rollback OR contention"
-org-brain-generator qset-pack --db ./question_sets_120k.sqlite --org-id my_org --org-profile developer_tools_vendor --stage growth --topology multi_tenant_saas_core --out-dir ./packs
-org-brain-generator qset-ingest --db ./question_sets_120k.sqlite answer_event.json
-org-brain-generator qset-readiness --db ./question_sets_120k.sqlite --org-id my_org
-org-brain-generator qset-explorer --db ./question_sets_120k.sqlite --out-html ./QUESTION_SET_EXPLORER_120K.html
-org-brain-generator org-fleet-build --db ./virtual_org_fleet_1000.sqlite --count 1000
-org-brain-generator org-fleet-export-shards --db ./virtual_org_fleet_1000.sqlite --out-dir ./shards --shard-size 100
-org-brain-generator org-fleet-bench --db ./virtual_org_fleet_1000.sqlite
+org-brain-generator qset-build --db ./question_sets_200k.sqlite --count 200000
+org-brain-generator qset-search --db ./question_sets_200k.sqlite --query "rollback OR contention"
+org-brain-generator qset-pack --db ./question_sets_200k.sqlite --org-id my_org --org-profile developer_tools_vendor --stage rapid_scale --topology multi_tenant_saas_core --out-dir ./packs
+org-brain-generator qset-ingest --db ./question_sets_200k.sqlite answer_event.json
+org-brain-generator qset-readiness --db ./question_sets_200k.sqlite --org-id my_org
+org-brain-generator qset-explorer --db ./question_sets_200k.sqlite --out-html ./QUESTION_SET_EXPLORER_200K.html
+org-brain-generator org-fleet-build --db ./virtual_org_fleet_5000.sqlite --count 5000
+org-brain-generator org-fleet-export-tree --db ./virtual_org_fleet_5000.sqlite --org-id org_0 --out-dir ./tree_out
+org-brain-generator org-fleet-export-shards --db ./virtual_org_fleet_5000.sqlite --out-dir ./shards --shard-size 100
+org-brain-generator org-fleet-bench --db ./virtual_org_fleet_5000.sqlite
+org-brain-generator canonical-search --org-db ./org_testbed.sqlite --query "Pittsburgh" --limit 10
+org-brain-generator onboard-canonical-org --org-db ./org_testbed.sqlite --qset-db ./question_sets_200k.sqlite --org-id smb::SAMPLE_01 --out-dir ./onboarded --smoke-test
 ```
 
 ## Verification

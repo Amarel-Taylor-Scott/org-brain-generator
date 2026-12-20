@@ -1,22 +1,22 @@
 ---
 name: org-brain-generator
-description: Pure-stdlib generator and companion skill for producing self-contained, tenant-isolated Org Brain workspaces across 6 composable architecture axes and 7 built-in presets with executable 6-case adversarial smoke tests.
+description: Pure-stdlib generator and companion skill for producing self-contained, tenant-isolated Org Brain workspaces across 6 composable architecture axes and 7 built-in presets, plus 0-100 analog epistemic scoring, 120.8B-context multi-probe question-set catalogs, synthetic virtual-enterprise fleets, and canonical organization onboarding.
 ---
 
 # org-brain-generator
 
-Use this skill when generating a standalone Org Brain workspace from a declarative JSON blueprint (`universal.org_brain_blueprint.v1`) or one of the 7 built-in presets, mixing and matching storage/graph/embedding/inference/queue/auth adapters, validating cloud-first no-local-fallback and tenant isolation policies, or running end-to-end adversarial smoke verification.
+Use this skill when generating a standalone Org Brain workspace from a declarative JSON blueprint (`universal.org_brain_blueprint.v1`) or one of 7 built-in presets, scoring non-binary `0-100` analog contentions and calibration, synthesizing or searching `200,000+` multi-probe question sets across `120.8B` organizational contexts, building virtual-enterprise test fleets, or onboarding a `canonical_org_id` into a runnable workspace and tailored interview pack.
 
 ## Scope and Guarantees
 
 - Pure Python 3.10+ standard library only: zero third-party dependencies, zero local model daemon calls, zero loopback inference fallbacks, and zero network calls.
-- All tunable limits, chunk sizes, ports, TTLs, retry counts, namespace caps, vector dimensions, compatibility matrices, adapter env-var slot maps, presets, and SHA-256 banned-token digests live in `config/generator_grid.json` (override via `ORG_BRAIN_GEN_GRID_PATH`).
-- Supported grid regimes: `default`, `strict_enterprise`, and `minimal_local`.
+- All tunable limits, chunk sizes, ports, TTLs, retry counts, namespace caps, vector dimensions, compatibility matrices, adapter env-var slot maps, presets, analog epistemic thresholds, and SHA-256 banned-token digests live in declarative `config/*.json` grids (`ORG_BRAIN_GEN_GRID_PATH` override supported).
+- Supported blueprint grid regimes: `default`, `strict_enterprise`, and `minimal_local`. Supported analog epistemic regimes: `default`, `strict_audit`, `fast_triage`, and `exploratory`.
 - `GridLedger` enforces step-by-step lifecycle progression: `represented -> applicable -> proposed -> dispatched -> evaluated -> verified -> promoted`.
 - Both `embedding_slot.local_inference_fallback` and `inference.local_inference_fallback` must be `false`, and `inference.fallback_on_missing_token` must be `deterministic_zero_llm`.
 - Generated workspaces include `plugin_manifest.json` (`universal.plugin_manifest.v1`), `handshake_contract.json`, `PROVIDER_ADAPTERS.md`, `mcp_tools.json`, `brain_runtime.py`, `runtime_config.json`, `schema.sql` (plus `local_smoke.sql` for non-SQLite targets), `queries.sql`, `SKILL.md`, `AGENTS.md`, and `README.md`.
 
-## Composable Axes
+## Composable Axes and Built-In Presets (7)
 
 - `storage_backend`: `sqlite_fts5_local`, `edge_sql_object_kv`, `postgres_pgvector`, `libsql_turso`, `qdrant_plus_sql`.
 - `graph_backend`: `sqlite_recursive_cte`, `edge_sql_recursive_cte`, `postgres_recursive_cte`, `embedded_property_graph`, `external_graph_db`.
@@ -24,38 +24,61 @@ Use this skill when generating a standalone Org Brain workspace from a declarati
 - `inference_provider`: `deterministic_zero_llm`, `edge_managed_ai`, `cloud_frontier_api_slot`, `cloud_managed_bedrock_slot`, `openai_compat_https_slot`.
 - `queue_backend`: `inline_sync`, `sqlite_poll_queue`, `edge_async_queue_dlq`, `external_broker_slot`.
 - `handshake_and_auth`: `none_loopback`, `scoped_api_key_slots`, `tenant_handshake_v1`.
+- Presets: `solo_local_sqlite`, `edge_serverless_stack`, `self_hosted_sovereign`, `multi_tenant_agency_fleet`, `research_verification_brain`, `hybrid_local_plus_edge_sync`, `zero_llm_airgapped_catalog`.
 
-## Built-In Presets (7)
+## Complete 30-Subcommand CLI Reference
 
-1. `solo_local_sqlite`: zero-cloud local SQLite FTS5 + recursive CTE + deterministic zero-LLM + loopback auth.
-2. `edge_serverless_stack`: edge SQL/object/KV + edge recursive CTE + edge managed embed/AI + async queue DLQ + `tenant_handshake_v1` + `wrangler_template.jsonc` + `worker.ts`.
-3. `self_hosted_sovereign`: Postgres + pgvector RLS + Postgres recursive CTE + cloud embed + HTTPS inference slot + external broker slot + env-var-only `docker-compose.yml` + `backup.sh`.
-4. `multi_tenant_agency_fleet`: `libsql_turso` replica partitions + read-only `commons` + managed cloud Bedrock slots + `sqlite_poll_queue` + `tenant_handshake_v1` + CRDT event log spec + names-only API key manifest.
-5. `research_verification_brain`: `qdrant_plus_sql` + embedded property graph + precomputed vector import + bitemporal `claims`, `source_lineage`, `cannot_link`, and `discrepancy_query.sql`.
-6. `hybrid_local_plus_edge_sync`: local SQLite mirror + edge SQL/object/KV hub + async queue DLQ + CRDT Lamport sync + `tenant_handshake_v1` + `hybrid_sync_manifest.json`.
-7. `zero_llm_airgapped_catalog`: offline air-gapped SQLite FTS5 catalog with zero outbound network, zero API key slots, deterministic zero-LLM, and `airgap_policy.json`.
-
-## CLI Workflows
-
+### 1. Workspace Blueprint and Adversarial Smoke Commands (`6`)
 ```bash
-# List all 7 presets and check active regime compatibility
 org-brain-generator list-presets --regime default
-
-# Explore composable axis space plus valid and rejected combos
-org-brain-generator matrix-combos --regime default
-
-# Validate a blueprint JSON file fail-closed against a grid regime
+org-brain-generator matrix-combos --regime default --limit 5
 org-brain-generator validate-blueprint examples/blueprints/multi_tenant_agency_fleet.json --regime default
-
-# Generate a runnable workspace from a preset or with axis overrides
 org-brain-generator generate --preset solo_local_sqlite --out-dir /tmp/org-brain-solo --regime default
-org-brain-generator generate --preset solo_local_sqlite --out-dir /tmp/org-brain-mix --storage libsql_turso --graph sqlite_recursive_cte --embedding managed_cloud_bedrock_slot --inference cloud_managed_bedrock_slot --queue sqlite_poll_queue --auth tenant_handshake_v1
-
-# Execute all 6 adversarial smoke tests against the generated workspace
 org-brain-generator smoke-test /tmp/org-brain-solo --out /tmp/org-brain-solo-smoke.json
-
-# Inspect active grid values, bounds, constraints, and ledger snapshot
 org-brain-generator grid-status --regime default
+```
+
+### 2. Analog Epistemic (`0-100`) and Deterministic Tagging Commands (`10`)
+```bash
+org-brain-generator analog-dimensions
+org-brain-generator analog-contention contention_payload.json --regime strict_audit
+org-brain-generator analog-question question_payload.json --regime default
+org-brain-generator analog-score entity_profile.json --regime default
+org-brain-generator analog-rank candidates.json --regime exploratory
+org-brain-generator analog-calibrate observations.json --regime default
+org-brain-generator analog-question-sets --set-id handoff_and_ownership_clarity
+org-brain-generator analog-embed text_payload.json
+org-brain-generator analog-tag record_payload.json --regime strict_audit
+org-brain-generator analog-route-questions situation_text.json
+```
+
+### 3. Situation Matrix (`64 x 16 x 32 x 80 x 32`) Commands (`4`)
+```bash
+org-brain-generator situation-stats
+org-brain-generator situation-generate --count 3600 --sqlite-out /tmp/situations.sqlite
+org-brain-generator situation-compare context_pair.json
+org-brain-generator situation-prioritize business_profile.json --top-k 10
+```
+
+### 4. Multi-Probe `120.8B`-Universe Question-Set Commands (`7`)
+```bash
+org-brain-generator qset-stats
+org-brain-generator qset-build --db /tmp/question_sets_200k.sqlite --count 200000
+org-brain-generator qset-search --db /tmp/question_sets_200k.sqlite --query "rollback OR contention" --limit 20
+org-brain-generator qset-pack --db /tmp/question_sets_200k.sqlite --org-id demo_org --org-profile developer_tools_vendor --out-dir /tmp/packs
+org-brain-generator qset-ingest --db /tmp/question_sets_200k.sqlite answer_event.json
+org-brain-generator qset-readiness --db /tmp/question_sets_200k.sqlite --org-id demo_org
+org-brain-generator qset-explorer --db /tmp/question_sets_200k.sqlite --out-html /tmp/QUESTION_SET_EXPLORER.html
+```
+
+### 5. Virtual Enterprise Fleet and Canonical Org Onboarding Commands (`6`)
+```bash
+org-brain-generator org-fleet-build --db /tmp/virtual_org_fleet.sqlite --count 1000
+org-brain-generator org-fleet-export-tree --db /tmp/virtual_org_fleet.sqlite --org-id org_0 --out-dir /tmp/org_tree
+org-brain-generator org-fleet-export-shards --db /tmp/virtual_org_fleet.sqlite --out-dir /tmp/shards --shard-size 100
+org-brain-generator org-fleet-bench --db /tmp/virtual_org_fleet.sqlite
+org-brain-generator canonical-search --org-db /tmp/org_testbed.sqlite --query "Pittsburgh" --tier real_public_smb
+org-brain-generator onboard-canonical-org --org-db /tmp/org_testbed.sqlite --qset-db /tmp/question_sets_200k.sqlite --org-id smb::SAMPLE_01 --out-dir /tmp/onboarded --smoke-test
 ```
 
 ## Adversarial Smoke Suite (6 Cases)

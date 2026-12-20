@@ -63,6 +63,10 @@ from .virtual_org_factory import (
     export_virtual_drive_tree,
     run_contention_benchmark,
 )
+from .canonical_bridge import (
+    onboard_canonical_org,
+    search_canonical_orgs,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -221,6 +225,24 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_fbn = sub.add_parser("org-fleet-bench", help="Evaluate seeded contention recall & precision across the fleet.")
     p_fbn.add_argument("--db", required=True, help="Fleet SQLite path.")
+
+    p_cs = sub.add_parser("canonical-search", help="Search or list organizations in a canonical multi-tier testbed SQLite DB.")
+    p_cs.add_argument("--org-db", required=True, help="Canonical org testbed SQLite path.")
+    p_cs.add_argument("--query", default=None, help="Optional FTS5 search query.")
+    p_cs.add_argument("--tier", default=None, help="Optional source_tier filter.")
+    p_cs.add_argument("--limit", type=int, default=None, help="Max results.")
+
+    p_co = sub.add_parser(
+        "onboard-canonical-org",
+        help="Generate a runnable Org Brain workspace, context envelope, and optional interview pack for a canonical_org_id.",
+    )
+    p_co.add_argument("--org-db", required=True, help="Canonical org testbed SQLite path.")
+    p_co.add_argument("--org-id", required=True, help="Target canonical_org_id (e.g. smb::..., sec::..., syn::...).")
+    p_co.add_argument("--out-dir", required=True, help="Output directory.")
+    p_co.add_argument("--qset-db", default=None, help="Optional question-set SQLite path for interview pack export.")
+    p_co.add_argument("--regime", default=None, help="Optional blueprint grid regime override.")
+    p_co.add_argument("--budget", type=int, default=None, help="Optional interview pack question-set count.")
+    p_co.add_argument("--smoke-test", action="store_true", help="Run 6-case adversarial smoke verification on output workspace.")
 
     return parser
 
@@ -594,6 +616,33 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.command == "org-fleet-bench":
             _emit_json(run_contention_benchmark(Path(args.db)), indent=indent)
+            return 0
+
+        if args.command == "canonical-search":
+            _emit_json(
+                search_canonical_orgs(
+                    org_db_path=Path(args.org_db),
+                    query=args.query,
+                    source_tier=args.tier,
+                    limit=args.limit,
+                ),
+                indent=indent,
+            )
+            return 0
+
+        if args.command == "onboard-canonical-org":
+            _emit_json(
+                onboard_canonical_org(
+                    org_db_path=Path(args.org_db),
+                    canonical_org_id=args.org_id,
+                    out_dir=Path(args.out_dir),
+                    qset_db_path=Path(args.qset_db) if args.qset_db else None,
+                    regime=args.regime,
+                    budget=args.budget,
+                    run_smoke=bool(args.smoke_test),
+                ),
+                indent=indent,
+            )
             return 0
 
         parser.error(f"Unknown command: {args.command}")
