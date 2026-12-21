@@ -96,6 +96,11 @@ from .edge_exporter import (
     load_edge_exporter_grid,
     recommend_tier_fit,
 )
+from .episode_ingest import (
+    extract_structured_tables,
+    ingest_bitemporal_episode,
+    load_episode_ingest_grid,
+)
 from .mcp_server import (
     SessionContextCache,
     create_loopback_mcp_http_server,
@@ -120,7 +125,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "__version__",
@@ -179,11 +184,13 @@ __all__ = [
     "export_obsidian_vault",
     "export_sharded_drive_packs",
     "export_virtual_drive_tree",
+    "extract_structured_tables",
     "generate_situation_catalog",
     "generate_workspace",
     "handle_mcp_message",
     "import_obsidian_vault",
     "ingest_analog_answer",
+    "ingest_bitemporal_episode",
     "inspect_catalog_coverage",
     "list_dimension_sets",
     "list_matrix_combos",
@@ -195,6 +202,7 @@ __all__ = [
     "load_config",
     "load_edge_exporter_grid",
     "load_embedding_router_grid",
+    "load_episode_ingest_grid",
     "load_factory_grid",
     "load_families_catalog",
     "load_grid",

@@ -106,12 +106,17 @@ org-brain-generator export-edge-bundle --org-db ./org_testbed.sqlite --qset-db .
 org-brain-generator export-edge-bundle --workspace-dir ./out-edge --out ./workspace_edge_bundle.json
 org-brain-generator export-vault --records-json ./signals.json --out-dir ./obsidian_vault --title "Ops Analog Vault"
 org-brain-generator import-vault ./obsidian_vault
+org-brain-generator ingest-episode ./episode_notes.md --episode-id ep_q4_review --source-ref urn:doc:q4_review --valid-from 2026-10-01T00:00:00Z
 org-brain-generator serve-mcp
 ```
 
 ## Bidirectional Markdown and Obsidian Vault Sync
 
 `obsidian_vault.py` and `config/obsidian_vault_grid.json` export and re-import organizational context records as plain Markdown notes (`notes/*.md`, `INDEX.md`, `VAULT_RECEIPT.json`) preserving 0-100 analog frontmatter (`confidence_0_100`, `strength_0_100`, `freshness_0_100`, `authority_0_100`, `contention_0_100`), Obsidian `[[wikilink]]` graph edges, fail-closed `SecretFirewallGate` scrubbing, and per-file SHA-256 tamper verification.
+
+## Bi-Temporal Episode Provenance and Structured Table Ingest
+
+`episode_ingest.py` and `config/episode_ingest_grid.json` deterministically extract Markdown pipe tables, CSV/TSV blocks, HTML `<table><tr><th>/<td>` blocks (with provenance spans and column alias mapping), and prose statements into bi-temporal `0-100` episode atoms (`valid_from`, `valid_to`, `recorded_at`, `confidence_0_100`, `signal_strength_0_100`, `freshness_0_100`, `structured_fields`, `atom_sha256`) guarded by `SecretFirewallGate` and sealed with an immutable `episode_sha256` receipt (`universal.bitemporal_episode_receipt.v1`).
 
 ## Verification
 

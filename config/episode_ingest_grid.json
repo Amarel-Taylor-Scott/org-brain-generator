@@ -1,0 +1,130 @@
+{
+  "schema_id": "universal.episode_ingest_grid.v1",
+  "version": "1.0.0",
+  "receipt_schema_id": "universal.bitemporal_episode_receipt.v1",
+  "supported_formats": [
+    "auto",
+    "markdown",
+    "csv",
+    "tsv",
+    "html",
+    "prose"
+  ],
+  "limits": {
+    "json_indent": 2,
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "round_digits": 2,
+    "max_tables_per_episode": 64,
+    "max_rows_per_table": 2000,
+    "max_columns_per_table": 64,
+    "min_columns_for_markdown_table": 1,
+    "min_columns_for_delimited_table": 2,
+    "min_rows_for_delimited_table": 2,
+    "markdown_data_row_offset": 2,
+    "max_auto_csv_header_cell_chars": 48,
+    "max_auto_csv_header_words": 5,
+    "max_atoms_per_episode": 5000,
+    "min_prose_chars": 3,
+    "max_content_chars": 8192,
+    "atom_hash_prefix_chars": 16,
+    "max_id_slug_chars": 64
+  },
+  "analog_weights": {
+    "structured_table_row": {
+      "confidence_0_100": 86.0,
+      "signal_strength_0_100": 88.0,
+      "freshness_0_100": 90.0
+    },
+    "prose_statement": {
+      "confidence_0_100": 72.0,
+      "signal_strength_0_100": 74.0,
+      "freshness_0_100": 85.0
+    },
+    "explicit_timestamp_confidence_bonus": 4.0,
+    "bounded_validity_freshness_penalty": 10.0,
+    "field_density_strength_bonus_per_col": 1.5,
+    "max_field_density_strength_bonus": 9.0
+  },
+  "temporal_defaults": {
+    "default_recorded_at": "2026-01-01T00:00:00Z",
+    "default_valid_from": "2026-01-01T00:00:00Z",
+    "default_valid_to": null,
+    "date_only_length": 10,
+    "date_only_time_suffix": "T00:00:00Z",
+    "open_ended_tokens": [
+      "none",
+      "null",
+      "open",
+      "current",
+      "ongoing",
+      "infinity"
+    ]
+  },
+  "patterns": {
+    "markdown_separator_cell_regex": "^:?-{2,}:?$",
+    "html_table_block_regex": "<table\\b[^>]*>.*?</table>",
+    "fenced_table_block_regex": "^```(csv|tsv)[ \\t]*\\r?\\n(.*?)^```[ \\t]*$",
+    "prose_sentence_split_regex": "(?<=[.!?])\\s+(?=[A-Z0-9])",
+    "prose_terminal_punctuation": ".!?;:",
+    "column_fallback_prefix": "column",
+    "episode_fallback_slug": "episode"
+  },
+  "column_aliases": {
+    "valid_from": [
+      "valid_from",
+      "effective_from",
+      "effective_start",
+      "start_at",
+      "start_date",
+      "active_from"
+    ],
+    "valid_to": [
+      "valid_to",
+      "effective_to",
+      "effective_end",
+      "end_at",
+      "end_date",
+      "expires_at",
+      "active_until"
+    ],
+    "recorded_at": [
+      "recorded_at",
+      "observed_at",
+      "captured_at",
+      "ingested_at",
+      "as_of"
+    ],
+    "confidence_0_100": [
+      "confidence_0_100",
+      "confidence",
+      "confidence_pct",
+      "confidence_score"
+    ],
+    "signal_strength_0_100": [
+      "signal_strength_0_100",
+      "signal_strength",
+      "strength_0_100",
+      "strength",
+      "strength_score"
+    ],
+    "freshness_0_100": [
+      "freshness_0_100",
+      "freshness",
+      "freshness_pct",
+      "freshness_score"
+    ],
+    "source_ref": [
+      "source_ref",
+      "evidence_ref",
+      "citation_ref"
+    ],
+    "content_text": [
+      "content_text",
+      "statement",
+      "summary",
+      "description",
+      "note"
+    ]
+  }
+}

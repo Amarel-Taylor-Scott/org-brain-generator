@@ -18,6 +18,7 @@ from .analog_tagging import (
 )
 from .blueprint import list_presets
 from .edge_exporter import load_edge_exporter_grid, recommend_tier_fit
+from .episode_ingest import ingest_bitemporal_episode
 from .grid_runtime import NodeGrid, load_grid
 from .situation_matrix import prioritize_for_business
 
@@ -221,6 +222,26 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 },
             },
         },
+        {
+            "name": "ingest_bitemporal_episode",
+            "description": "Extract structured Markdown/CSV/TSV/HTML tables and prose statements into bi-temporal 0-100 episode atoms with immutable SHA-256 receipt.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "raw_text": {"type": "string"},
+                    "episode_id": {"type": "string"},
+                    "source_ref": {"type": "string"},
+                    "recorded_at": {"type": "string"},
+                    "valid_from": {"type": "string"},
+                    "valid_to": {"type": "string"},
+                    "fmt": {
+                        "type": "string",
+                        "description": "Optional table extraction format (auto, markdown, csv, tsv, html, prose).",
+                    },
+                },
+                "required": ["raw_text", "episode_id", "source_ref"],
+            },
+        },
     ]
 
 
@@ -382,6 +403,32 @@ def handle_mcp_message(
                 payload = cache.list_signals(
                     session_id=eff_session,
                     promoted_only=bool(args.get("promoted_only", False)),
+                )
+            elif tool_name == "ingest_bitemporal_episode":
+                ep_id = str(args.get("episode_id") or "").strip()
+                src_ref = str(args.get("source_ref") or "").strip()
+                if (
+                    "raw_text" not in args
+                    or not isinstance(args.get("raw_text"), str)
+                    or not ep_id
+                    or not src_ref
+                ):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "raw_text, episode_id, and source_ref are required",
+                        },
+                    }
+                payload = ingest_bitemporal_episode(
+                    str(args["raw_text"]),
+                    episode_id=ep_id,
+                    source_ref=src_ref,
+                    recorded_at=str(args["recorded_at"]) if args.get("recorded_at") is not None else None,
+                    valid_from=str(args["valid_from"]) if args.get("valid_from") is not None else None,
+                    valid_to=str(args["valid_to"]) if args.get("valid_to") is not None else None,
+                    fmt=str(args.get("fmt") or "auto"),
                 )
             else:
                 return {

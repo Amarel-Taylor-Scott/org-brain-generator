@@ -69,6 +69,7 @@ from .canonical_bridge import (
     search_canonical_orgs,
 )
 from .edge_exporter import export_edge_bundle
+from .episode_ingest import ingest_bitemporal_episode, load_episode_ingest_grid
 from .obsidian_vault import export_obsidian_vault, import_obsidian_vault
 
 
@@ -289,6 +290,28 @@ def _build_parser() -> argparse.ArgumentParser:
     p_iv.add_argument("vault_dir", help="Path to Markdown/Obsidian vault directory.")
     p_iv.add_argument("--skip-verify", action="store_true", help="Skip SHA-256 VAULT_RECEIPT.json verification.")
     p_iv.add_argument("--vault-grid", default=None, help="Optional obsidian_vault_grid.json path.")
+
+    p_ie = sub.add_parser(
+        "ingest-episode",
+        help="Extract structured Markdown/CSV/TSV/HTML tables and prose statements into bi-temporal 0-100 episode atoms.",
+    )
+    p_ie.add_argument("input_path", nargs="?", default=None, help="Optional path to raw episode file.")
+    p_ie.add_argument("--input", dest="input_file", default=None, help="Alternative flag for raw episode file path.")
+    p_ie.add_argument("--text", default=None, help="Inline raw episode text (alternative to file path).")
+    p_ie.add_argument("--episode-id", required=True, help="Unique episode identifier.")
+    p_ie.add_argument("--source-ref", required=True, help="Provenance source reference key or URI.")
+    p_ie.add_argument("--recorded-at", default=None, help="Optional bi-temporal recorded_at ISO-8601 UTC timestamp.")
+    p_ie.add_argument("--valid-from", default=None, help="Optional bi-temporal valid_from ISO-8601 UTC timestamp.")
+    p_ie.add_argument("--valid-to", default=None, help="Optional bi-temporal valid_to ISO-8601 UTC timestamp.")
+    p_ie.add_argument(
+        "--format",
+        dest="fmt",
+        default="auto",
+        choices=("auto", "markdown", "csv", "tsv", "html", "prose"),
+        help="Structured table extraction format (default: auto).",
+    )
+    p_ie.add_argument("--out", default=None, help="Optional output JSON path for immutable episode receipt.")
+    p_ie.add_argument("--episode-grid", default=None, help="Optional episode_ingest_grid.json path.")
 
     return parser
 
@@ -744,6 +767,34 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             _emit_json(result, indent=indent)
             return 0 if result["ok"] else 1
+
+        if args.command == "ingest-episode":
+            file_arg = args.input_file if args.input_file is not None else args.input_path
+            if args.text is not None and file_arg is not None:
+                raise ValueError("Specify either an episode file path or --text, not both")
+            if args.text is not None:
+                raw_text = str(args.text)
+            elif file_arg is not None:
+                raw_text = Path(file_arg).read_text(encoding="utf-8")
+            else:
+                raise ValueError("Provide an episode file path or --text")
+            ep_grid = load_episode_ingest_grid(Path(args.episode_grid)) if args.episode_grid else None
+            receipt = ingest_bitemporal_episode(
+                raw_text,
+                episode_id=str(args.episode_id),
+                source_ref=str(args.source_ref),
+                recorded_at=args.recorded_at,
+                valid_from=args.valid_from,
+                valid_to=args.valid_to,
+                fmt=str(args.fmt),
+                grid=ep_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
 
         parser.error(f"Unknown command: {args.command}")
         return 1
