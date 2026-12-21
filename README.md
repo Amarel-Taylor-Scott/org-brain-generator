@@ -107,6 +107,7 @@ org-brain-generator export-edge-bundle --workspace-dir ./out-edge --out ./worksp
 org-brain-generator export-vault --records-json ./signals.json --out-dir ./obsidian_vault --title "Ops Analog Vault"
 org-brain-generator import-vault ./obsidian_vault
 org-brain-generator ingest-episode ./episode_notes.md --episode-id ep_q4_review --source-ref urn:doc:q4_review --valid-from 2026-10-01T00:00:00Z
+org-brain-generator extract-entities ./episode_notes.md --doc-id doc_q4_review --source-ref urn:doc:q4_review --out ./entity_graph.json
 org-brain-generator serve-mcp
 ```
 
@@ -117,6 +118,10 @@ org-brain-generator serve-mcp
 ## Bi-Temporal Episode Provenance and Structured Table Ingest
 
 `episode_ingest.py` and `config/episode_ingest_grid.json` deterministically extract Markdown pipe tables, CSV/TSV blocks, HTML `<table><tr><th>/<td>` blocks (with provenance spans and column alias mapping), and prose statements into bi-temporal `0-100` episode atoms (`valid_from`, `valid_to`, `recorded_at`, `confidence_0_100`, `signal_strength_0_100`, `freshness_0_100`, `structured_fields`, `atom_sha256`) guarded by `SecretFirewallGate` and sealed with an immutable `episode_sha256` receipt (`universal.bitemporal_episode_receipt.v1`).
+
+## Analog Entity, Threshold, and Cross-Span Contention Graph Extractor
+
+`entity_extractor.py` and `config/entity_extraction_grid.json` extract typed `0-100` analog entities (`metric_threshold`, `currency_amount`, `duration_sla`, `iso_date`, `actor_role`, `system_component`, `reference_link`), build typed subject-metric and reference edges (`governs_threshold`, `references_target`, `contradicts_threshold`), score cross-span numeric and temporal contentions (`contention_0_100`), enforce fail-closed cloud-only HTTPS endpoint guards blocking local loopback inference daemons, and seal RFC 8785 JCS `extraction_sha256` receipts (`universal.analog_entity_graph_receipt.v1`).
 
 ## Verification
 

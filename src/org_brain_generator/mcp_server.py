@@ -18,6 +18,7 @@ from .analog_tagging import (
 )
 from .blueprint import list_presets
 from .edge_exporter import load_edge_exporter_grid, recommend_tier_fit
+from .entity_extractor import extract_analog_entities_and_edges
 from .episode_ingest import ingest_bitemporal_episode
 from .grid_runtime import NodeGrid, load_grid
 from .situation_matrix import prioritize_for_business
@@ -242,6 +243,27 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["raw_text", "episode_id", "source_ref"],
             },
         },
+        {
+            "name": "extract_analog_entities",
+            "description": "Extract typed analog 0-100 entities, governing/reference edges, and cross-span threshold contentions with fail-closed cloud-only endpoint validation and RFC 8785 SHA-256 receipt.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "raw_text": {"type": "string"},
+                    "doc_id": {"type": "string"},
+                    "source_ref": {"type": "string"},
+                    "provider_mode": {
+                        "type": "string",
+                        "description": "Optional provider regime (deterministic_stdlib, edge_workers_ai_https, frontier_https_json).",
+                    },
+                    "endpoint_url": {
+                        "type": "string",
+                        "description": "Optional remote HTTPS endpoint URL when using a cloud provider regime.",
+                    },
+                },
+                "required": ["raw_text"],
+            },
+        },
     ]
 
 
@@ -429,6 +451,23 @@ def handle_mcp_message(
                     valid_from=str(args["valid_from"]) if args.get("valid_from") is not None else None,
                     valid_to=str(args["valid_to"]) if args.get("valid_to") is not None else None,
                     fmt=str(args.get("fmt") or "auto"),
+                )
+            elif tool_name == "extract_analog_entities":
+                if "raw_text" not in args or not isinstance(args.get("raw_text"), str):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "raw_text string is required",
+                        },
+                    }
+                payload = extract_analog_entities_and_edges(
+                    str(args["raw_text"]),
+                    doc_id=str(args.get("doc_id") or "doc-1"),
+                    source_ref=str(args.get("source_ref") or "inline"),
+                    provider_mode=str(args.get("provider_mode") or "deterministic_stdlib"),
+                    endpoint_url=str(args["endpoint_url"]) if args.get("endpoint_url") is not None else None,
                 )
             else:
                 return {

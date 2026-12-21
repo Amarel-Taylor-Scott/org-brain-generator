@@ -69,6 +69,7 @@ from .canonical_bridge import (
     search_canonical_orgs,
 )
 from .edge_exporter import export_edge_bundle
+from .entity_extractor import extract_analog_entities_and_edges, load_entity_extraction_grid
 from .episode_ingest import ingest_bitemporal_episode, load_episode_ingest_grid
 from .obsidian_vault import export_obsidian_vault, import_obsidian_vault
 
@@ -312,6 +313,28 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_ie.add_argument("--out", default=None, help="Optional output JSON path for immutable episode receipt.")
     p_ie.add_argument("--episode-grid", default=None, help="Optional episode_ingest_grid.json path.")
+
+    p_ee = sub.add_parser(
+        "extract-entities",
+        help="Extract typed 0-100 analog entities, governing/reference edges, and cross-span threshold contentions.",
+    )
+    p_ee.add_argument("input_path", nargs="?", default=None, help="Optional path to raw document file.")
+    p_ee.add_argument("--input", dest="input_file", default=None, help="Alternative flag for raw document file path.")
+    p_ee.add_argument("--text", default=None, help="Inline raw document text (alternative to file path).")
+    p_ee.add_argument("--doc-id", default="doc-1", help="Document identifier (default: doc-1).")
+    p_ee.add_argument("--source-ref", default="inline", help="Provenance source reference key or URI (default: inline).")
+    p_ee.add_argument(
+        "--provider-mode",
+        default="deterministic_stdlib",
+        help="Extraction provider regime (default: deterministic_stdlib).",
+    )
+    p_ee.add_argument(
+        "--endpoint-url",
+        default=None,
+        help="Optional HTTPS cloud endpoint URL when using a cloud provider regime.",
+    )
+    p_ee.add_argument("--out", default=None, help="Optional output JSON path for entity graph receipt.")
+    p_ee.add_argument("--extraction-grid", default=None, help="Optional entity_extraction_grid.json path.")
 
     return parser
 
@@ -788,6 +811,32 @@ def main(argv: Sequence[str] | None = None) -> int:
                 valid_to=args.valid_to,
                 fmt=str(args.fmt),
                 grid=ep_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "extract-entities":
+            file_arg = args.input_file if args.input_file is not None else args.input_path
+            if args.text is not None and file_arg is not None:
+                raise ValueError("Specify either a document file path or --text, not both")
+            if args.text is not None:
+                raw_text = str(args.text)
+            elif file_arg is not None:
+                raw_text = Path(file_arg).read_text(encoding="utf-8")
+            else:
+                raise ValueError("Provide a document file path or --text")
+            ex_grid = load_entity_extraction_grid(Path(args.extraction_grid)) if args.extraction_grid else None
+            receipt = extract_analog_entities_and_edges(
+                raw_text,
+                doc_id=str(args.doc_id),
+                source_ref=str(args.source_ref),
+                provider_mode=str(args.provider_mode),
+                endpoint_url=args.endpoint_url,
+                grid=ex_grid,
             )
             if args.out:
                 out_path = Path(args.out)

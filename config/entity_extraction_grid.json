@@ -1,0 +1,313 @@
+{
+  "schema_id": "universal.entity_extraction_grid.v1",
+  "version": "1.0.0",
+  "receipt_schema_id": "universal.analog_entity_graph_receipt.v1",
+  "provider_policy": {
+    "default_provider_mode": "deterministic_stdlib",
+    "allowed_provider_modes": [
+      "deterministic_stdlib",
+      "edge_workers_ai_https",
+      "frontier_https_json"
+    ],
+    "provider_mode_aliases_hex": [
+      {
+        "alias_hex": "636c6f7564666c6172655f776f726b6572735f61695f6874747073",
+        "canonical_mode": "edge_workers_ai_https"
+      }
+    ],
+    "offline_modes": [
+      "deterministic_stdlib"
+    ],
+    "required_cloud_scheme": "https",
+    "blocked_hosts": [
+      "localhost",
+      "127.0.0.1",
+      "0.0.0.0",
+      "::1"
+    ],
+    "blocked_host_prefixes": [
+      "127.",
+      "0.0.0."
+    ],
+    "blocked_host_suffixes": [
+      ".localhost",
+      ".local"
+    ],
+    "blocked_ports": [
+      11434
+    ],
+    "blocked_url_tokens_hex": [
+      "6f6c6c616d61"
+    ]
+  },
+  "limits": {
+    "json_indent": 2,
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "round_digits": 2,
+    "value_round_digits": 4,
+    "max_entities_per_doc": 2000,
+    "max_edges_per_doc": 4000,
+    "max_id_slug_chars": 64,
+    "hash_prefix_chars": 16,
+    "subject_lookback_chars": 96,
+    "cooccurrence_window_chars": 220,
+    "min_subject_token_chars": 3,
+    "max_subject_fallback_tokens": 2,
+    "iso_date_prefix_chars": 10,
+    "numeric_tolerance": 0.000001,
+    "temporal_full_scale_days": 30.0
+  },
+  "weights": {
+    "entity_defaults": {
+      "reference_link": {
+        "confidence_0_100": 93.0,
+        "signal_strength_0_100": 84.0
+      },
+      "iso_date": {
+        "confidence_0_100": 95.0,
+        "signal_strength_0_100": 86.0
+      },
+      "currency_amount": {
+        "confidence_0_100": 92.0,
+        "signal_strength_0_100": 90.0
+      },
+      "duration_sla": {
+        "confidence_0_100": 91.0,
+        "signal_strength_0_100": 89.0
+      },
+      "metric_threshold": {
+        "confidence_0_100": 90.0,
+        "signal_strength_0_100": 88.0
+      },
+      "actor_role": {
+        "confidence_0_100": 85.0,
+        "signal_strength_0_100": 82.0
+      },
+      "system_component": {
+        "confidence_0_100": 87.0,
+        "signal_strength_0_100": 85.0
+      }
+    },
+    "explicit_operator_confidence_bonus": 3.0,
+    "edge_defaults": {
+      "governs_threshold": {
+        "confidence_0_100": 86.0,
+        "signal_strength_0_100": 85.0
+      },
+      "references_target": {
+        "confidence_0_100": 88.0,
+        "signal_strength_0_100": 83.0
+      },
+      "contradicts_threshold": {
+        "confidence_0_100": 91.0,
+        "signal_strength_0_100": 94.0
+      }
+    },
+    "contention_scoring": {
+      "base_numeric_contention_0_100": 45.0,
+      "numeric_divergence_scale_0_100": 55.0,
+      "base_temporal_contention_0_100": 50.0,
+      "temporal_divergence_scale_0_100": 50.0,
+      "operator_clash_bonus_0_100": 8.0
+    }
+  },
+  "unit_conversions": {
+    "duration_to_seconds": {
+      "ms": 0.001,
+      "millisecond": 0.001,
+      "milliseconds": 0.001,
+      "s": 1.0,
+      "sec": 1.0,
+      "secs": 1.0,
+      "second": 1.0,
+      "seconds": 1.0,
+      "m": 60.0,
+      "min": 60.0,
+      "mins": 60.0,
+      "minute": 60.0,
+      "minutes": 60.0,
+      "h": 3600.0,
+      "hr": 3600.0,
+      "hrs": 3600.0,
+      "hour": 3600.0,
+      "hours": 3600.0,
+      "d": 86400.0,
+      "day": 86400.0,
+      "days": 86400.0
+    },
+    "currency_symbols": {
+      "$": "USD",
+      "usd": "USD",
+      "eur": "EUR",
+      "gbp": "GBP",
+      "cad": "CAD",
+      "aud": "AUD",
+      "jpy": "JPY"
+    },
+    "magnitude_multipliers": {
+      "k": 1000.0,
+      "m": 1000000.0,
+      "b": 1000000000.0
+    },
+    "metric_unit_aliases": {
+      "%": "percent",
+      "pct": "percent",
+      "percent": "percent",
+      "bps": "bps",
+      "rps": "rps",
+      "qps": "qps",
+      "tps": "tps",
+      "ppm": "ppm",
+      "iops": "iops",
+      "gbps": "gbps",
+      "mbps": "mbps"
+    },
+    "operator_aliases": {
+      "within": "<=",
+      "under": "<=",
+      "below": "<",
+      "max": "<=",
+      "at most": "<=",
+      "over": ">=",
+      "above": ">",
+      "min": ">=",
+      "at least": ">="
+    }
+  },
+  "subject_resolution": {
+    "default_subject_key": "global_scope",
+    "doc_fallback_slug": "doc",
+    "range_join_tokens": [
+      "to",
+      "-",
+      "..",
+      "through",
+      "until",
+      "and"
+    ],
+    "range_prefix_tokens": [
+      "between",
+      "from",
+      "range"
+    ],
+    "stopwords": [
+      "the",
+      "and",
+      "for",
+      "with",
+      "that",
+      "this",
+      "from",
+      "into",
+      "must",
+      "shall",
+      "should",
+      "will",
+      "can",
+      "may",
+      "are",
+      "was",
+      "were",
+      "has",
+      "have",
+      "had",
+      "not",
+      "but",
+      "per",
+      "via",
+      "all",
+      "any",
+      "each",
+      "within",
+      "under",
+      "over",
+      "above",
+      "below",
+      "max",
+      "min",
+      "least",
+      "most",
+      "allows",
+      "requires",
+      "sets",
+      "lists",
+      "says",
+      "states",
+      "notes",
+      "updated",
+      "memo",
+      "note",
+      "section",
+      "episode",
+      "span",
+      "effective",
+      "starting",
+      "ending",
+      "than",
+      "less",
+      "more",
+      "greater",
+      "equal"
+    ]
+  },
+  "entity_patterns": [
+    {
+      "entity_type": "reference_link",
+      "case_insensitive": false,
+      "patterns": [
+        "\\[\\[(?P<target>[^\\]|]+)(?:\\|[^\\]]+)?\\]\\]",
+        "\\[(?P<label>[^\\]]+)\\]\\((?P<target>[^)\\s]+)\\)",
+        "\\b(?P<target>(?:urn:[a-zA-Z0-9_.:-]+|(?:doc|ref|vault|artifact|record)://[a-zA-Z0-9_./-]+))",
+        "\\b(?P<target>(?:RFC|ADR|SOP|SLA|INC|OPS|SEC)-\\d{1,6})\\b"
+      ]
+    },
+    {
+      "entity_type": "iso_date",
+      "case_insensitive": false,
+      "patterns": [
+        "\\b(?P<iso>\\d{4}-\\d{2}-\\d{2}(?:T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})?)?)\\b"
+      ]
+    },
+    {
+      "entity_type": "currency_amount",
+      "case_insensitive": true,
+      "patterns": [
+        "(?:(?P<sym>\\$)|(?:\\b(?P<code>USD|EUR|GBP|CAD|AUD|JPY)\\s+))(?P<num>\\d+(?:,\\d{3})*(?:\\.\\d+)?)(?P<mag>[kKmMbB])?(?![a-zA-Z0-9_])",
+        "\\b(?P<num>\\d+(?:,\\d{3})*(?:\\.\\d+)?)(?P<mag>[kKmMbB])?\\s+(?P<code>USD|EUR|GBP|CAD|AUD|JPY)\\b"
+      ]
+    },
+    {
+      "entity_type": "duration_sla",
+      "case_insensitive": true,
+      "patterns": [
+        "(?:(?P<op><=|>=|<|>|\\b(?:within|under|max|min|at\\s+most|at\\s+least)\\b)\\s*)?\\b(?P<num>\\d+(?:\\.\\d+)?)\\s*(?P<unit>milliseconds?|ms|seconds?|secs?|s|minutes?|mins?|hours?|hrs?|days?)\\b"
+      ]
+    },
+    {
+      "entity_type": "metric_threshold",
+      "case_insensitive": true,
+      "patterns": [
+        "(?:(?P<op><=|>=|<|>|=|\\b(?:min|max|at\\s+least|at\\s+most|under|over|above|below)\\b)\\s*)?(?P<num>\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s*(?P<unit>%|(?:\\b(?:pct|percent|bps|rps|qps|tps|ppm|iops|gbps|mbps)\\b))",
+        "(?P<op><=|>=|<|>)\\s*(?P<num>\\d+(?:,\\d{3})*(?:\\.\\d+)?)(?:\\s*(?P<unit>[a-zA-Z][a-zA-Z0-9_]{0,15}))?"
+      ]
+    },
+    {
+      "entity_type": "actor_role",
+      "case_insensitive": true,
+      "patterns": [
+        "(?:\\brole:(?P<target>[a-zA-Z][a-zA-Z0-9_-]{1,47})\\b|(?<!\\w)@(?P<handle>[a-zA-Z][a-zA-Z0-9_-]{2,31})\\b)",
+        "\\b(?P<target>(?:(?:on[- ]call|incident|platform|security|release|site\\s+reliability|sre|operations|ops|data|system|service|workspace|account|compliance|audit|technical|principal|staff|chief|senior|lead|duty|escalation|network|storage|finance)\\s+)+(?:engineer|lead|manager|director|architect|admin|administrator|operator|commander|controller|steward|owner|reviewer|officer|analyst|coordinator)s?)\\b"
+      ]
+    },
+    {
+      "entity_type": "system_component",
+      "case_insensitive": true,
+      "patterns": [
+        "`(?P<target>[a-zA-Z][a-zA-Z0-9_.:/-]{1,63})`",
+        "\\b(?P<target>[a-zA-Z][a-zA-Z0-9]*(?:_[a-zA-Z0-9]+)+)\\b",
+        "\\b(?P<target>(?:(?:primary|secondary|standby|regional|edge|core|ingest|dispatch|auth|identity|billing|audit|replication|backup|webhook|query|index|stream|batch|queue|cache|storage|api|gateway|worker)\\s+)+(?:gateway|router|queue|cluster|database|db|worker|engine|cache|bus|ledger|service|vault|proxy|node|shard|relay|pipeline|broker|store))\\b"
+      ]
+    }
+  ]
+}

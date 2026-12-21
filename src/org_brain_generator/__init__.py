@@ -96,6 +96,11 @@ from .edge_exporter import (
     load_edge_exporter_grid,
     recommend_tier_fit,
 )
+from .entity_extractor import (
+    extract_analog_entities_and_edges,
+    load_entity_extraction_grid,
+    validate_extraction_endpoint,
+)
 from .episode_ingest import (
     extract_structured_tables,
     ingest_bitemporal_episode,
@@ -125,7 +130,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 __all__ = [
     "__version__",
@@ -184,6 +189,7 @@ __all__ = [
     "export_obsidian_vault",
     "export_sharded_drive_packs",
     "export_virtual_drive_tree",
+    "extract_analog_entities_and_edges",
     "extract_structured_tables",
     "generate_situation_catalog",
     "generate_workspace",
@@ -202,6 +208,7 @@ __all__ = [
     "load_config",
     "load_edge_exporter_grid",
     "load_embedding_router_grid",
+    "load_entity_extraction_grid",
     "load_episode_ingest_grid",
     "load_factory_grid",
     "load_families_catalog",
@@ -232,4 +239,5 @@ __all__ = [
     "synthesize_question_set",
     "tag_and_label_analog",
     "validate_blueprint",
+    "validate_extraction_endpoint",
 ]

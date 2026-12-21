@@ -1,16 +1,16 @@
 ---
 name: org-brain-generator
-description: Pure-stdlib generator for self-contained, tenant-isolated Org Brain workspaces across 6 composable axes and 7 presets, plus 0-100 analog epistemic scoring, 120.8B-context multi-probe question-set catalogs, bi-temporal structured table and episode ingestion, Obsidian vault sync, virtual-enterprise fleets, and hosted_edge_vault bundle export.
+description: Pure-stdlib generator for self-contained, tenant-isolated Org Brain workspaces across 6 composable axes and 7 presets, plus 0-100 analog epistemic scoring, 120.8B-context multi-probe question-set catalogs, bi-temporal episode ingestion, analog entity contention graph extraction, Obsidian vault sync, virtual fleets, and hosted_edge_vault bundle export.
 ---
 
 # org-brain-generator
 
-Use this skill when generating a standalone Org Brain workspace from a declarative JSON blueprint (`universal.org_brain_blueprint.v1`) or one of 7 built-in presets, scoring non-binary `0-100` analog contentions and calibration, synthesizing or searching `200,000+` multi-probe question sets across `120.8B` organizational contexts, ingesting Markdown/CSV/TSV/HTML tables and prose episodes into bi-temporal `0-100` provenance atoms, building virtual-enterprise test fleets, onboarding a `canonical_org_id` into a runnable workspace and tailored interview pack, or exporting a `universal.edge_vault_upsert_bundle.v1` JSON payload for bulk upsert into a `hosted_edge_vault`.
+Use this skill when generating a standalone Org Brain workspace from a declarative JSON blueprint (`universal.org_brain_blueprint.v1`) or one of 7 built-in presets, scoring non-binary `0-100` analog contentions and calibration, synthesizing or searching `200,000+` multi-probe question sets across `120.8B` organizational contexts, ingesting Markdown/CSV/TSV/HTML tables and prose episodes into bi-temporal `0-100` provenance atoms, extracting typed `0-100` analog entities and cross-span threshold contention graphs, building virtual-enterprise test fleets, onboarding a `canonical_org_id` into a runnable workspace and tailored interview pack, or exporting a `universal.edge_vault_upsert_bundle.v1` JSON payload for bulk upsert into a `hosted_edge_vault`.
 
 ## Scope and Guarantees
 
 - Pure Python 3.10+ standard library only: zero third-party dependencies, zero local model daemon calls, zero loopback inference fallbacks, and zero network calls.
-- All tunable limits, chunk sizes, ports, TTLs, retry counts, namespace caps, vector dimensions, compatibility matrices, adapter env-var slot maps, presets, analog epistemic thresholds, episode ingestion weights, and SHA-256 banned-token digests live in declarative `config/*.json` grids (`ORG_BRAIN_GEN_GRID_PATH` override supported).
+- All tunable limits, chunk sizes, ports, TTLs, retry counts, namespace caps, vector dimensions, compatibility matrices, adapter env-var slot maps, presets, analog epistemic thresholds, episode ingestion weights, entity extraction patterns, and SHA-256 banned-token digests live in declarative `config/*.json` grids (`ORG_BRAIN_GEN_GRID_PATH` override supported).
 - Supported blueprint grid regimes: `default`, `strict_enterprise`, and `minimal_local`. Supported analog epistemic regimes: `default`, `strict_audit`, `fast_triage`, and `exploratory`.
 - `GridLedger` enforces step-by-step lifecycle progression: `represented -> applicable -> proposed -> dispatched -> evaluated -> verified -> promoted`.
 - Both `embedding_slot.local_inference_fallback` and `inference.local_inference_fallback` must be `false`, and `inference.fallback_on_missing_token` must be `deterministic_zero_llm`.
@@ -26,7 +26,7 @@ Use this skill when generating a standalone Org Brain workspace from a declarati
 - `handshake_and_auth`: `none_loopback`, `scoped_api_key_slots`, `tenant_handshake_v1`.
 - Presets: `solo_local_sqlite`, `edge_serverless_stack`, `self_hosted_sovereign`, `multi_tenant_agency_fleet`, `research_verification_brain`, `hybrid_local_plus_edge_sync`, `zero_llm_airgapped_catalog`.
 
-## Complete 38-Subcommand CLI Reference
+## Complete 39-Subcommand CLI Reference
 
 ### 1. Workspace Blueprint and Adversarial Smoke Commands (`6`)
 ```bash
@@ -71,7 +71,7 @@ org-brain-generator qset-readiness --db /tmp/question_sets_200k.sqlite --org-id 
 org-brain-generator qset-explorer --db /tmp/question_sets_200k.sqlite --out-html /tmp/QUESTION_SET_EXPLORER.html
 ```
 
-### 5. Virtual Enterprise Fleet, Canonical Onboarding, Bi-Temporal Episode Ingest, Obsidian Vault Sync, Edge Bundle Export, and MCP Commands (`11`)
+### 5. Virtual Fleet, Canonical Onboarding, Episode Ingest, Entity Extraction, Obsidian Vault, Edge Export, and MCP Commands (`12`)
 ```bash
 org-brain-generator org-fleet-build --db /tmp/virtual_org_fleet.sqlite --count 1000
 org-brain-generator org-fleet-export-tree --db /tmp/virtual_org_fleet.sqlite --org-id org_0 --out-dir /tmp/org_tree
@@ -83,6 +83,7 @@ org-brain-generator export-edge-bundle --org-db /tmp/org_testbed.sqlite --qset-d
 org-brain-generator export-vault --records-json /tmp/records.json --out-dir /tmp/obsidian_vault
 org-brain-generator import-vault /tmp/obsidian_vault
 org-brain-generator ingest-episode /tmp/episode_notes.md --episode-id ep_q4_review --source-ref urn:doc:q4_review --valid-from 2026-10-01T00:00:00Z
+org-brain-generator extract-entities /tmp/episode_notes.md --doc-id doc_q4_review --source-ref urn:doc:q4_review --out /tmp/entity_graph.json
 org-brain-generator serve-mcp --transport stdio
 org-brain-generator serve-mcp --transport http --host 127.0.0.1 --port 8765
 ```
