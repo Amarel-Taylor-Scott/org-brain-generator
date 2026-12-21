@@ -1,0 +1,384 @@
+{
+  "schema_id": "universal.public_footprint_clone_grid.v1",
+  "clone_receipt_schema_id": "universal.public_clone_synthesis_receipt.v1",
+  "artifact_receipt_schema_id": "universal.artifact_classification_receipt.v1",
+  "transition_receipt_schema_id": "universal.explicit_transition_receipt.v1",
+  "trial_receipt_schema_id": "universal.clone_refinement_trial_receipt.v1",
+  "default_usable_confidence_0_100": 70.0,
+  "limits": {
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "round_digits": 2,
+    "max_html_scan_chars": 250000,
+    "max_snippet_chars": 400,
+    "max_questions_returned": 24,
+    "max_artifacts_per_trial": 200,
+    "min_token_chars": 3,
+    "json_ld_confidence_bonus": 14.0,
+    "registry_confidence_bonus": 28.0
+  },
+  "onboarding_paths": [
+    "adopt_existing_clone",
+    "start_from_template",
+    "crawl_public_footprint"
+  ],
+  "execution_topologies": [
+    "edge_agent_loop",
+    "managed_cloud_loop",
+    "hybrid_dual_loop"
+  ],
+  "ingestion_modes": [
+    "manual_full_upload",
+    "manual_metadata_stub",
+    "computer_use_sync",
+    "hybrid_ingestion"
+  ],
+  "explicit_transition_table": [
+    {
+      "transition_id": "tr_adopt_clone",
+      "from_stage": "uninitialized",
+      "trigger_event": "adopt_existing_clone",
+      "to_stage": "clone_adopted",
+      "min_readiness_0_100": 0.0,
+      "required_artifacts": ["entity_id"]
+    },
+    {
+      "transition_id": "tr_seed_template",
+      "from_stage": "uninitialized",
+      "trigger_event": "start_from_template",
+      "to_stage": "template_seeded",
+      "min_readiness_0_100": 0.0,
+      "required_artifacts": ["entity_id", "archetype_id"]
+    },
+    {
+      "transition_id": "tr_harvest_footprint",
+      "from_stage": "uninitialized",
+      "trigger_event": "crawl_public_footprint",
+      "to_stage": "footprint_harvested",
+      "min_readiness_0_100": 0.0,
+      "required_artifacts": ["entity_id", "public_source"]
+    },
+    {
+      "transition_id": "tr_clone_to_skeleton",
+      "from_stage": "clone_adopted",
+      "trigger_event": "synthesize_skeletal_graph",
+      "to_stage": "skeletal_graph_ready",
+      "min_readiness_0_100": 15.0,
+      "required_artifacts": ["skeletal_nodes", "skeletal_edges"]
+    },
+    {
+      "transition_id": "tr_template_to_skeleton",
+      "from_stage": "template_seeded",
+      "trigger_event": "synthesize_skeletal_graph",
+      "to_stage": "skeletal_graph_ready",
+      "min_readiness_0_100": 10.0,
+      "required_artifacts": ["skeletal_nodes", "skeletal_edges"]
+    },
+    {
+      "transition_id": "tr_footprint_to_skeleton",
+      "from_stage": "footprint_harvested",
+      "trigger_event": "synthesize_skeletal_graph",
+      "to_stage": "skeletal_graph_ready",
+      "min_readiness_0_100": 15.0,
+      "required_artifacts": ["skeletal_nodes", "skeletal_edges"]
+    },
+    {
+      "transition_id": "tr_dispatch_interrogatories",
+      "from_stage": "skeletal_graph_ready",
+      "trigger_event": "dispatch_interrogatories",
+      "to_stage": "interrogatories_dispatched",
+      "min_readiness_0_100": 15.0,
+      "required_artifacts": ["explicit_questions", "implicit_questions"]
+    },
+    {
+      "transition_id": "tr_ingest_classify",
+      "from_stage": "interrogatories_dispatched",
+      "trigger_event": "ingest_files_or_metadata",
+      "to_stage": "background_classification_active",
+      "min_readiness_0_100": 25.0,
+      "required_artifacts": ["classified_artifacts"]
+    },
+    {
+      "transition_id": "tr_calibrate_brain",
+      "from_stage": "background_classification_active",
+      "trigger_event": "calibrate_analog_brain",
+      "to_stage": "analog_brain_calibrated",
+      "min_readiness_0_100": 70.0,
+      "required_artifacts": ["classified_artifacts", "pillar_scores"]
+    }
+  ],
+  "technology_signatures": [
+    {
+      "id": "wordpress_cms",
+      "category": "cms_platform",
+      "base_confidence_0_100": 52.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 96.0,
+      "html_patterns": ["wp-content/", "wp-includes/", "wp-json", "name=[\"']generator[\"'][^>]*wordpress"],
+      "header_patterns": ["x-powered-by:.*wp", "link:.*wp-json"]
+    },
+    {
+      "id": "php_runtime",
+      "category": "server_runtime",
+      "base_confidence_0_100": 48.0,
+      "per_hit_bonus_0_100": 20.0,
+      "max_confidence_0_100": 95.0,
+      "html_patterns": ["\\.php(?:\\?|\"|'|$)", "phpsessid"],
+      "header_patterns": ["x-powered-by:.*php", "set-cookie:.*phpsessid"]
+    },
+    {
+      "id": "hosted_commerce_storefront",
+      "category": "commerce_platform",
+      "base_confidence_0_100": 56.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 96.0,
+      "html_patterns": ["cart\\.js", "data-storefront", "checkout-session"],
+      "header_patterns": ["x-shopid:", "x-storefront-stage:"]
+    },
+    {
+      "id": "wix_site_builder",
+      "category": "cms_platform",
+      "base_confidence_0_100": 56.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 95.0,
+      "html_patterns": ["wixstatic\\.com", "wix\\.com", "x-wix-"],
+      "header_patterns": ["x-wix-request-id:"]
+    },
+    {
+      "id": "squarespace_cms",
+      "category": "cms_platform",
+      "base_confidence_0_100": 56.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 95.0,
+      "html_patterns": ["static1\\.squarespace\\.com", "squarespace-cdn\\.com", "sqs-block"],
+      "header_patterns": ["server:.*squarespace"]
+    },
+    {
+      "id": "webflow_site",
+      "category": "cms_platform",
+      "base_confidence_0_100": 56.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 95.0,
+      "html_patterns": ["data-wf-site", "webflow\\.com", "w-nav"],
+      "header_patterns": []
+    },
+    {
+      "id": "nextjs_react_app",
+      "category": "frontend_framework",
+      "base_confidence_0_100": 54.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 95.0,
+      "html_patterns": ["__next_data__", "/_next/static/", "data-reactroot"],
+      "header_patterns": ["x-powered-by:.*next\\.js"]
+    },
+    {
+      "id": "edge_cdn_proxy",
+      "category": "edge_network",
+      "base_confidence_0_100": 58.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 97.0,
+      "html_patterns": ["cf-beacon", "data-edge-cdn"],
+      "header_patterns": ["cf-ray:", "x-edge-cache:", "x-cache:.*hit"]
+    },
+    {
+      "id": "apache_or_nginx_server",
+      "category": "web_server",
+      "base_confidence_0_100": 54.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 92.0,
+      "html_patterns": [],
+      "header_patterns": ["server:.*nginx", "server:.*apache"]
+    },
+    {
+      "id": "json_ld_structured_org",
+      "category": "structured_metadata",
+      "base_confidence_0_100": 62.0,
+      "per_hit_bonus_0_100": 16.0,
+      "max_confidence_0_100": 96.0,
+      "html_patterns": ["application/ld\\+json", "schema\\.org"],
+      "header_patterns": []
+    },
+    {
+      "id": "web_contact_form",
+      "category": "lead_capture",
+      "base_confidence_0_100": 50.0,
+      "per_hit_bonus_0_100": 16.0,
+      "max_confidence_0_100": 92.0,
+      "html_patterns": ["<form\\b", "wpcf7", "gravityforms", "type=[\"']email[\"']", "request[\\s_-]+quote"],
+      "header_patterns": []
+    },
+    {
+      "id": "scheduling_and_dispatch_embed",
+      "category": "operations_widget",
+      "base_confidence_0_100": 54.0,
+      "per_hit_bonus_0_100": 18.0,
+      "max_confidence_0_100": 94.0,
+      "html_patterns": ["calendly\\.com", "acuityscheduling", "getjobber\\.com", "housecallpro", "servicetitan", "schedule-online"],
+      "header_patterns": []
+    },
+    {
+      "id": "analytics_telemetry_tag",
+      "category": "analytics",
+      "base_confidence_0_100": 52.0,
+      "per_hit_bonus_0_100": 16.0,
+      "max_confidence_0_100": 92.0,
+      "html_patterns": ["googletagmanager\\.com", "gtag\\(", "plausible\\.io", "posthog"],
+      "header_patterns": []
+    },
+    {
+      "id": "static_html_site",
+      "category": "baseline_web",
+      "base_confidence_0_100": 46.0,
+      "per_hit_bonus_0_100": 14.0,
+      "max_confidence_0_100": 78.0,
+      "html_patterns": ["<!doctype html", "<html\\b", "<meta\\b"],
+      "header_patterns": ["content-type:.*text/html"]
+    }
+  ],
+  "operational_pillars": [
+    {
+      "pillar_id": "entity_formation_and_jurisdiction",
+      "label": "Entity Formation and Jurisdiction",
+      "weight": 0.14,
+      "unobserved_baseline_0_100": 14.0,
+      "registry_observed_confidence_0_100": 82.0,
+      "explicit_question_template": "Where and how is {entity_name} legally formed (entity structure, governing state/jurisdiction, filing identifier, and DBA aliases)?",
+      "implicit_background_probe": "Scan uploaded records and metadata stubs for articles of organization, EIN/formation filings, annual reports, and state registration identifiers; score canonical_vs_draft 0-100."
+    },
+    {
+      "pillar_id": "financial_and_ledger_stack",
+      "label": "Accounting and Financial Ledger Stack",
+      "weight": 0.16,
+      "unobserved_baseline_0_100": 10.0,
+      "registry_observed_confidence_0_100": 12.0,
+      "explicit_question_template": "Which accounting and invoicing system does {entity_name} use (QuickBooks, Xero, Wave, spreadsheets, or custom ledger), and where are authoritative rate cards and invoices stored?",
+      "implicit_background_probe": "Classify spreadsheets, CSV exports, PDFs, and statements into financial_ledger_artifact (0-100) and detect draft vs reconciled period status."
+    },
+    {
+      "pillar_id": "licensing_and_public_permits",
+      "label": "Licensing, Permits and Compliance Filings",
+      "weight": 0.14,
+      "unobserved_baseline_0_100": 16.0,
+      "registry_observed_confidence_0_100": 74.0,
+      "explicit_question_template": "Which state, municipal, or operational licenses, liability coverage certificates, and recurring permit renewals govern {entity_name}'s active operating areas?",
+      "implicit_background_probe": "Match ingested certificates, inspection sheets, and municipal filings against active jurisdiction nodes and compute expiration freshness 0-100."
+    },
+    {
+      "pillar_id": "operations_and_dispatch_workflow",
+      "label": "Operations, Dispatch and Fulfillment Workflow",
+      "weight": 0.15,
+      "unobserved_baseline_0_100": 12.0,
+      "registry_observed_confidence_0_100": 18.0,
+      "explicit_question_template": "How does a new request move through {entity_name} from initial intake to scheduling, field or team execution, and final sign-off?",
+      "implicit_background_probe": "Infer workflow handoffs, dispatch schedules, work orders, and recurring checklists from files/folders and score edge strength 0-100 to role nodes."
+    },
+    {
+      "pillar_id": "public_web_and_lead_capture_stack",
+      "label": "Public Web Stack and Inbound Lead Routing",
+      "weight": 0.11,
+      "unobserved_baseline_0_100": 18.0,
+      "registry_observed_confidence_0_100": 32.0,
+      "explicit_question_template": "We observed {detected_stack_summary} on {entity_name}'s public web footprint. Where do inbound website form leads and calls route, and who owns web updates?",
+      "implicit_background_probe": "Cross-check web stack nodes, form endpoints, and public service copy against internal pricing and intake documents to flag stale copy contention 0-100."
+    },
+    {
+      "pillar_id": "pricing_and_agreement_templates",
+      "label": "Pricing, Estimates and Standard Terms",
+      "weight": 0.12,
+      "unobserved_baseline_0_100": 11.0,
+      "registry_observed_confidence_0_100": 12.0,
+      "explicit_question_template": "Which estimate templates, dispatch/service fees, change-order terms, and discount thresholds are currently active for {entity_name}?",
+      "implicit_background_probe": "Extract numeric fee tables, service-level durations, and quote templates; compute cross-document contention 0-100 between older drafts and active rate sheets."
+    },
+    {
+      "pillar_id": "supplier_and_asset_network",
+      "label": "Suppliers, Equipment and Asset Dependencies",
+      "weight": 0.09,
+      "unobserved_baseline_0_100": 12.0,
+      "registry_observed_confidence_0_100": 15.0,
+      "explicit_question_template": "Who are {entity_name}'s primary material suppliers, equipment vendors, or logistics partners, and which assets require maintenance logs?",
+      "implicit_background_probe": "Link purchase orders, bills of lading, maintenance logs, and vendor catalogs into supplier_and_procurement_artifact edges with 0-100 strength."
+    },
+    {
+      "pillar_id": "team_roles_and_handoff_topology",
+      "label": "Team Roles, Approvals and Agent Permissions",
+      "weight": 0.09,
+      "unobserved_baseline_0_100": 13.0,
+      "registry_observed_confidence_0_100": 16.0,
+      "explicit_question_template": "Who holds final decision authority across operations, finance, and customer escalations at {entity_name}, and which actions may autonomous agents draft vs escalate?",
+      "implicit_background_probe": "Map author signatures, folder ownership, and escalation logs to role nodes while scoring permission boundaries 0-100."
+    }
+  ],
+  "artifact_classification": {
+    "base_class_score_0_100": 18.0,
+    "per_keyword_bonus_0_100": 19.0,
+    "extension_bonus_0_100": 12.0,
+    "metadata_only_confidence_factor": 0.86,
+    "full_content_confidence_factor": 1.0,
+    "base_canonical_score_0_100": 56.0,
+    "canonical_cue_bonus_0_100": 16.0,
+    "draft_cue_penalty_0_100": 24.0,
+    "edge_base_strength_0_100": 32.0,
+    "edge_class_weight": 0.62,
+    "canonical_cues": ["final", "signed", "executed", "canonical", "active", "filed", "certified", "official", "reconciled", "2026"],
+    "draft_cues": ["draft", "wip", "scratch", "old", "deprecated", "copy", "backup", "temp", "unsent", "notes"],
+    "classes": [
+      {
+        "class_id": "financial_ledger_artifact",
+        "pillar_id": "financial_and_ledger_stack",
+        "keywords": ["quickbooks", "xero", "invoice", "ledger", "balance", "profit", "loss", "payroll", "tax", "receipt", "accounting", "bookkeeping", "statement", "qbo"],
+        "extensions": [".csv", ".xlsx", ".xls", ".qbo", ".ofx", ".pdf"]
+      },
+      {
+        "class_id": "formation_and_governance_artifact",
+        "pillar_id": "entity_formation_and_jurisdiction",
+        "keywords": ["incorporation", "articles", "operating_agreement", "bylaws", "ein", "registry", "llc", "corp", "annual_report", "charter", "formation", "secretary"],
+        "extensions": [".pdf", ".docx", ".doc", ".md", ".txt"]
+      },
+      {
+        "class_id": "permit_and_compliance_artifact",
+        "pillar_id": "licensing_and_public_permits",
+        "keywords": ["permit", "license", "inspection", "certificate", "coi", "coverage", "osha", "bond", "compliance", "municipal", "zoning", "renewal"],
+        "extensions": [".pdf", ".png", ".jpg", ".docx"]
+      },
+      {
+        "class_id": "operations_and_dispatch_artifact",
+        "pillar_id": "operations_and_dispatch_workflow",
+        "keywords": ["dispatch", "schedule", "route", "work_order", "workorder", "ticket", "checklist", "sop", "fleet", "manifest", "delivery", "crew", "shift"],
+        "extensions": [".csv", ".xlsx", ".md", ".txt", ".json", ".pdf"]
+      },
+      {
+        "class_id": "pricing_and_quote_artifact",
+        "pillar_id": "pricing_and_agreement_templates",
+        "keywords": ["quote", "estimate", "proposal", "rate_card", "pricing", "fee", "tariff", "contract", "bid", "sla", "terms", "change_order"],
+        "extensions": [".pdf", ".docx", ".xlsx", ".csv", ".md"]
+      },
+      {
+        "class_id": "supplier_and_procurement_artifact",
+        "pillar_id": "supplier_and_asset_network",
+        "keywords": ["vendor", "supplier", "purchase_order", "bol", "inventory", "parts", "material", "equipment", "maintenance", "freight", "wholesale"],
+        "extensions": [".pdf", ".csv", ".xlsx", ".txt"]
+      },
+      {
+        "class_id": "client_and_service_record_artifact",
+        "pillar_id": "team_roles_and_handoff_topology",
+        "keywords": ["customer", "client", "account", "warranty", "service_history", "escalation", "crm", "intake", "contact", "feedback"],
+        "extensions": [".csv", ".json", ".md", ".pdf", ".xlsx"]
+      },
+      {
+        "class_id": "web_and_public_presence_artifact",
+        "pillar_id": "public_web_and_lead_capture_stack",
+        "keywords": ["wordpress", "website", "landing", "html", "php", "seo", "domain", "dns", "form", "sitemap", "analytics", "google_business"],
+        "extensions": [".html", ".htm", ".php", ".json", ".xml", ".md"]
+      }
+    ]
+  },
+  "refinement_weights": {
+    "owner_answer_confidence_lift_0_100": 46.0,
+    "artifact_evidence_lift_factor": 0.48,
+    "web_stack_pillar_bonus_0_100": 42.0,
+    "answer_min_chars_for_full_lift": 18,
+    "short_answer_lift_factor": 0.65,
+    "redaction_penalty_0_100": 10.0
+  }
+}

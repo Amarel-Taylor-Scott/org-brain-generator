@@ -159,6 +159,15 @@ from .vault_sweeper import (
     load_vault_sweeper_grid,
     sweep_computer_use_vault,
 )
+from .public_footprint_clone import (
+    classify_org_artifact,
+    evaluate_explicit_transition,
+    fingerprint_public_footprint,
+    load_public_clone_grid,
+    resolve_public_clone_grid_path,
+    run_clone_refinement_trial,
+    synthesize_public_clone,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -167,7 +176,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 
 __all__ = [
     "__version__",
@@ -302,4 +311,11 @@ __all__ = [
     "evaluate_synthetic_qa_personas",
     "load_vault_sweeper_grid",
     "sweep_computer_use_vault",
+    "classify_org_artifact",
+    "evaluate_explicit_transition",
+    "fingerprint_public_footprint",
+    "load_public_clone_grid",
+    "resolve_public_clone_grid_path",
+    "run_clone_refinement_trial",
+    "synthesize_public_clone",
 ]

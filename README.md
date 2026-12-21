@@ -151,6 +151,10 @@ org-brain-generator serve-mcp
 
 `pre_action_copilot.py` and `config/pre_action_copilot_grid.json` (`evaluate-pre-action` CLI and `evaluate_pre_action` MCP tool) evaluate a proposed Computer-Use UI action and captured on-screen modal/DOM text against governing Org Brain context signals before an autonomous click executes. The gate computes continuous `0-100` `signal_alignment_0_100`, `contention_0_100` (quantitative `$USD`/duration/threshold clashes plus restrictive-vs-permissive polarity clashes), `screen_hygiene_0_100` (prompt-injection hazard and OS-14 secret redaction penalties), and `pre_action_confidence_0_100` relative to the `70%` (`70/100`) Default Usable Confidence floor, sealing canonical RFC 8785 JCS SHA-256 receipts (`universal.computer_use_pre_action_receipt.v1`).
 
+## Public-Footprint Digital Clone Synthesizer, Explicit Transition Table, and Analog Artifact Classifier (v0.13.0)
+
+`public_footprint_clone.py` and `config/public_footprint_clone_grid.json` (`synthesize-public-clone`, `classify-org-artifact`, `run-clone-trial` CLI commands and `synthesize_public_clone`, `classify_org_artifact`, `evaluate_explicit_transition` MCP tools) build a skeletal `0-100` analog Org Brain from public web footprints (HTML, HTTP headers, JSON-LD) and public registry records, route paired explicit discovery questions (ranked by Expected Information Gain) and implicit background classification questions across `edge_agent_loop`, `managed_cloud_loop`, or `hybrid_dual_loop`, classify both full files and metadata-only stubs across `8` universal artifact classes with continuous `canonical_vs_draft_0_100` scoring, and govern all onboarding transitions (`adopt_existing_clone`, `start_from_template`, `crawl_public_footprint`) via an explicit declarative transition table with RFC 8785 JCS SHA-256 receipts (zero implicit state machines).
+
 ## Verification
 
 ```bash

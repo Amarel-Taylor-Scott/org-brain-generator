@@ -101,6 +101,13 @@ from .vault_sweeper import (
     load_vault_sweeper_grid,
     sweep_computer_use_vault,
 )
+from .public_footprint_clone import (
+    classify_org_artifact,
+    evaluate_explicit_transition,
+    load_public_clone_grid,
+    run_clone_refinement_trial,
+    synthesize_public_clone,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -566,6 +573,38 @@ def _build_parser() -> argparse.ArgumentParser:
     p_epq.add_argument("--usable-confidence", type=float, default=None, help="Continuous 0-100 usable confidence floor (defaults to grid 70).")
     p_epq.add_argument("--out", default=None, help="Optional output JSON receipt path.")
     p_epq.add_argument("--sweeper-grid", default=None, help="Optional vault_sweeper_grid.json path.")
+
+    p_spc = sub.add_parser(
+        "synthesize-public-clone",
+        help="Synthesize a skeletal 0-100 analog Org Brain and explicit/implicit question sets from a public footprint JSON.",
+    )
+    p_spc.add_argument("entity_json", help="Path to entity footprint JSON (public_url, html_text, http_headers, registry_records).")
+    p_spc.add_argument("--onboarding-path", default="crawl_public_footprint", help="adopt_existing_clone | start_from_template | crawl_public_footprint.")
+    p_spc.add_argument("--execution-topology", default="hybrid_dual_loop", help="edge_agent_loop | managed_cloud_loop | hybrid_dual_loop.")
+    p_spc.add_argument("--usable-confidence", type=float, default=None, help="Continuous 0-100 usable confidence floor (defaults to grid 70).")
+    p_spc.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_spc.add_argument("--clone-grid", default=None, help="Optional public_footprint_clone_grid.json path.")
+
+    p_coa = sub.add_parser(
+        "classify-org-artifact",
+        help="Classify a full file or metadata-only stub across 8 universal artifact classes with 0-100 analog confidence.",
+    )
+    p_coa.add_argument("artifact_json", help="Path to artifact descriptor JSON (artifact_id, filename, folder_path, optional content_text).")
+    p_coa.add_argument("--ingestion-mode", default="manual_metadata_stub", help="manual_full_upload | manual_metadata_stub | computer_use_sync | hybrid_ingestion.")
+    p_coa.add_argument("--usable-confidence", type=float, default=None, help="Continuous 0-100 usable confidence floor (defaults to grid 70).")
+    p_coa.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_coa.add_argument("--clone-grid", default=None, help="Optional public_footprint_clone_grid.json path.")
+
+    p_rct = sub.add_parser(
+        "run-clone-trial",
+        help="Run a complete explicit-transition digital clone synthesis, interrogation, and classification trial.",
+    )
+    p_rct.add_argument("trial_json", help="Path to trial JSON containing entity, optional simulated_answers, and optional artifacts.")
+    p_rct.add_argument("--onboarding-path", default="crawl_public_footprint", help="adopt_existing_clone | start_from_template | crawl_public_footprint.")
+    p_rct.add_argument("--execution-topology", default="hybrid_dual_loop", help="edge_agent_loop | managed_cloud_loop | hybrid_dual_loop.")
+    p_rct.add_argument("--usable-confidence", type=float, default=None, help="Continuous 0-100 usable confidence floor (defaults to grid 70).")
+    p_rct.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_rct.add_argument("--clone-grid", default=None, help="Optional public_footprint_clone_grid.json path.")
 
     return parser
 
@@ -1289,6 +1328,58 @@ def main(argv: Sequence[str] | None = None) -> int:
                 qa_run_id=str(args.qa_run_id),
                 usable_confidence_0_100=args.usable_confidence,
                 grid=v_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "synthesize-public-clone":
+            c_grid = load_public_clone_grid(Path(args.clone_grid)) if args.clone_grid else None
+            entity_obj = json.loads(Path(args.entity_json).read_text(encoding="utf-8"))
+            receipt = synthesize_public_clone(
+                entity_obj,
+                onboarding_path=str(args.onboarding_path),
+                execution_topology=str(args.execution_topology),
+                usable_confidence_0_100=args.usable_confidence,
+                grid=c_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "classify-org-artifact":
+            c_grid = load_public_clone_grid(Path(args.clone_grid)) if args.clone_grid else None
+            art_obj = json.loads(Path(args.artifact_json).read_text(encoding="utf-8"))
+            receipt = classify_org_artifact(
+                art_obj,
+                ingestion_mode=str(args.ingestion_mode),
+                usable_confidence_0_100=args.usable_confidence,
+                grid=c_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "run-clone-trial":
+            c_grid = load_public_clone_grid(Path(args.clone_grid)) if args.clone_grid else None
+            trial_obj = json.loads(Path(args.trial_json).read_text(encoding="utf-8"))
+            receipt = run_clone_refinement_trial(
+                dict(trial_obj.get("entity") or trial_obj),
+                simulated_answers=trial_obj.get("simulated_answers"),
+                artifacts=trial_obj.get("artifacts"),
+                onboarding_path=str(args.onboarding_path),
+                execution_topology=str(args.execution_topology),
+                usable_confidence_0_100=args.usable_confidence,
+                grid=c_grid,
             )
             if args.out:
                 out_path = Path(args.out)

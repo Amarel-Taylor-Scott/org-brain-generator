@@ -32,6 +32,11 @@ from .computer_use_harness import (
 from .screen_harvester import harvest_screen_capture
 from .pre_action_copilot import evaluate_pre_action_confidence
 from .vault_sweeper import evaluate_synthetic_qa_personas, sweep_computer_use_vault
+from .public_footprint_clone import (
+    classify_org_artifact,
+    evaluate_explicit_transition,
+    synthesize_public_clone,
+)
 
 
 class SessionContextCache:
@@ -566,6 +571,69 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["target_surface", "persona_runs"],
             },
         },
+        {
+            "name": "synthesize_public_clone",
+            "description": "Synthesize a skeletal 0-100 analog Org Brain (Graph + Vector chunks + prioritized explicit discovery & implicit background classification question sets) from public web HTML/headers and public registry records with explicit transition receipts.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "entity": {
+                        "type": "object",
+                        "description": "Entity descriptor containing entity_id, entity_name, archetype_id, jurisdiction, public_url, html_text, http_headers, and registry_records.",
+                    },
+                    "onboarding_path": {
+                        "type": "string",
+                        "description": "adopt_existing_clone | start_from_template | crawl_public_footprint.",
+                    },
+                    "execution_topology": {
+                        "type": "string",
+                        "description": "edge_agent_loop | managed_cloud_loop | hybrid_dual_loop.",
+                    },
+                    "usable_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid 70).",
+                    },
+                },
+                "required": ["entity"],
+            },
+        },
+        {
+            "name": "classify_org_artifact",
+            "description": "Classify a full uploaded document or metadata-only stub across 8 universal artifact classes with continuous 0-100 confidence, canonical_vs_draft_0_100 maturity scoring, OS-14 redaction, and weighted graph edge proposals.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "artifact": {
+                        "type": "object",
+                        "description": "Artifact object with artifact_id, filename, folder_path, and optional content_text.",
+                    },
+                    "ingestion_mode": {
+                        "type": "string",
+                        "description": "manual_full_upload | manual_metadata_stub | computer_use_sync | hybrid_ingestion.",
+                    },
+                    "usable_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid 70).",
+                    },
+                },
+                "required": ["artifact"],
+            },
+        },
+        {
+            "name": "evaluate_explicit_transition",
+            "description": "Validate a lifecycle stage transition strictly against the declarative explicit_transition_table (zero implicit state machines) with RFC 8785 JCS transition receipts.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "current_stage": {"type": "string"},
+                    "trigger_event": {"type": "string"},
+                    "readiness_0_100": {"type": "number"},
+                    "provided_artifacts": {"type": "array", "items": {"type": "string"}},
+                    "execution_topology": {"type": "string"},
+                },
+                "required": ["current_stage", "trigger_event"],
+            },
+        },
     ]
 
 
@@ -974,6 +1042,60 @@ def handle_mcp_message(
                         if args.get("usable_confidence_0_100") is not None
                         else None
                     ),
+                )
+            elif tool_name == "synthesize_public_clone":
+                ent_arg = args.get("entity")
+                if not isinstance(ent_arg, Mapping):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {"code": err_bad_params, "message": "entity object is required"},
+                    }
+                payload = synthesize_public_clone(
+                    ent_arg,
+                    onboarding_path=str(args.get("onboarding_path") or "crawl_public_footprint"),
+                    execution_topology=str(args.get("execution_topology") or "hybrid_dual_loop"),
+                    usable_confidence_0_100=(
+                        float(args["usable_confidence_0_100"])
+                        if args.get("usable_confidence_0_100") is not None
+                        else None
+                    ),
+                )
+            elif tool_name == "classify_org_artifact":
+                art_arg = args.get("artifact")
+                if not isinstance(art_arg, Mapping):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {"code": err_bad_params, "message": "artifact object is required"},
+                    }
+                payload = classify_org_artifact(
+                    art_arg,
+                    ingestion_mode=str(args.get("ingestion_mode") or "manual_metadata_stub"),
+                    usable_confidence_0_100=(
+                        float(args["usable_confidence_0_100"])
+                        if args.get("usable_confidence_0_100") is not None
+                        else None
+                    ),
+                )
+            elif tool_name == "evaluate_explicit_transition":
+                cur_s = str(args.get("current_stage") or "").strip()
+                trig_e = str(args.get("trigger_event") or "").strip()
+                if not cur_s or not trig_e:
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "current_stage and trigger_event are required",
+                        },
+                    }
+                payload = evaluate_explicit_transition(
+                    cur_s,
+                    trig_e,
+                    readiness_0_100=float(args.get("readiness_0_100") or 0.0),
+                    provided_artifacts=list(args.get("provided_artifacts") or []),
+                    execution_topology=str(args.get("execution_topology") or "hybrid_dual_loop"),
                 )
             else:
                 return {
