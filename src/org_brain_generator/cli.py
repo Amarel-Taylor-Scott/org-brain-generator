@@ -96,6 +96,11 @@ from .pre_action_copilot import (
     evaluate_pre_action_confidence,
     load_pre_action_copilot_grid,
 )
+from .vault_sweeper import (
+    evaluate_synthetic_qa_personas,
+    load_vault_sweeper_grid,
+    sweep_computer_use_vault,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -538,6 +543,29 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_epa.add_argument("--out", default=None, help="Optional output JSON receipt path.")
     p_epa.add_argument("--copilot-grid", default=None, help="Optional pre_action_copilot_grid.json path.")
+
+    p_scv = sub.add_parser(
+        "sweep-computer-use-vault",
+        help="Sweep Computer-Use files, paginated UI table frames, and demonstrated routines into 0-100 analog Org Brain nodes.",
+    )
+    p_scv.add_argument("--manifest", required=True, help="Path to JSON sweep manifest containing files, table_frames, and watch_demonstrations.")
+    p_scv.add_argument("--sweep-id", default="sweep_01", help="Sweep identifier.")
+    p_scv.add_argument("--source-ref", default="urn:cli:vault_sweep", help="Provenance URN.")
+    p_scv.add_argument("--fencing-token", type=int, default=1, help="Monotonic positive lease fencing token.")
+    p_scv.add_argument("--usable-confidence", type=float, default=None, help="Continuous 0-100 usable confidence floor (defaults to grid 70).")
+    p_scv.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_scv.add_argument("--sweeper-grid", default=None, help="Optional vault_sweeper_grid.json path.")
+
+    p_epq = sub.add_parser(
+        "evaluate-persona-qa",
+        help="Evaluate multi-persona Computer-Use startup-to-finish QA runs on a 0-100 analog confidence scale.",
+    )
+    p_epq.add_argument("--target-surface", required=True, help="Target application surface or URN under test.")
+    p_epq.add_argument("--personas-json", required=True, help="Path to JSON array of persona execution summaries.")
+    p_epq.add_argument("--qa-run-id", default="qa_01", help="QA evaluation run identifier.")
+    p_epq.add_argument("--usable-confidence", type=float, default=None, help="Continuous 0-100 usable confidence floor (defaults to grid 70).")
+    p_epq.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_epq.add_argument("--sweeper-grid", default=None, help="Optional vault_sweeper_grid.json path.")
 
     return parser
 
@@ -1224,6 +1252,43 @@ def main(argv: Sequence[str] | None = None) -> int:
                 fencing_token=int(args.fencing_token),
                 usable_confidence_0_100=args.usable_confidence,
                 grid=c_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "sweep-computer-use-vault":
+            v_grid = load_vault_sweeper_grid(Path(args.sweeper_grid)) if args.sweeper_grid else None
+            manifest_obj = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+            receipt = sweep_computer_use_vault(
+                manifest_obj,
+                sweep_id=str(args.sweep_id),
+                source_ref=str(args.source_ref),
+                fencing_token=int(args.fencing_token),
+                usable_confidence_0_100=args.usable_confidence,
+                grid=v_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "evaluate-persona-qa":
+            v_grid = load_vault_sweeper_grid(Path(args.sweeper_grid)) if args.sweeper_grid else None
+            personas_obj = json.loads(Path(args.personas_json).read_text(encoding="utf-8"))
+            if not isinstance(personas_obj, list):
+                raise ValueError("personas-json must contain a JSON array")
+            receipt = evaluate_synthetic_qa_personas(
+                str(args.target_surface),
+                personas_obj,
+                qa_run_id=str(args.qa_run_id),
+                usable_confidence_0_100=args.usable_confidence,
+                grid=v_grid,
             )
             if args.out:
                 out_path = Path(args.out)

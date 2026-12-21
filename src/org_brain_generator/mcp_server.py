@@ -31,6 +31,7 @@ from .computer_use_harness import (
 )
 from .screen_harvester import harvest_screen_capture
 from .pre_action_copilot import evaluate_pre_action_confidence
+from .vault_sweeper import evaluate_synthetic_qa_personas, sweep_computer_use_vault
 
 
 class SessionContextCache:
@@ -508,6 +509,63 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["proposed_action"],
             },
         },
+        {
+            "name": "sweep_computer_use_vault",
+            "description": "Sweep multi-folder files, paginated UI table scroll frames, and demonstrated workflows from Computer-Use agents into 0-100 analog Org Brain nodes (70% default usable confidence floor) with OS-14 redaction, cross-silo record contention detection, and RFC 8785 JCS SHA-256 receipts.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "manifest": {
+                        "type": "object",
+                        "description": "Sweep manifest object with optional files, table_frames, and watch_demonstrations arrays.",
+                    },
+                    "sweep_id": {
+                        "type": "string",
+                        "description": "Optional sweep identifier (default sweep_01).",
+                    },
+                    "source_ref": {
+                        "type": "string",
+                        "description": "Optional provenance URN (default urn:mcp:vault_sweep).",
+                    },
+                    "fencing_token": {
+                        "type": "integer",
+                        "description": "Monotonic positive lease fencing token (default 1).",
+                    },
+                    "usable_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid 70).",
+                    },
+                },
+                "required": ["manifest"],
+            },
+        },
+        {
+            "name": "evaluate_persona_qa",
+            "description": "Evaluate multi-persona Computer-Use startup-to-finish QA runs on a continuous 0-100 analog confidence scale (70% default usable floor) with prioritized remediations and RFC 8785 JCS SHA-256 receipts.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "target_surface": {
+                        "type": "string",
+                        "description": "Target application surface or URN under test.",
+                    },
+                    "persona_runs": {
+                        "type": "array",
+                        "description": "Array of persona execution summary objects.",
+                        "items": {"type": "object"},
+                    },
+                    "qa_run_id": {
+                        "type": "string",
+                        "description": "Optional QA run identifier (default qa_01).",
+                    },
+                    "usable_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid 70).",
+                    },
+                },
+                "required": ["target_surface", "persona_runs"],
+            },
+        },
     ]
 
 
@@ -867,6 +925,50 @@ def handle_mcp_message(
                     source_ref=str(args.get("source_ref") or "urn:mcp:pre_action"),
                     window_title=str(args.get("window_title") or ""),
                     fencing_token=int(args["fencing_token"]) if args.get("fencing_token") is not None else 1,
+                    usable_confidence_0_100=(
+                        float(args["usable_confidence_0_100"])
+                        if args.get("usable_confidence_0_100") is not None
+                        else None
+                    ),
+                )
+            elif tool_name == "sweep_computer_use_vault":
+                m_arg = args.get("manifest")
+                if not isinstance(m_arg, Mapping):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "manifest object is required",
+                        },
+                    }
+                payload = sweep_computer_use_vault(
+                    m_arg,
+                    sweep_id=str(args.get("sweep_id") or "sweep_01"),
+                    source_ref=str(args.get("source_ref") or "urn:mcp:vault_sweep"),
+                    fencing_token=int(args["fencing_token"]) if args.get("fencing_token") is not None else 1,
+                    usable_confidence_0_100=(
+                        float(args["usable_confidence_0_100"])
+                        if args.get("usable_confidence_0_100") is not None
+                        else None
+                    ),
+                )
+            elif tool_name == "evaluate_persona_qa":
+                surf_arg = str(args.get("target_surface") or "").strip()
+                p_runs = args.get("persona_runs")
+                if not surf_arg or not isinstance(p_runs, list):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "target_surface (string) and persona_runs (array) are required",
+                        },
+                    }
+                payload = evaluate_synthetic_qa_personas(
+                    surf_arg,
+                    p_runs,
+                    qa_run_id=str(args.get("qa_run_id") or "qa_01"),
                     usable_confidence_0_100=(
                         float(args["usable_confidence_0_100"])
                         if args.get("usable_confidence_0_100") is not None

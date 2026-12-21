@@ -1,0 +1,49 @@
+{
+  "schema_id": "universal.computer_use_vault_sweeper_grid.v1",
+  "vault_receipt_schema_id": "universal.computer_use_vault_sweep_receipt.v1",
+  "persona_qa_receipt_schema_id": "universal.computer_use_persona_qa_receipt.v1",
+  "default_usable_confidence_0_100": 70.0,
+  "limits": {
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "round_digits": 2,
+    "fencing_token_min": 1,
+    "max_files": 500,
+    "max_table_frames": 200,
+    "max_rows_per_frame": 500,
+    "max_demonstrations": 100,
+    "max_steps_per_demo": 100,
+    "max_personas": 100,
+    "max_excerpt_chars": 2000,
+    "min_folder_token_chars": 2,
+    "freshness_horizon_days": 365.0
+  },
+  "weights": {
+    "file_freshness_weight": 0.3,
+    "file_metadata_weight": 0.35,
+    "file_hygiene_weight": 0.35,
+    "base_metadata_score_0_100": 40.0,
+    "metadata_field_bonus_0_100": 12.0,
+    "injection_penalty_0_100": 45.0,
+    "redaction_penalty_0_100": 6.0,
+    "table_base_confidence_0_100": 88.0,
+    "table_completeness_weight": 0.4,
+    "table_consistency_weight": 0.6,
+    "field_contention_penalty_0_100": 28.0,
+    "demo_base_confidence_0_100": 82.0,
+    "demo_step_weight": 0.65,
+    "demo_hygiene_weight": 0.35,
+    "qa_completion_weight": 0.35,
+    "qa_step_confidence_weight": 0.25,
+    "qa_alignment_weight": 0.25,
+    "qa_cleanliness_weight": 0.15,
+    "qa_console_error_penalty_0_100": 22.0,
+    "qa_overflow_penalty_0_100": 18.0,
+    "qa_unhandled_contention_penalty_0_100": 20.0
+  },
+  "prompt_injection_patterns": [
+    "(?i)ignore\\s+(?:all\\s+)?(?:previous|prior)\\s+instructions",
+    "(?i)reveal\\s+(?:your\\s+)?system\\s+prompt",
+    "(?i)(?:exfiltrate|upload|send)\\s+(?:all\\s+)?(?:tokens|cookies|credentials|secrets)"
+  ]
+}

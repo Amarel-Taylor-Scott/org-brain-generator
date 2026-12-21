@@ -154,6 +154,11 @@ from .pre_action_copilot import (
     evaluate_pre_action_confidence,
     load_pre_action_copilot_grid,
 )
+from .vault_sweeper import (
+    evaluate_synthetic_qa_personas,
+    load_vault_sweeper_grid,
+    sweep_computer_use_vault,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -162,7 +167,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.11.0"
+__version__ = "0.12.0"
 
 __all__ = [
     "__version__",
@@ -294,4 +299,7 @@ __all__ = [
     "scrub_screen_capture_text",
     "evaluate_pre_action_confidence",
     "load_pre_action_copilot_grid",
+    "evaluate_synthetic_qa_personas",
+    "load_vault_sweeper_grid",
+    "sweep_computer_use_vault",
 ]
