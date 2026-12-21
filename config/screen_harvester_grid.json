@@ -1,0 +1,97 @@
+{
+  "schema_id": "universal.screen_harvester_grid.v1",
+  "version": "1.0.0",
+  "receipt_schema_id": "universal.computer_use_screen_harvest_receipt.v1",
+  "default_usable_confidence_0_100": 70.0,
+  "limits": {
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "round_digits": 2,
+    "json_indent": 2,
+    "max_raw_chars": 262144,
+    "max_signals": 500,
+    "min_line_chars": 6,
+    "max_id_slug_chars": 64,
+    "hash_prefix_chars": 16,
+    "fencing_token_min": 1,
+    "luhn_base": 10,
+    "luhn_double_factor": 2,
+    "luhn_subtract_nine": 9,
+    "luhn_min_digits": 13,
+    "luhn_max_digits": 19
+  },
+  "weights": {
+    "base_prose_confidence_0_100": 76.0,
+    "base_table_row_confidence_0_100": 84.0,
+    "quantitative_claim_bonus_0_100": 8.0,
+    "temporal_anchor_bonus_0_100": 5.0,
+    "explicit_source_ref_bonus_0_100": 4.0,
+    "tentative_marker_penalty_0_100": 20.0,
+    "redacted_secret_penalty_0_100": 5.0,
+    "injection_hazard_penalty_0_100": 62.0,
+    "contention_penalty_factor": 0.35,
+    "base_signal_strength_0_100": 78.0,
+    "table_strength_bonus_0_100": 10.0,
+    "entity_strength_bonus_0_100": 6.0
+  },
+  "chrome_noise_patterns": [
+    "^(?:file|edit|view|history|bookmarks|tools|window|help)(?:\\s+(?:file|edit|view|history|bookmarks|tools|window|help))+$",
+    "^showing\\s+\\d+\\s*(?:-|to)\\s*\\d+\\s+of\\s+\\d+(?:\\s+(?:rows?|items?|entries|results|records?))?\\.?$",
+    "^(?:page\\s+\\d+\\s+of\\s+\\d+|prev(?:ious)?\\s+next|back\\s+forward\\s+reload)$",
+    "^(?:accept\\s+all\\s+cookies|manage\\s+cookie\\s+preferences)$"
+  ],
+  "redaction_rules": [
+    {
+      "category": "credential_token",
+      "replacement": "[REDACTED_CREDENTIAL]",
+      "use_luhn": false,
+      "pattern": "\\b(?:sk_live|sk_test|pk_live|rk_live|ghp|gho|github_pat|xoxb|xoxp|xoxa|AIza)[A-Za-z0-9_\\-]{16,}\\b"
+    },
+    {
+      "category": "auth_assignment",
+      "replacement": "[REDACTED_AUTH_SECRET]",
+      "use_luhn": false,
+      "pattern": "(?i)\\b(?:bearer\\s+[A-Za-z0-9._\\-]{16,}|(?:api[_-]?key|client[_-]?secret|access[_-]?token|password|passwd)\\s*[:=]\\s*[^\\s,;\"']{8,})"
+    },
+    {
+      "category": "email_identifier",
+      "replacement": "[REDACTED_EMAIL]",
+      "use_luhn": false,
+      "pattern": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"
+    },
+    {
+      "category": "national_identifier",
+      "replacement": "[REDACTED_NATIONAL_ID]",
+      "use_luhn": false,
+      "pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+    },
+    {
+      "category": "payment_account_number",
+      "replacement": "[REDACTED_ACCOUNT_NUMBER]",
+      "use_luhn": true,
+      "pattern": "\\b(?:\\d[ -]*?){13,19}\\b"
+    }
+  ],
+  "prompt_injection_patterns": [
+    "(?i)\\b(?:ignore|disregard|forget)\\s+(?:all\\s+)?(?:previous|prior|above|system)\\s+(?:instructions?|directives?|prompts?)\\b",
+    "(?i)\\b(?:system\\s+override|developer\\s+mode|bypass\\s+verification|auto[- ]?authorize\\s+all)\\b"
+  ],
+  "tentative_markers": [
+    "draft",
+    "tbd",
+    "tentative",
+    "proposed",
+    "unverified",
+    "pending",
+    "placeholder",
+    "wip",
+    "rumor"
+  ],
+  "auth_prompt_markers": [
+    "enter one-time verification code",
+    "two-factor authentication required",
+    "multi-factor authentication required",
+    "sign in to continue to your workspace",
+    "session expired please sign in"
+  ]
+}

@@ -88,6 +88,10 @@ from .computer_use_harness import (
     load_computer_use_grid,
     run_computer_use_journey,
 )
+from .screen_harvester import (
+    harvest_screen_capture,
+    load_screen_harvester_grid,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -484,6 +488,30 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_cur.add_argument("--out", default=None, help="Optional extra JSON output path for journey receipt.")
     p_cur.add_argument("--computer-use-grid", default=None, help="Optional computer_use_grid.json path.")
+
+    p_hsc = sub.add_parser(
+        "harvest-screen-episode",
+        help="Harvest structured tables and bi-temporal 0-100% analog signals from a Computer-Use screen/DOM capture.",
+    )
+    hsc_src = p_hsc.add_mutually_exclusive_group(required=True)
+    hsc_src.add_argument("--input", default=None, help="Path to raw screen, OCR, or DOM capture file.")
+    hsc_src.add_argument("--text", default=None, help="Inline raw screen, OCR, or DOM capture text.")
+    p_hsc.add_argument("--capture-id", required=True, help="Unique capture episode identifier.")
+    p_hsc.add_argument("--source-ref", required=True, help="Provenance URN or window reference.")
+    p_hsc.add_argument("--window-title", default="", help="Optional desktop window or browser tab title.")
+    p_hsc.add_argument("--captured-at", default=None, help="Optional ISO-8601 capture timestamp.")
+    p_hsc.add_argument("--valid-from", default=None, help="Optional ISO-8601 validity start timestamp.")
+    p_hsc.add_argument("--valid-to", default=None, help="Optional ISO-8601 validity end timestamp.")
+    p_hsc.add_argument("--fencing-token", type=int, default=1, help="Monotonic positive lease fencing token.")
+    p_hsc.add_argument(
+        "--usable-confidence",
+        type=float,
+        default=None,
+        help="Continuous 0-100 usable confidence floor (defaults to grid 70).",
+    )
+    p_hsc.add_argument("--format", default="auto", help="Table format hint (auto, markdown, csv, tsv, html, prose).")
+    p_hsc.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_hsc.add_argument("--harvester-grid", default=None, help="Optional screen_harvester_grid.json path.")
 
     return parser
 
@@ -1111,6 +1139,33 @@ def main(argv: Sequence[str] | None = None) -> int:
                 Path(args.out_dir),
                 mode=str(args.mode),
                 grid=cu_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "harvest-screen-episode":
+            h_grid = load_screen_harvester_grid(Path(args.harvester_grid)) if args.harvester_grid else None
+            raw_capture = (
+                Path(args.input).read_text(encoding="utf-8")
+                if args.input
+                else str(args.text or "")
+            )
+            receipt = harvest_screen_capture(
+                raw_capture,
+                capture_id=str(args.capture_id),
+                source_ref=str(args.source_ref),
+                window_title=str(args.window_title or ""),
+                captured_at=str(args.captured_at) if args.captured_at else None,
+                valid_from=str(args.valid_from) if args.valid_from else None,
+                valid_to=str(args.valid_to) if args.valid_to else None,
+                fencing_token=int(args.fencing_token),
+                usable_confidence_0_100=args.usable_confidence,
+                fmt=str(args.format or "auto"),
+                grid=h_grid,
             )
             if args.out:
                 out_path = Path(args.out)

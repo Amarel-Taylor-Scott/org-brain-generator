@@ -29,6 +29,7 @@ from .computer_use_harness import (
     compile_startup_to_finish_journey,
     run_computer_use_journey,
 )
+from .screen_harvester import harvest_screen_capture
 
 
 class SessionContextCache:
@@ -414,6 +415,56 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["output_dir"],
             },
         },
+        {
+            "name": "harvest_screen_episode",
+            "description": "Harvest structured tables and bi-temporal prose context signals from a Computer-Use screen, DOM, or clipboard capture with OS-14 secret redaction, fail-closed human-auth handoff, 70% default usable confidence calibration, and canonical RFC 8785 JCS SHA-256 receipt.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "raw_text": {
+                        "type": "string",
+                        "description": "Raw screen, OCR, DOM, or clipboard capture text.",
+                    },
+                    "capture_id": {
+                        "type": "string",
+                        "description": "Unique identifier for this screen capture episode.",
+                    },
+                    "source_ref": {
+                        "type": "string",
+                        "description": "Provenance URN or window/application reference.",
+                    },
+                    "window_title": {
+                        "type": "string",
+                        "description": "Optional desktop window or browser tab title.",
+                    },
+                    "captured_at": {
+                        "type": "string",
+                        "description": "Optional ISO-8601 capture timestamp.",
+                    },
+                    "valid_from": {
+                        "type": "string",
+                        "description": "Optional ISO-8601 validity start timestamp.",
+                    },
+                    "valid_to": {
+                        "type": "string",
+                        "description": "Optional ISO-8601 validity end timestamp.",
+                    },
+                    "fencing_token": {
+                        "type": "integer",
+                        "description": "Monotonic positive lease fencing token (default 1).",
+                    },
+                    "usable_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid 70).",
+                    },
+                    "fmt": {
+                        "type": "string",
+                        "description": "Table parsing format hint (auto, markdown, csv, tsv, html, prose).",
+                    },
+                },
+                "required": ["raw_text", "capture_id", "source_ref"],
+            },
+        },
     ]
 
 
@@ -718,6 +769,39 @@ def handle_mcp_message(
                     plan_obj,
                     Path(out_d),
                     mode=str(args.get("mode") or "http_and_cli_probe"),
+                )
+            elif tool_name == "harvest_screen_episode":
+                cap_id = str(args.get("capture_id") or "").strip()
+                src_ref = str(args.get("source_ref") or "").strip()
+                if (
+                    "raw_text" not in args
+                    or not isinstance(args.get("raw_text"), str)
+                    or not cap_id
+                    or not src_ref
+                ):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "raw_text, capture_id, and source_ref are required",
+                        },
+                    }
+                payload = harvest_screen_capture(
+                    str(args["raw_text"]),
+                    capture_id=cap_id,
+                    source_ref=src_ref,
+                    window_title=str(args.get("window_title") or ""),
+                    captured_at=str(args["captured_at"]) if args.get("captured_at") is not None else None,
+                    valid_from=str(args["valid_from"]) if args.get("valid_from") is not None else None,
+                    valid_to=str(args["valid_to"]) if args.get("valid_to") is not None else None,
+                    fencing_token=int(args["fencing_token"]) if args.get("fencing_token") is not None else 1,
+                    usable_confidence_0_100=(
+                        float(args["usable_confidence_0_100"])
+                        if args.get("usable_confidence_0_100") is not None
+                        else None
+                    ),
+                    fmt=str(args.get("fmt") or "auto"),
                 )
             else:
                 return {

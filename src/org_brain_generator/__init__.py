@@ -145,6 +145,11 @@ from .computer_use_harness import (
     validate_computer_use_url,
     verify_computer_use_tape,
 )
+from .screen_harvester import (
+    harvest_screen_capture,
+    load_screen_harvester_grid,
+    scrub_screen_capture_text,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -153,7 +158,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"
 
 __all__ = [
     "__version__",
@@ -280,4 +285,7 @@ __all__ = [
     "validate_extraction_endpoint",
     "verify_computer_use_tape",
     "verify_delta_chain",
+    "harvest_screen_capture",
+    "load_screen_harvester_grid",
+    "scrub_screen_capture_text",
 ]

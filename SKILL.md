@@ -72,7 +72,7 @@ org-brain-generator qset-readiness --db /tmp/question_sets_200k.sqlite --org-id 
 org-brain-generator qset-explorer --db /tmp/question_sets_200k.sqlite --out-html /tmp/QUESTION_SET_EXPLORER.html
 ```
 
-### 5. Virtual Fleet, Canonical Onboarding, Episode Ingest, Entity Extraction, Delta Sync, Portfolio Vector+Graph Brain, Computer-Use Journeys, Obsidian Vault, Edge Export, and MCP Commands (`17`)
+### 5. Virtual Fleet, Canonical Onboarding, Episode Ingest, Screen Harvesting, Entity Extraction, Delta Sync, Portfolio Vector+Graph Brain, Computer-Use Journeys, Obsidian Vault, Edge Export, and MCP Commands (`18`)
 ```bash
 org-brain-generator org-fleet-build --db /tmp/virtual_org_fleet.sqlite --count 1000
 org-brain-generator org-fleet-export-tree --db /tmp/virtual_org_fleet.sqlite --org-id org_0 --out-dir /tmp/org_tree
@@ -91,6 +91,7 @@ org-brain-generator build-portfolio-brain --manifest /tmp/public_repos.json --db
 org-brain-generator query-portfolio-brain --db /tmp/portfolio_brain.sqlite --query "hybrid vector graph mcp memory" --top-k 5 --min-confidence 70
 org-brain-generator plan-computer-use-journey --viewport desktop --usable-confidence 70 --out /tmp/cu_plan.json
 org-brain-generator run-computer-use-journey --plan /tmp/cu_plan.json --out-dir /tmp/cu_run --mode http_and_cli_probe
+org-brain-generator harvest-screen-episode --input /tmp/screen_dump.txt --capture-id cap_01 --source-ref urn:capture:window_01 --fencing-token 1 --usable-confidence 70 --out /tmp/screen_receipt.json
 org-brain-generator serve-mcp --transport stdio
 org-brain-generator serve-mcp --transport http --host 127.0.0.1 --port 8765
 ```

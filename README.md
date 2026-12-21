@@ -114,6 +114,7 @@ org-brain-generator build-portfolio-brain --manifest ./public_repos.json --db ./
 org-brain-generator query-portfolio-brain --db ./portfolio_brain.sqlite --query "hybrid vector graph mcp memory" --top-k 5 --min-confidence 70
 org-brain-generator plan-computer-use-journey --viewport desktop --usable-confidence 70 --out ./journey_plan.json
 org-brain-generator run-computer-use-journey --plan ./journey_plan.json --out-dir ./cu_artifacts --mode http_and_cli_probe
+org-brain-generator harvest-screen-episode --input ./screen_dump.txt --capture-id cap_01 --source-ref urn:capture:window_01 --fencing-token 1 --usable-confidence 70 --out ./screen_receipt.json
 org-brain-generator serve-mcp
 ```
 
@@ -140,6 +141,10 @@ org-brain-generator serve-mcp
 ## Computer-Use Visual and Startup-to-Finish Journey Engine
 
 `computer_use_harness.py` and `config/computer_use_grid.json` compile and execute end-to-end Startup-to-Finish journeys across CLI cold-start generation, adversarial smoke verification, loopback Streamable HTTP `/mcp/v1` JSON-RPC 2.0 handshakes, and visual browser Computer-Use interactions (`dry_run_plan`, `http_and_cli_probe`, and `live_playwright` subprocess execution with Set-of-Mark `[1..N]` bounding-box overlays, cursor crosshairs, `(x, y)` clicks, `70%` usable-confidence range-slider drags, DOM horizontal-overflow telemetry, and JS console-error tracking). Every step and journey emits continuous `0-100` analog confidence vectors (`default_usable_confidence_0_100: 70`), hash-chained RFC 8785 JCS `computer_use_tape.jsonl` step tapes, and fail-closed `human_handoff_required` halts whenever any CAPTCHA, Turnstile, hCaptcha, reCAPTCHA, or MFA challenge is detected.
+
+## Zero-API Computer-Use Screen, DOM, and Table Harvester
+
+`screen_harvester.py` and `config/screen_harvester_grid.json` (`harvest-screen-episode` CLI and `harvest_screen_episode` MCP tool) transform noisy desktop, browser, OCR, and clipboard captures into PII-scrubbed (`OS-14` credential, email, national ID, and Luhn account-number redaction), bi-temporally anchored `0-100` analog Org Brain signals. Signals are partitioned continuously around the `70%` (`70/100`) Default Usable Confidence floor (`usable_signals` vs `manifold_retained_signals` with prompt-injection hazard penalties and fail-closed `human_handoff_required` pauses on authentication/challenge screens) and sealed with canonical RFC 8785 JCS SHA-256 receipts (`universal.computer_use_screen_harvest_receipt.v1`).
 
 ## Verification
 
