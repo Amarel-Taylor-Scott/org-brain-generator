@@ -96,6 +96,11 @@ from .edge_exporter import (
     load_edge_exporter_grid,
     recommend_tier_fit,
 )
+from .mcp_server import (
+    handle_mcp_message,
+    list_mcp_tools,
+    serve_stdio,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -104,7 +109,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "__version__",
@@ -161,10 +166,12 @@ __all__ = [
     "export_virtual_drive_tree",
     "generate_situation_catalog",
     "generate_workspace",
+    "handle_mcp_message",
     "ingest_analog_answer",
     "inspect_catalog_coverage",
     "list_dimension_sets",
     "list_matrix_combos",
+    "list_mcp_tools",
     "list_presets",
     "list_question_sets",
     "load_analog_grid",
@@ -193,6 +200,7 @@ __all__ = [
     "search_question_sets",
     "select_adaptive_next_batch",
     "select_question_sets_for_text",
+    "serve_stdio",
     "synthesize_question_set",
     "tag_and_label_analog",
     "validate_blueprint",

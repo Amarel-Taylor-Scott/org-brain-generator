@@ -26,7 +26,7 @@ Use this skill when generating a standalone Org Brain workspace from a declarati
 - `handshake_and_auth`: `none_loopback`, `scoped_api_key_slots`, `tenant_handshake_v1`.
 - Presets: `solo_local_sqlite`, `edge_serverless_stack`, `self_hosted_sovereign`, `multi_tenant_agency_fleet`, `research_verification_brain`, `hybrid_local_plus_edge_sync`, `zero_llm_airgapped_catalog`.
 
-## Complete 34-Subcommand CLI Reference
+## Complete 35-Subcommand CLI Reference
 
 ### 1. Workspace Blueprint and Adversarial Smoke Commands (`6`)
 ```bash
@@ -71,7 +71,7 @@ org-brain-generator qset-readiness --db /tmp/question_sets_200k.sqlite --org-id 
 org-brain-generator qset-explorer --db /tmp/question_sets_200k.sqlite --out-html /tmp/QUESTION_SET_EXPLORER.html
 ```
 
-### 5. Virtual Enterprise Fleet, Canonical Onboarding, and Edge Bundle Export Commands (`7`)
+### 5. Virtual Enterprise Fleet, Canonical Onboarding, Edge Bundle Export, and STDIO MCP Commands (`8`)
 ```bash
 org-brain-generator org-fleet-build --db /tmp/virtual_org_fleet.sqlite --count 1000
 org-brain-generator org-fleet-export-tree --db /tmp/virtual_org_fleet.sqlite --org-id org_0 --out-dir /tmp/org_tree
@@ -80,6 +80,7 @@ org-brain-generator org-fleet-bench --db /tmp/virtual_org_fleet.sqlite
 org-brain-generator canonical-search --org-db /tmp/org_testbed.sqlite --query "Pittsburgh" --tier real_public_smb
 org-brain-generator onboard-canonical-org --org-db /tmp/org_testbed.sqlite --qset-db /tmp/question_sets_200k.sqlite --org-id smb::SAMPLE_01 --out-dir /tmp/onboarded --smoke-test
 org-brain-generator export-edge-bundle --org-db /tmp/org_testbed.sqlite --qset-db /tmp/question_sets_200k.sqlite --org-id smb::SAMPLE_01 --out /tmp/edge_bundle.json
+org-brain-generator serve-mcp
 ```
 
 ## Adversarial Smoke Suite (6 Cases)

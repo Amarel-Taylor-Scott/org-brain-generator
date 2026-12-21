@@ -1,0 +1,19 @@
+# org-brain-generator (MIT Open-Core Engine)
+
+> Pure-stdlib Python 3.10+ Org Brain generator producing self-contained, tenant-isolated workspaces across 7 presets and 6 composable stack axes, backed by a continuous 0-100 analog epistemic engine, a 120.8B-context multi-probe question-set factory, a zero-dependency JSON-RPC 2.0 STDIO MCP server, and a 1-command bulk-upsert cloud exporter.
+
+## Key Artifacts
+- [README.md](README.md): Architecture, 7 composable presets, 6 adversarial smoke tests, and 35 CLI subcommands.
+- [SKILL.md](SKILL.md): Complete agent skill reference and guardrails.
+- [OPEN_CORE_MODEL.md](OPEN_CORE_MODEL.md): MIT open-core boundary vs managed multi-vault edge hosting.
+- [server.json](server.json): MCP Registry discovery manifest (`org-brain-generator serve-mcp`).
+
+## Quickstart
+- Install: `python3 -m pip install --no-deps --no-build-isolation .`
+- Generate & run 6-case adversarial smoke suite: `org-brain-generator generate --preset solo_local_sqlite --out-dir /tmp/solo && org-brain-generator smoke-test /tmp/solo`
+- Launch STDIO MCP server: `org-brain-generator serve-mcp`
+
+## Hosted Platform & Interactive Playgrounds
+- [Teleion Labs Managed Org Brain](https://teleionlabs.com/): Isolated edge vaults, Policy Contradiction Shield, and multi-agent MCP memory.
+- [Plans & Value-Metric Packaging](https://app.teleionlabs.com/pricing): Free Sandbox, Pro, Team, and Multi-Client Agency vaults.
+- [Zero-Upload Developer Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): 12 browser-native tools including the Analog 0-100 Confidence & Contention Calibration Lab.

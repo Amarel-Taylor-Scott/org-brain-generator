@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "org-brain-generator"
-version = "0.3.0"
+version = "0.4.0"
 description = "Pure-stdlib, domain-agnostic generator that builds self-contained Org Brain workspaces from declarative blueprints with executable multi-tenant isolation and adversarial smoke tests."
 readme = "README.md"
 license = "MIT"

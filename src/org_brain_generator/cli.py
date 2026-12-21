@@ -40,6 +40,7 @@ from .blueprint import (
 )
 from .generator import generate_workspace
 from .grid_runtime import GridValidationError, load_config, load_grid
+from .mcp_server import serve_stdio
 from .question_set_engine import (
     build_question_set_catalog,
     compute_org_readiness_profile,
@@ -257,6 +258,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_eb.add_argument("--regime", default=None, help="Optional blueprint grid regime override.")
     p_eb.add_argument("--qset-budget", type=int, default=None, help="Optional pending interrogatory count when --qset-db is used.")
     p_eb.add_argument("--vault-count", type=int, default=None, help="Optional target vault count for multi-vault tier fit.")
+
+    sub.add_parser(
+        "serve-mcp",
+        help="Run zero-dependency JSON-RPC 2.0 STDIO MCP server for Org Brain presets, 0-100 analog contention, and tier fit.",
+    )
 
     return parser
 
@@ -685,6 +691,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 indent=indent,
             )
             return 0
+
+        if args.command == "serve-mcp":
+            return serve_stdio(grid=grid)
 
         parser.error(f"Unknown command: {args.command}")
         return 1
