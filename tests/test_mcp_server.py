@@ -34,8 +34,10 @@ def test_mcp_initialize_ping_notification_and_tool_list() -> None:
     assert list_resp is not None
     names = {t["name"] for t in list_resp["result"]["tools"]}
     assert names == {t["name"] for t in list_mcp_tools()}
-    assert len(names) == 10
+    assert len(names) == 12
     assert "diff_workspace_snapshots" in names
+    assert "build_portfolio_org_brain" in names
+    assert "query_portfolio_org_brain" in names
 
 
 def test_mcp_tools_call_presets_contention_tagging_situations_and_tier_fit() -> None:

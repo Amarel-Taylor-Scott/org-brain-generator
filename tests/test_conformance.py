@@ -86,9 +86,12 @@ def test_gates_catch_synthetic_violations() -> None:
     banned_rb = "rule" + "book"
     banned_rb_typo = "rule" + "boot"
     banned_ai = "approved" + " " + "items"
+    shield_word = "sh" + "ield"
     assert not AnalogEpistemicLanguageGate().scan_text(f"open {banned_rb}").passed
     assert not AnalogEpistemicLanguageGate().scan_text(f"open {banned_rb_typo}").passed
     assert not AnalogEpistemicLanguageGate().scan_text(f"only {banned_ai}").passed
+    for prefix in ("policy contradiction", "contradiction", "policy", "hygiene", "binary"):
+        assert not AnalogEpistemicLanguageGate().scan_text(f"enable {prefix} {shield_word}").passed
 
 
 def test_skill_md_parity_with_installed_skill() -> None:

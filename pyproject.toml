@@ -44,6 +44,7 @@ org_brain_generator = ["templates/*"]
     "config/episode_ingest_grid.json",
     "config/entity_extraction_grid.json",
     "config/delta_sync_grid.json",
+    "config/portfolio_brain_grid.json",
 ]
 "share/org_brain_generator/examples/blueprints" = [
     "examples/blueprints/solo_local_sqlite.json",

@@ -248,10 +248,10 @@ def _split_markdown_pipe_line(line: str) -> list[str] | None:
     stripped = line.strip()
     if not stripped:
         return None
-    shielded = stripped.replace(r"\|", _ESCAPED_PIPE_SENTINEL)
-    if "|" not in shielded:
+    escaped_line = stripped.replace(r"\|", _ESCAPED_PIPE_SENTINEL)
+    if "|" not in escaped_line:
         return None
-    inner = shielded
+    inner = escaped_line
     if inner.startswith("|"):
         inner = inner[1:]
     if inner.endswith("|"):

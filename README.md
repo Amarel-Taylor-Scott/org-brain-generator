@@ -110,6 +110,8 @@ org-brain-generator ingest-episode ./episode_notes.md --episode-id ep_q4_review 
 org-brain-generator extract-entities ./episode_notes.md --doc-id doc_q4_review --source-ref urn:doc:q4_review --out ./entity_graph.json
 org-brain-generator diff-snapshots --base ./snap_v1.json --target ./snap_v2.json --out ./delta_001.json
 org-brain-generator diff-snapshots --verify-chain ./delta_001.json ./delta_002.json
+org-brain-generator build-portfolio-brain --manifest ./public_repos.json --db ./portfolio_brain.sqlite
+org-brain-generator query-portfolio-brain --db ./portfolio_brain.sqlite --query "hybrid vector graph mcp memory" --top-k 5 --min-confidence 70
 org-brain-generator serve-mcp
 ```
 
@@ -128,6 +130,10 @@ org-brain-generator serve-mcp
 ## Multi-Workspace Incremental Delta Sync and RFC 8785 Hash Chains
 
 `delta_sync.py` and `config/delta_sync_grid.json` diff multi-workspace organizational snapshots into minimal, tamper-evident incremental delta packs (`universal.workspace_delta_pack.v1`) with per-axis `0-100` analog drift alerts (`analog_drift_alert_threshold_0_100`), fail-closed `SecretFirewallGate` scrubbing, deterministic `apply_delta_pack` verification, and multi-hop RFC 8785 JCS SHA-256 chain validation (`verify_delta_chain`, `diff-snapshots`, and MCP tool `diff_workspace_snapshots`).
+
+## 384-d Hybrid Vector DB and Typed Property Graph Portfolio Org Brain (70% Default Usable Confidence)
+
+`portfolio_brain.py` and `config/portfolio_brain_grid.json` build and query a pure-stdlib SQLite `384-d` dense Vector DB (`portfolio_vectors`), FTS5 BM25 lexical index (`portfolio_fts`), and Typed Property Graph DB (`portfolio_graph_nodes` across `repository`, `file_artifact`, `use_case`, `domain_cluster`, `surface_primitive`; `portfolio_graph_edges` across `contains_file`, `solves_use_case`, `has_domain_affinity`, `exposes_surface`, `composes_with_repo` [`synergy_0_100`], and `overlaps_scope_contention` [`contention_0_100`]). Every node, edge, and Reciprocal Rank Fusion + 1-hop graph query result emits a continuous `0-100` analog confidence vector (`confidence_0_100`, `semantic_affinity_0_100`, `lexical_affinity_0_100`, `signal_strength_0_100`, `freshness_0_100`, `contention_0_100`) with zero binary epistemic verdict booleans and a **`70%` (`70/100`) Default Usable Confidence** floor (`default_usable_confidence_0_100: 70` in `config/generator_grid.json` and `config/portfolio_brain_grid.json`, continuously configurable `0-100`).
 
 ## Verification
 

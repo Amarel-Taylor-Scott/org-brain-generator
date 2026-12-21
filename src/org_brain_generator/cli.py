@@ -78,6 +78,11 @@ from .edge_exporter import export_edge_bundle
 from .entity_extractor import extract_analog_entities_and_edges, load_entity_extraction_grid
 from .episode_ingest import ingest_bitemporal_episode, load_episode_ingest_grid
 from .obsidian_vault import export_obsidian_vault, import_obsidian_vault
+from .portfolio_brain import (
+    build_portfolio_org_brain,
+    load_portfolio_brain_grid,
+    query_portfolio_org_brain,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -359,6 +364,31 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ds.add_argument("--pack-id", default=None, help="Optional deterministic pack_id override.")
     p_ds.add_argument("--out", default=None, help="Optional output JSON path.")
     p_ds.add_argument("--delta-grid", default=None, help="Optional delta_sync_grid.json path.")
+
+    p_pb = sub.add_parser(
+        "build-portfolio-brain",
+        help="Build a SQLite 384-d hybrid vector DB, FTS5 BM25 index, and 0-100 typed property graph from a repository portfolio manifest.",
+    )
+    p_pb.add_argument("--manifest", required=True, help="Path to JSON or JSONL repository portfolio manifest.")
+    p_pb.add_argument("--db", required=True, help="Output SQLite portfolio Org Brain database path.")
+    p_pb.add_argument("--out", default=None, help="Optional output JSON path for RFC 8785 build receipt.")
+    p_pb.add_argument("--portfolio-grid", default=None, help="Optional portfolio_brain_grid.json path.")
+
+    p_pq = sub.add_parser(
+        "query-portfolio-brain",
+        help="Run hybrid 384-d cosine + FTS5 BM25 RRF search and 1-hop typed property graph expansion against a portfolio Org Brain DB.",
+    )
+    p_pq.add_argument("--db", required=True, help="SQLite portfolio Org Brain database path.")
+    p_pq.add_argument("--query", required=True, help="Natural-language or keyword search query.")
+    p_pq.add_argument("--top-k", type=int, default=None, help="Maximum repositories to return.")
+    p_pq.add_argument(
+        "--min-confidence",
+        type=float,
+        default=None,
+        help="Continuous 0-100 usable confidence floor (defaults to grid default_usable_confidence_0_100 = 70).",
+    )
+    p_pq.add_argument("--out", default=None, help="Optional output JSON path for query receipt.")
+    p_pq.add_argument("--portfolio-grid", default=None, help="Optional portfolio_brain_grid.json path.")
 
     return parser
 
@@ -918,6 +948,36 @@ def main(argv: Sequence[str] | None = None) -> int:
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 out_path.write_text(json.dumps(pack, indent=indent) + "\n", encoding="utf-8")
             _emit_json(pack, indent=indent)
+            return 0
+
+        if args.command == "build-portfolio-brain":
+            p_grid = load_portfolio_brain_grid(Path(args.portfolio_grid)) if args.portfolio_grid else None
+            receipt = build_portfolio_org_brain(
+                Path(args.manifest),
+                Path(args.db),
+                grid=p_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "query-portfolio-brain":
+            p_grid = load_portfolio_brain_grid(Path(args.portfolio_grid)) if args.portfolio_grid else None
+            receipt = query_portfolio_org_brain(
+                Path(args.db),
+                str(args.query),
+                top_k=args.top_k,
+                min_confidence_0_100=args.min_confidence,
+                grid=p_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
             return 0
 
         parser.error(f"Unknown command: {args.command}")

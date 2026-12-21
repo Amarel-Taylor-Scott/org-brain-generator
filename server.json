@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "io.github.Amarel-Taylor-Scott/org-brain-generator",
-  "description": "Pure-stdlib Org Brain workspace generator, 0-100 analog epistemic contention engine, 120.8B-context situation prioritizer, bi-temporal episode ingester, analog entity contention graph extractor, multi-workspace RFC 8785 JCS delta-pack synchronizer, and STDIO/loopback-HTTP MCP server.",
+  "description": "Pure-stdlib Org Brain workspace generator, 0-100 analog epistemic contention engine, 120.8B-context situation prioritizer, 384-d hybrid vector + property graph portfolio brain, bi-temporal episode ingester, analog entity extractor, RFC 8785 delta synchronizer, and STDIO/loopback-HTTP MCP server.",
   "version": "0.8.0",
   "repository": {
     "url": "https://github.com/Amarel-Taylor-Scott/org-brain-generator",

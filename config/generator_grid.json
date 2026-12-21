@@ -147,6 +147,12 @@
       "low": 1,
       "high": 16,
       "step": 1
+    },
+    "default_usable_confidence_0_100": {
+      "kind": "integer_range",
+      "low": 0,
+      "high": 100,
+      "step": 1
     }
   },
   "constraints": [
@@ -202,7 +208,8 @@
       "allow_commons_fallback": true,
       "crdt_enabled_default": true,
       "bitemporal_enabled_default": false,
-      "expansion_margin_steps": 4
+      "expansion_margin_steps": 4,
+      "default_usable_confidence_0_100": 70
     },
     "strict_enterprise": {
       "max_namespaces": 64,
@@ -230,7 +237,8 @@
       "allow_commons_fallback": true,
       "crdt_enabled_default": true,
       "bitemporal_enabled_default": true,
-      "expansion_margin_steps": 4
+      "expansion_margin_steps": 4,
+      "default_usable_confidence_0_100": 80
     },
     "minimal_local": {
       "max_namespaces": 16,
@@ -258,7 +266,8 @@
       "allow_commons_fallback": true,
       "crdt_enabled_default": true,
       "bitemporal_enabled_default": false,
-      "expansion_margin_steps": 2
+      "expansion_margin_steps": 2,
+      "default_usable_confidence_0_100": 70
     }
   },
   "constants": {
@@ -736,7 +745,17 @@
     "min_tenant_namespaces_for_smoke": 2,
     "min_commons_namespaces_for_smoke": 1,
     "digest_hex_length": 16,
-    "banned_analog_copy_regex_hex": "5c6272756c65626f6f5b6b745d5b612d7a5f5d2a7c5c6272756c655b2d5f205d7061636b733f5c627c5c62617070726f7665645c732b283f3a6974656d733f7c72756c65733f7c7265636f7264733f7c636f6e74726f6c733f7c706f6c6963283f3a797c696573297c736f75726365733f7c616e73776572733f7c66656564295c627c5c626163746976655c732b76657269666965645c732b72756c65733f5c62",
+    "epistemic_defaults": {
+      "default_usable_confidence_0_100": 70,
+      "analog_min_0_100": 0,
+      "analog_max_0_100": 100
+    },
+    "analog_calibration": {
+      "default_usable_confidence_0_100": 70,
+      "analog_min_0_100": 0,
+      "analog_max_0_100": 100
+    },
+    "banned_analog_copy_regex_hex": "5c6272756c65626f6f5b6b745d5b612d7a5f5d2a7c5c6272756c655b2d5f205d7061636b733f5c627c5c62283f3a706f6c6963795c732b636f6e74726164696374696f6e7c636f6e74726164696374696f6e7c706f6c6963797c68796769656e657c62696e617279295c732b736869656c64733f5c627c5c62617070726f7665645c732b283f3a6974656d733f7c72756c65733f7c7265636f7264733f7c636f6e74726f6c733f7c706f6c6963283f3a797c696573297c736f75726365733f7c616e73776572733f7c66656564295c627c5c626163746976655c732b76657269666965645c732b72756c65733f5c62",
     "mcp_protocol": {
       "jsonrpc_version": "2.0",
       "protocol_version": "2024-11-05",

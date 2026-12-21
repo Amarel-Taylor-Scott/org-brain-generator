@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import sys
 import threading
 import urllib.parse
@@ -22,6 +23,7 @@ from .edge_exporter import load_edge_exporter_grid, recommend_tier_fit
 from .entity_extractor import extract_analog_entities_and_edges
 from .episode_ingest import ingest_bitemporal_episode
 from .grid_runtime import NodeGrid, load_grid
+from .portfolio_brain import build_portfolio_org_brain, query_portfolio_org_brain
 from .situation_matrix import prioritize_for_business
 
 
@@ -295,6 +297,43 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["base_snapshot", "target_snapshot"],
             },
         },
+        {
+            "name": "build_portfolio_org_brain",
+            "description": "Build a SQLite 384-d Vector DB, FTS5 BM25 index, and 0-100 Typed Property Graph DB from repository portfolio manifests.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "db_path": {"type": "string"},
+                    "manifest_records": {
+                        "type": "array",
+                        "description": "List of repository manifest objects (alternative to manifest_path).",
+                        "items": {"type": "object"},
+                    },
+                    "manifest_path": {
+                        "type": "string",
+                        "description": "Path to JSON or JSONL repository manifest file (alternative to manifest_records).",
+                    },
+                },
+                "required": ["db_path"],
+            },
+        },
+        {
+            "name": "query_portfolio_org_brain",
+            "description": "Query a SQLite 384-d Vector + FTS5 BM25 + Typed Property Graph portfolio Org Brain with continuous 0-100 retrieval confidence, synergy, and scope-overlap contention.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "db_path": {"type": "string"},
+                    "query_text": {"type": "string"},
+                    "top_k": {"type": "integer"},
+                    "min_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid default_usable_confidence_0_100 = 70).",
+                    },
+                },
+                "required": ["db_path", "query_text"],
+            },
+        },
     ]
 
 
@@ -521,13 +560,50 @@ def handle_mcp_message(
                     chain_check = verify_delta_chain([pack], genesis_hash=str(pack["prev_chain_hash"]))
                     pack["roundtrip_verified"] = bool(applied["ok"] and chain_check["ok"])
                 payload = pack
+            elif tool_name == "build_portfolio_org_brain":
+                db_arg = str(args.get("db_path") or "").strip()
+                has_records = isinstance(args.get("manifest_records"), list)
+                m_path = str(args.get("manifest_path") or "").strip()
+                if not db_arg or (not has_records and not m_path):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "db_path and either manifest_records (array) or manifest_path (string) are required",
+                        },
+                    }
+                source_arg: Any = args["manifest_records"] if has_records else Path(m_path)
+                payload = build_portfolio_org_brain(source_arg, Path(db_arg))
+            elif tool_name == "query_portfolio_org_brain":
+                db_arg = str(args.get("db_path") or "").strip()
+                q_arg = str(args.get("query_text") or "").strip()
+                if not db_arg or not q_arg:
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "db_path and query_text are required",
+                        },
+                    }
+                payload = query_portfolio_org_brain(
+                    Path(db_arg),
+                    q_arg,
+                    top_k=int(args["top_k"]) if args.get("top_k") is not None else None,
+                    min_confidence_0_100=(
+                        float(args["min_confidence_0_100"])
+                        if args.get("min_confidence_0_100") is not None
+                        else None
+                    ),
+                )
             else:
                 return {
                     "jsonrpc": jsonrpc_ver,
                     "id": req_id,
                     "error": {"code": err_no_method, "message": f"Unknown tool: {tool_name}"},
                 }
-        except (ValueError, KeyError, TypeError) as exc:
+        except (ValueError, KeyError, TypeError, FileNotFoundError) as exc:
             return {
                 "jsonrpc": jsonrpc_ver,
                 "id": req_id,

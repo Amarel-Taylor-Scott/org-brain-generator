@@ -1,0 +1,168 @@
+{
+  "schema_id": "universal.portfolio_brain_grid.v1",
+  "version": "1.0.0",
+  "build_receipt_schema_id": "universal.portfolio_vector_graph_brain_receipt.v1",
+  "query_receipt_schema_id": "universal.portfolio_vector_graph_query_receipt.v1",
+  "epistemic_defaults": {
+    "default_usable_confidence_0_100": 70,
+    "analog_min_0_100": 0,
+    "analog_max_0_100": 100
+  },
+  "analog_calibration": {
+    "default_usable_confidence_0_100": 70,
+    "cosine_saturation_k": 0.35
+  },
+  "vector": {
+    "dimensions": 384,
+    "digest_bytes": 8,
+    "slot_bytes": 4,
+    "sign_modulus": 2,
+    "vector_round_digits": 6,
+    "char_ngram_min": 3,
+    "char_ngram_max": 4,
+    "min_char_ngram_word_len": 3,
+    "unigram_weight": 1.8,
+    "bigram_weight": 1.25,
+    "char_ngram_weight": 0.45
+  },
+  "limits": {
+    "json_indent": 2,
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "round_digits": 2,
+    "max_id_slug_chars": 64,
+    "hash_prefix_chars": 16,
+    "max_repos": 5000,
+    "max_files_per_repo": 500,
+    "max_use_cases_per_repo": 128,
+    "max_topics_per_repo": 64,
+    "max_surfaces_per_repo": 32,
+    "iso_date_prefix_chars": 10
+  },
+  "temporal": {
+    "reference_timestamp_utc": "2026-12-21T00:00:00Z",
+    "freshness_half_life_days": 180.0,
+    "min_freshness_0_100": 20.0,
+    "default_missing_freshness_0_100": 58.0
+  },
+  "scoring": {
+    "repo_base_confidence_0_100": 42.0,
+    "confidence_bonus_description": 14.0,
+    "confidence_bonus_url": 8.0,
+    "confidence_bonus_language": 6.0,
+    "confidence_bonus_files": 10.0,
+    "confidence_bonus_use_cases": 10.0,
+    "confidence_bonus_topics": 5.0,
+    "confidence_bonus_surfaces": 5.0,
+    "repo_base_strength_0_100": 44.0,
+    "strength_per_file": 3.5,
+    "max_file_strength_bonus": 21.0,
+    "strength_per_use_case": 6.0,
+    "max_use_case_strength_bonus": 24.0,
+    "strength_per_topic": 2.5,
+    "max_topic_strength_bonus": 11.0,
+    "repo_base_composability_0_100": 38.0,
+    "composability_per_surface": 12.0,
+    "max_surface_composability_bonus": 48.0,
+    "composability_per_topic": 3.5,
+    "max_topic_composability_bonus": 14.0,
+    "child_node_defaults": {
+      "file_artifact": {
+        "confidence_0_100": 86.0,
+        "signal_strength_0_100": 82.0,
+        "composability_0_100": 72.0
+      },
+      "use_case": {
+        "confidence_0_100": 88.0,
+        "signal_strength_0_100": 87.0,
+        "composability_0_100": 80.0
+      },
+      "domain_cluster": {
+        "confidence_0_100": 90.0,
+        "signal_strength_0_100": 84.0,
+        "freshness_0_100": 90.0,
+        "composability_0_100": 88.0
+      },
+      "surface_primitive": {
+        "confidence_0_100": 92.0,
+        "signal_strength_0_100": 85.0,
+        "freshness_0_100": 92.0,
+        "composability_0_100": 94.0
+      }
+    },
+    "edge_defaults": {
+      "contains_file": {
+        "confidence_0_100": 95.0,
+        "signal_strength_0_100": 88.0,
+        "composability_0_100": 74.0
+      },
+      "solves_use_case": {
+        "confidence_0_100": 91.0,
+        "signal_strength_0_100": 90.0,
+        "composability_0_100": 82.0
+      },
+      "has_domain_affinity": {
+        "confidence_0_100": 89.0,
+        "signal_strength_0_100": 85.0,
+        "composability_0_100": 86.0
+      },
+      "exposes_surface": {
+        "confidence_0_100": 93.0,
+        "signal_strength_0_100": 87.0,
+        "composability_0_100": 92.0
+      },
+      "composes_with_repo": {
+        "confidence_0_100": 84.0,
+        "signal_strength_0_100": 86.0
+      },
+      "overlaps_scope_contention": {
+        "confidence_0_100": 85.0,
+        "signal_strength_0_100": 88.0
+      }
+    },
+    "pairwise_relations": {
+      "synergy_domain_weight": 0.42,
+      "synergy_vector_weight": 0.33,
+      "synergy_complementarity_weight": 0.25,
+      "synergy_duplicate_dampener": 0.35,
+      "min_synergy_edge_threshold_0_100": 32.0,
+      "contention_use_case_vec_weight": 0.45,
+      "contention_repo_vec_weight": 0.25,
+      "contention_surface_overlap_weight": 0.15,
+      "contention_file_stem_overlap_weight": 0.15,
+      "min_contention_edge_threshold_0_100": 58.0,
+      "min_use_case_affinity_for_contention_0_100": 62.0
+    }
+  },
+  "retrieval": {
+    "default_top_k": 5,
+    "max_top_k": 100,
+    "default_usable_confidence_0_100": 70,
+    "rrf_k": 20.0,
+    "vector_rrf_weight": 0.55,
+    "lexical_rrf_weight": 0.45,
+    "child_vector_boost_weight": 0.35,
+    "bm25_saturation_scale": 2.5,
+    "lexical_match_base_bm25": 1.5,
+    "blend_rrf_weight": 0.30,
+    "blend_vector_weight": 0.30,
+    "blend_lexical_weight": 0.25,
+    "blend_node_confidence_weight": 0.15,
+    "max_files_per_result": 5,
+    "max_use_cases_per_result": 5,
+    "max_related_repos_per_result": 5,
+    "max_query_fts_tokens": 16
+  },
+  "boilerplate_filenames": [
+    "readme",
+    "readme.md",
+    "license",
+    "license.md",
+    "pyproject.toml",
+    "package.json",
+    "gitignore",
+    "__init__.py",
+    "conftest.py",
+    "ci.yml"
+  ]
+}

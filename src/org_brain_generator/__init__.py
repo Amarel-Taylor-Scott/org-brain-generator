@@ -130,6 +130,13 @@ from .obsidian_vault import (
     parse_vault_note_markdown,
     render_vault_note_markdown,
 )
+from .portfolio_brain import (
+    build_portfolio_org_brain,
+    embed_text_vector,
+    load_portfolio_brain_grid,
+    query_portfolio_org_brain,
+    semantic_affinity_0_100,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -177,6 +184,7 @@ __all__ = [
     "apply_delta_pack",
     "batch_tag_and_neighbors",
     "build_embedding_slot_plan",
+    "build_portfolio_org_brain",
     "build_question_set_catalog",
     "build_virtual_org_fleet",
     "canonical_jcs_json",
@@ -192,6 +200,7 @@ __all__ = [
     "describe_matrix_universe",
     "diff_workspace_snapshots",
     "embed_text_deterministic",
+    "embed_text_vector",
     "evaluate_calibration",
     "evaluate_contention",
     "export_catalog_sqlite",
@@ -228,6 +237,7 @@ __all__ = [
     "load_grid",
     "load_label_taxonomy",
     "load_obsidian_vault_grid",
+    "load_portfolio_brain_grid",
     "load_preset",
     "load_question_sets",
     "load_situation_axes",
@@ -235,6 +245,7 @@ __all__ = [
     "load_virtual_org_grid",
     "parse_vault_note_markdown",
     "prioritize_for_business",
+    "query_portfolio_org_brain",
     "rank_candidates",
     "recommend_tier_fit",
     "render_vault_note_markdown",
@@ -247,6 +258,7 @@ __all__ = [
     "search_question_sets",
     "select_adaptive_next_batch",
     "select_question_sets_for_text",
+    "semantic_affinity_0_100",
     "serve_http",
     "serve_stdio",
     "synthesize_question_set",
