@@ -91,6 +91,14 @@ from .situation_matrix import (
     prioritize_for_business,
 )
 from .smoke_tester import SmokeCaseResult, SmokeReport, run_smoke_test
+from .delta_sync import (
+    apply_delta_pack,
+    canonical_jcs_json,
+    compute_jcs_sha256,
+    diff_workspace_snapshots,
+    load_delta_sync_grid,
+    verify_delta_chain,
+)
 from .edge_exporter import (
     export_edge_bundle,
     load_edge_exporter_grid,
@@ -130,7 +138,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 __all__ = [
     "__version__",
@@ -166,19 +174,23 @@ __all__ = [
     "ZeroHardcodedValuesAstGate",
     "aggregate_comments",
     "apply_blueprint_overrides",
+    "apply_delta_pack",
     "batch_tag_and_neighbors",
     "build_embedding_slot_plan",
     "build_question_set_catalog",
     "build_virtual_org_fleet",
+    "canonical_jcs_json",
     "check_combo_compatibility",
     "clamp_analog_axis",
     "collapse_echo_mentions",
     "compare_contexts",
+    "compute_jcs_sha256",
     "compute_org_readiness_profile",
     "compute_universe_summary",
     "cosine_similarity_0_100",
     "create_loopback_mcp_http_server",
     "describe_matrix_universe",
+    "diff_workspace_snapshots",
     "embed_text_deterministic",
     "evaluate_calibration",
     "evaluate_contention",
@@ -206,6 +218,7 @@ __all__ = [
     "load_analog_grid",
     "load_blueprint",
     "load_config",
+    "load_delta_sync_grid",
     "load_edge_exporter_grid",
     "load_embedding_router_grid",
     "load_entity_extraction_grid",
@@ -240,4 +253,5 @@ __all__ = [
     "tag_and_label_analog",
     "validate_blueprint",
     "validate_extraction_endpoint",
+    "verify_delta_chain",
 ]

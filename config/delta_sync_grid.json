@@ -1,0 +1,39 @@
+{
+  "schema_id": "universal.delta_sync_grid.v1",
+  "version": "1.0.0",
+  "delta_pack_schema_id": "universal.workspace_delta_pack.v1",
+  "chain_receipt_schema_id": "universal.workspace_delta_chain_receipt.v1",
+  "limits": {
+    "json_indent": 2,
+    "hash_prefix_chars": 16,
+    "round_digits": 2,
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "analog_drift_alert_threshold_0_100": 20.0,
+    "max_delta_ops": 50000,
+    "max_chain_length": 10000,
+    "max_workspaces_per_snapshot": 1024
+  },
+  "chain_genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "default_workspace_id": "default_workspace",
+  "record_id_keys": [
+    "record_id",
+    "id",
+    "atom_id",
+    "entity_id"
+  ],
+  "workspace_id_keys": [
+    "workspace_id",
+    "namespace",
+    "tenant_id"
+  ],
+  "analog_axes": [
+    "confidence_0_100",
+    "strength_0_100",
+    "signal_strength_0_100",
+    "freshness_0_100",
+    "authority_0_100",
+    "contention_0_100",
+    "tension_0_100"
+  ]
+}

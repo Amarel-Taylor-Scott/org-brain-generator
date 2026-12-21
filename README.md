@@ -108,6 +108,8 @@ org-brain-generator export-vault --records-json ./signals.json --out-dir ./obsid
 org-brain-generator import-vault ./obsidian_vault
 org-brain-generator ingest-episode ./episode_notes.md --episode-id ep_q4_review --source-ref urn:doc:q4_review --valid-from 2026-10-01T00:00:00Z
 org-brain-generator extract-entities ./episode_notes.md --doc-id doc_q4_review --source-ref urn:doc:q4_review --out ./entity_graph.json
+org-brain-generator diff-snapshots --base ./snap_v1.json --target ./snap_v2.json --out ./delta_001.json
+org-brain-generator diff-snapshots --verify-chain ./delta_001.json ./delta_002.json
 org-brain-generator serve-mcp
 ```
 
@@ -122,6 +124,10 @@ org-brain-generator serve-mcp
 ## Analog Entity, Threshold, and Cross-Span Contention Graph Extractor
 
 `entity_extractor.py` and `config/entity_extraction_grid.json` extract typed `0-100` analog entities (`metric_threshold`, `currency_amount`, `duration_sla`, `iso_date`, `actor_role`, `system_component`, `reference_link`), build typed subject-metric and reference edges (`governs_threshold`, `references_target`, `contradicts_threshold`), score cross-span numeric and temporal contentions (`contention_0_100`), enforce fail-closed cloud-only HTTPS endpoint guards blocking local loopback inference daemons, and seal RFC 8785 JCS `extraction_sha256` receipts (`universal.analog_entity_graph_receipt.v1`).
+
+## Multi-Workspace Incremental Delta Sync and RFC 8785 Hash Chains
+
+`delta_sync.py` and `config/delta_sync_grid.json` diff multi-workspace organizational snapshots into minimal, tamper-evident incremental delta packs (`universal.workspace_delta_pack.v1`) with per-axis `0-100` analog drift alerts (`analog_drift_alert_threshold_0_100`), fail-closed `SecretFirewallGate` scrubbing, deterministic `apply_delta_pack` verification, and multi-hop RFC 8785 JCS SHA-256 chain validation (`verify_delta_chain`, `diff-snapshots`, and MCP tool `diff_workspace_snapshots`).
 
 ## Verification
 

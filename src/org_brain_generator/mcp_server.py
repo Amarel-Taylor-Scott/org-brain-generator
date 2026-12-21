@@ -17,6 +17,7 @@ from .analog_tagging import (
     tag_and_label_analog,
 )
 from .blueprint import list_presets
+from .delta_sync import apply_delta_pack, diff_workspace_snapshots, verify_delta_chain
 from .edge_exporter import load_edge_exporter_grid, recommend_tier_fit
 from .entity_extractor import extract_analog_entities_and_edges
 from .episode_ingest import ingest_bitemporal_episode
@@ -264,6 +265,36 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["raw_text"],
             },
         },
+        {
+            "name": "diff_workspace_snapshots",
+            "description": "Compute a deterministic multi-workspace incremental delta pack with 0-100 analog drift detection, SecretFirewallGate scrubbing, and RFC 8785 JCS SHA-256 chain hashes.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "base_snapshot": {
+                        "type": "object",
+                        "description": "Base multi-workspace snapshot object ({workspaces: ...} or {records: ...}).",
+                    },
+                    "target_snapshot": {
+                        "type": "object",
+                        "description": "Target multi-workspace snapshot object ({workspaces: ...} or {records: ...}).",
+                    },
+                    "prev_chain_hash": {
+                        "type": "string",
+                        "description": "Optional previous chain_sha256 hash to link this delta pack onto.",
+                    },
+                    "pack_id": {
+                        "type": "string",
+                        "description": "Optional deterministic pack identifier.",
+                    },
+                    "verify_roundtrip": {
+                        "type": "boolean",
+                        "description": "When true, verify apply_delta_pack and verify_delta_chain before returning.",
+                    },
+                },
+                "required": ["base_snapshot", "target_snapshot"],
+            },
+        },
     ]
 
 
@@ -469,6 +500,27 @@ def handle_mcp_message(
                     provider_mode=str(args.get("provider_mode") or "deterministic_stdlib"),
                     endpoint_url=str(args["endpoint_url"]) if args.get("endpoint_url") is not None else None,
                 )
+            elif tool_name == "diff_workspace_snapshots":
+                if "base_snapshot" not in args or "target_snapshot" not in args:
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "base_snapshot and target_snapshot are required",
+                        },
+                    }
+                pack = diff_workspace_snapshots(
+                    args["base_snapshot"],
+                    args["target_snapshot"],
+                    prev_chain_hash=str(args["prev_chain_hash"]) if args.get("prev_chain_hash") else None,
+                    pack_id=str(args["pack_id"]) if args.get("pack_id") else None,
+                )
+                if bool(args.get("verify_roundtrip", False)):
+                    applied = apply_delta_pack(args["base_snapshot"], pack)
+                    chain_check = verify_delta_chain([pack], genesis_hash=str(pack["prev_chain_hash"]))
+                    pack["roundtrip_verified"] = bool(applied["ok"] and chain_check["ok"])
+                payload = pack
             else:
                 return {
                     "jsonrpc": jsonrpc_ver,

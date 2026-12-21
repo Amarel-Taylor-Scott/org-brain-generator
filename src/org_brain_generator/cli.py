@@ -68,6 +68,12 @@ from .canonical_bridge import (
     onboard_canonical_org,
     search_canonical_orgs,
 )
+from .delta_sync import (
+    apply_delta_pack,
+    diff_workspace_snapshots,
+    load_delta_sync_grid,
+    verify_delta_chain,
+)
 from .edge_exporter import export_edge_bundle
 from .entity_extractor import extract_analog_entities_and_edges, load_entity_extraction_grid
 from .episode_ingest import ingest_bitemporal_episode, load_episode_ingest_grid
@@ -335,6 +341,24 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_ee.add_argument("--out", default=None, help="Optional output JSON path for entity graph receipt.")
     p_ee.add_argument("--extraction-grid", default=None, help="Optional entity_extraction_grid.json path.")
+
+    p_ds = sub.add_parser(
+        "diff-snapshots",
+        help="Export, apply, or chain-verify multi-workspace RFC 8785 JCS SHA-256 delta packs.",
+    )
+    p_ds.add_argument("--base", default=None, help="Base multi-workspace snapshot JSON path.")
+    p_ds.add_argument("--target", default=None, help="Target multi-workspace snapshot JSON path.")
+    p_ds.add_argument("--apply-delta", default=None, help="Delta pack JSON path to verify and apply onto --base.")
+    p_ds.add_argument(
+        "--verify-chain",
+        nargs="+",
+        default=None,
+        help="One or more delta pack JSON files (or a single JSON array file) to verify as an RFC 8785 hash chain.",
+    )
+    p_ds.add_argument("--prev-chain-hash", default=None, help="Optional prior chain_sha256 digest (or genesis hash for --verify-chain).")
+    p_ds.add_argument("--pack-id", default=None, help="Optional deterministic pack_id override.")
+    p_ds.add_argument("--out", default=None, help="Optional output JSON path.")
+    p_ds.add_argument("--delta-grid", default=None, help="Optional delta_sync_grid.json path.")
 
     return parser
 
@@ -843,6 +867,57 @@ def main(argv: Sequence[str] | None = None) -> int:
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
             _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "diff-snapshots":
+            ds_grid = load_delta_sync_grid(Path(args.delta_grid)) if args.delta_grid else None
+            if args.verify_chain:
+                packs_list: list[dict[str, object]] = []
+                for pack_file in args.verify_chain:
+                    loaded = json.loads(Path(pack_file).read_text(encoding="utf-8"))
+                    if isinstance(loaded, list):
+                        packs_list.extend(loaded)
+                    else:
+                        packs_list.append(loaded)
+                receipt = verify_delta_chain(
+                    packs_list,
+                    genesis_hash=args.prev_chain_hash,
+                    grid=ds_grid,
+                )
+                if args.out:
+                    out_path = Path(args.out)
+                    out_path.parent.mkdir(parents=True, exist_ok=True)
+                    out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+                _emit_json(receipt, indent=indent)
+                return 0 if receipt["ok"] else 1
+            if args.apply_delta:
+                if not args.base:
+                    raise ValueError("--apply-delta requires --base snapshot JSON path")
+                base_obj = json.loads(Path(args.base).read_text(encoding="utf-8"))
+                delta_obj = json.loads(Path(args.apply_delta).read_text(encoding="utf-8"))
+                applied = apply_delta_pack(base_obj, delta_obj, grid=ds_grid)
+                if args.out:
+                    out_path = Path(args.out)
+                    out_path.parent.mkdir(parents=True, exist_ok=True)
+                    out_path.write_text(json.dumps(applied, indent=indent) + "\n", encoding="utf-8")
+                _emit_json(applied, indent=indent)
+                return 0
+            if not args.base or not args.target:
+                raise ValueError("Specify --base and --target, --base with --apply-delta, or --verify-chain")
+            base_obj = json.loads(Path(args.base).read_text(encoding="utf-8"))
+            target_obj = json.loads(Path(args.target).read_text(encoding="utf-8"))
+            pack = diff_workspace_snapshots(
+                base_obj,
+                target_obj,
+                prev_chain_hash=args.prev_chain_hash,
+                pack_id=args.pack_id,
+                grid=ds_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(pack, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(pack, indent=indent)
             return 0
 
         parser.error(f"Unknown command: {args.command}")

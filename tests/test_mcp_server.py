@@ -23,7 +23,7 @@ def test_mcp_initialize_ping_notification_and_tool_list() -> None:
     init_resp = handle_mcp_message({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
     assert init_resp is not None
     assert init_resp["result"]["serverInfo"]["name"] == "org-brain-generator"
-    assert init_resp["result"]["serverInfo"]["version"] == "0.7.0"
+    assert init_resp["result"]["serverInfo"]["version"] == "0.8.0"
 
     assert handle_mcp_message({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
 
@@ -34,7 +34,8 @@ def test_mcp_initialize_ping_notification_and_tool_list() -> None:
     assert list_resp is not None
     names = {t["name"] for t in list_resp["result"]["tools"]}
     assert names == {t["name"] for t in list_mcp_tools()}
-    assert len(names) == 9
+    assert len(names) == 10
+    assert "diff_workspace_snapshots" in names
 
 
 def test_mcp_tools_call_presets_contention_tagging_situations_and_tier_fit() -> None:
@@ -114,6 +115,40 @@ def test_mcp_tools_call_presets_contention_tagging_situations_and_tier_fit() -> 
     tier_data = json.loads(tier_resp["result"]["content"][0]["text"])
     assert tier_data["recommended_tier"] == "pro"
     assert tier_data["hold_pending_draft_activates"] is True
+
+    d_resp = handle_mcp_message(
+        {
+            "jsonrpc": "2.0",
+            "id": 15,
+            "method": "tools/call",
+            "params": {
+                "name": "diff_workspace_snapshots",
+                "arguments": {
+                    "base_snapshot": {
+                        "workspaces": {
+                            "ws_alpha": [{"record_id": "r1", "title": "Base", "confidence_0_100": 80.0}]
+                        }
+                    },
+                    "target_snapshot": {
+                        "workspaces": {
+                            "ws_alpha": [
+                                {"record_id": "r1", "title": "Updated", "confidence_0_100": 52.0},
+                                {"record_id": "r2", "title": "Added", "confidence_0_100": 90.0},
+                            ]
+                        }
+                    },
+                    "verify_roundtrip": True,
+                },
+            },
+        }
+    )
+    assert d_resp is not None
+    d_data = json.loads(d_resp["result"]["content"][0]["text"])
+    assert d_data["ok"] is True
+    assert d_data["roundtrip_verified"] is True
+    assert d_data["summary"]["added_count"] == 1
+    assert d_data["summary"]["updated_count"] == 1
+    assert d_data["summary"]["drift_alert_count"] == 1
 
 
 def test_session_context_cache_promotion_and_contention_guard() -> None:
