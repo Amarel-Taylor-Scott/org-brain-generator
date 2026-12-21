@@ -1,0 +1,43 @@
+{
+  "schema_id": "universal.obsidian_vault_grid.v1",
+  "version": "1.0.0",
+  "receipt_schema_id": "universal.obsidian_vault_receipt.v1",
+  "limits": {
+    "json_indent": 2,
+    "analog_min": 0,
+    "analog_max": 100,
+    "default_analog_score": 50,
+    "max_slug_chars": 64,
+    "hash_prefix_chars": 16,
+    "round_digits": 2
+  },
+  "frontmatter_fields": [
+    "record_id",
+    "title",
+    "namespace",
+    "confidence_0_100",
+    "strength_0_100",
+    "freshness_0_100",
+    "authority_0_100",
+    "contention_0_100",
+    "source_refs",
+    "tags",
+    "links",
+    "updated_at_utc"
+  ],
+  "analog_axes": [
+    "confidence_0_100",
+    "strength_0_100",
+    "freshness_0_100",
+    "authority_0_100",
+    "contention_0_100"
+  ],
+  "vault_layout": {
+    "notes_subdir": "notes",
+    "index_filename": "INDEX.md",
+    "receipt_filename": "VAULT_RECEIPT.json",
+    "default_namespace": "default_workspace",
+    "wikilink_prefix": "[[",
+    "wikilink_suffix": "]]"
+  }
+}

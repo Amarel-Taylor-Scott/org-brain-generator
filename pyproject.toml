@@ -40,6 +40,7 @@ org_brain_generator = ["templates/*"]
     "config/virtual_org_factory_grid.json",
     "config/canonical_bridge_grid.json",
     "config/edge_exporter_grid.json",
+    "config/obsidian_vault_grid.json",
 ]
 "share/org_brain_generator/examples/blueprints" = [
     "examples/blueprints/solo_local_sqlite.json",

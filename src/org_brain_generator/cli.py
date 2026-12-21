@@ -69,6 +69,7 @@ from .canonical_bridge import (
     search_canonical_orgs,
 )
 from .edge_exporter import export_edge_bundle
+from .obsidian_vault import export_obsidian_vault, import_obsidian_vault
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -263,6 +264,23 @@ def _build_parser() -> argparse.ArgumentParser:
         "serve-mcp",
         help="Run zero-dependency JSON-RPC 2.0 STDIO MCP server for Org Brain presets, 0-100 analog contention, and tier fit.",
     )
+
+    p_ev = sub.add_parser(
+        "export-vault",
+        help="Export analog 0-100 context records to a Markdown/Obsidian vault with YAML frontmatter and SHA-256 receipt.",
+    )
+    p_ev.add_argument("--records-json", required=True, help="JSON file containing a list of analog context records.")
+    p_ev.add_argument("--out-dir", required=True, help="Destination Obsidian vault directory.")
+    p_ev.add_argument("--title", default="Org Brain Vault", help="Vault INDEX.md title.")
+    p_ev.add_argument("--vault-grid", default=None, help="Optional obsidian_vault_grid.json path.")
+
+    p_iv = sub.add_parser(
+        "import-vault",
+        help="Import a Markdown/Obsidian vault back into analog 0-100 records and wikilink edges with SHA-256 verification.",
+    )
+    p_iv.add_argument("vault_dir", help="Path to Markdown/Obsidian vault directory.")
+    p_iv.add_argument("--skip-verify", action="store_true", help="Skip SHA-256 VAULT_RECEIPT.json verification.")
+    p_iv.add_argument("--vault-grid", default=None, help="Optional obsidian_vault_grid.json path.")
 
     return parser
 
@@ -694,6 +712,28 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.command == "serve-mcp":
             return serve_stdio(grid=grid)
+
+        if args.command == "export-vault":
+            raw_records = json.loads(Path(args.records_json).read_text(encoding="utf-8"))
+            if not isinstance(raw_records, list):
+                raise ValueError("--records-json must decode to a JSON list of record objects")
+            receipt = export_obsidian_vault(
+                raw_records,
+                Path(args.out_dir),
+                vault_title=str(args.title),
+                grid_path=Path(args.vault_grid) if args.vault_grid else None,
+            )
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "import-vault":
+            result = import_obsidian_vault(
+                Path(args.vault_dir),
+                verify_receipt=not bool(args.skip_verify),
+                grid_path=Path(args.vault_grid) if args.vault_grid else None,
+            )
+            _emit_json(result, indent=indent)
+            return 0 if result["ok"] else 1
 
         parser.error(f"Unknown command: {args.command}")
         return 1

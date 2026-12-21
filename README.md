@@ -104,7 +104,14 @@ org-brain-generator canonical-search --org-db ./org_testbed.sqlite --query "Pitt
 org-brain-generator onboard-canonical-org --org-db ./org_testbed.sqlite --qset-db ./question_sets_200k.sqlite --org-id smb::SAMPLE_01 --out-dir ./onboarded --smoke-test
 org-brain-generator export-edge-bundle --org-db ./org_testbed.sqlite --qset-db ./question_sets_200k.sqlite --org-id smb::SAMPLE_01 --out ./edge_bundle.json
 org-brain-generator export-edge-bundle --workspace-dir ./out-edge --out ./workspace_edge_bundle.json
+org-brain-generator export-vault --records-json ./signals.json --out-dir ./obsidian_vault --title "Ops Analog Vault"
+org-brain-generator import-vault ./obsidian_vault
+org-brain-generator serve-mcp
 ```
+
+## Bidirectional Markdown and Obsidian Vault Sync
+
+`obsidian_vault.py` and `config/obsidian_vault_grid.json` export and re-import organizational context records as plain Markdown notes (`notes/*.md`, `INDEX.md`, `VAULT_RECEIPT.json`) preserving 0-100 analog frontmatter (`confidence_0_100`, `strength_0_100`, `freshness_0_100`, `authority_0_100`, `contention_0_100`), Obsidian `[[wikilink]]` graph edges, fail-closed `SecretFirewallGate` scrubbing, and per-file SHA-256 tamper verification.
 
 ## Verification
 
