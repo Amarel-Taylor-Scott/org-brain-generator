@@ -150,6 +150,10 @@ from .screen_harvester import (
     load_screen_harvester_grid,
     scrub_screen_capture_text,
 )
+from .pre_action_copilot import (
+    evaluate_pre_action_confidence,
+    load_pre_action_copilot_grid,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -158,7 +162,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 __all__ = [
     "__version__",
@@ -288,4 +292,6 @@ __all__ = [
     "harvest_screen_capture",
     "load_screen_harvester_grid",
     "scrub_screen_capture_text",
+    "evaluate_pre_action_confidence",
+    "load_pre_action_copilot_grid",
 ]

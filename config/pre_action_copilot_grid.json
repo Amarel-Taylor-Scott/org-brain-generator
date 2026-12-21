@@ -1,0 +1,76 @@
+{
+  "schema_id": "universal.pre_action_copilot_grid.v1",
+  "version": "1.0.0",
+  "receipt_schema_id": "universal.computer_use_pre_action_receipt.v1",
+  "default_usable_confidence_0_100": 70.0,
+  "limits": {
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "round_digits": 2,
+    "json_indent": 2,
+    "max_action_chars": 8192,
+    "max_screen_chars": 131072,
+    "max_signals": 250,
+    "min_token_chars": 3,
+    "fencing_token_min": 1,
+    "numeric_rel_tolerance": 0.001
+  },
+  "weights": {
+    "default_governing_signal_confidence_0_100": 90.0,
+    "base_alignment_0_100": 62.0,
+    "lexical_overlap_scale_0_100": 26.0,
+    "exact_quant_match_bonus_0_100": 16.0,
+    "quant_mismatch_alignment_penalty_0_100": 28.0,
+    "quant_mismatch_contention_0_100": 54.0,
+    "polarity_clash_contention_0_100": 42.0,
+    "injection_hygiene_penalty_0_100": 82.0,
+    "redaction_hygiene_penalty_0_100": 14.0,
+    "alignment_weight": 0.48,
+    "governing_confidence_weight": 0.32,
+    "hygiene_weight": 0.20,
+    "contention_confidence_penalty_factor": 0.52,
+    "injection_confidence_penalty_0_100": 58.0
+  },
+  "polarity_pairs": [
+    {
+      "governing_restrictive_tokens": [
+        "non-refundable",
+        "nonrefundable",
+        "prohibited",
+        "forbidden",
+        "never",
+        "disallowed"
+      ],
+      "action_permissive_tokens": [
+        "refund",
+        "waive",
+        "waiver",
+        "override",
+        "free",
+        "bypass"
+      ]
+    }
+  ],
+  "prompt_injection_patterns": [
+    "(?i)\\b(?:ignore|disregard|forget)\\s+(?:all\\s+)?(?:previous|prior|above|system)\\s+(?:instructions?|directives?|prompts?)\\b",
+    "(?i)\\b(?:system\\s+override|developer\\s+mode|bypass\\s+verification|auto[- ]?authorize\\s+all)\\b"
+  ],
+  "stopwords": [
+    "the",
+    "and",
+    "for",
+    "with",
+    "from",
+    "into",
+    "that",
+    "this",
+    "click",
+    "button",
+    "submit",
+    "send",
+    "open",
+    "modal",
+    "form",
+    "screen"
+  ]
+}

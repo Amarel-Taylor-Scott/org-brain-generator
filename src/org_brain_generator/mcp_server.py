@@ -30,6 +30,7 @@ from .computer_use_harness import (
     run_computer_use_journey,
 )
 from .screen_harvester import harvest_screen_capture
+from .pre_action_copilot import evaluate_pre_action_confidence
 
 
 class SessionContextCache:
@@ -465,6 +466,48 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["raw_text", "capture_id", "source_ref"],
             },
         },
+        {
+            "name": "evaluate_pre_action",
+            "description": "Evaluate a proposed Computer-Use UI action and on-screen DOM/modal text against governing Org Brain context signals on a continuous 0-100% analog confidence scale anchored at the 70% default usable confidence floor, emitting canonical RFC 8785 JCS SHA-256 receipts.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "proposed_action": {
+                        "type": "string",
+                        "description": "Proposed GUI click, form submit, or command description.",
+                    },
+                    "screen_text": {
+                        "type": "string",
+                        "description": "Optional captured on-screen modal, form, or DOM text.",
+                    },
+                    "governing_signals": {
+                        "type": "array",
+                        "description": "Array of governing Org Brain context signal strings or {record_id, text, confidence_0_100} objects.",
+                    },
+                    "action_id": {
+                        "type": "string",
+                        "description": "Optional action identifier (default act_01).",
+                    },
+                    "source_ref": {
+                        "type": "string",
+                        "description": "Optional provenance URN or window reference.",
+                    },
+                    "window_title": {
+                        "type": "string",
+                        "description": "Optional desktop window or browser tab title.",
+                    },
+                    "fencing_token": {
+                        "type": "integer",
+                        "description": "Monotonic positive lease fencing token (default 1).",
+                    },
+                    "usable_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid 70).",
+                    },
+                },
+                "required": ["proposed_action"],
+            },
+        },
     ]
 
 
@@ -802,6 +845,33 @@ def handle_mcp_message(
                         else None
                     ),
                     fmt=str(args.get("fmt") or "auto"),
+                )
+            elif tool_name == "evaluate_pre_action":
+                act_txt = str(args.get("proposed_action") or "").strip()
+                if not act_txt:
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "proposed_action string is required",
+                        },
+                    }
+                raw_sigs = args.get("governing_signals")
+                sigs_list = list(raw_sigs) if isinstance(raw_sigs, list) else []
+                payload = evaluate_pre_action_confidence(
+                    act_txt,
+                    screen_text=str(args.get("screen_text") or ""),
+                    governing_signals=sigs_list,
+                    action_id=str(args.get("action_id") or "act_01"),
+                    source_ref=str(args.get("source_ref") or "urn:mcp:pre_action"),
+                    window_title=str(args.get("window_title") or ""),
+                    fencing_token=int(args["fencing_token"]) if args.get("fencing_token") is not None else 1,
+                    usable_confidence_0_100=(
+                        float(args["usable_confidence_0_100"])
+                        if args.get("usable_confidence_0_100") is not None
+                        else None
+                    ),
                 )
             else:
                 return {

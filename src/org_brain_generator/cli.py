@@ -92,6 +92,10 @@ from .screen_harvester import (
     harvest_screen_capture,
     load_screen_harvester_grid,
 )
+from .pre_action_copilot import (
+    evaluate_pre_action_confidence,
+    load_pre_action_copilot_grid,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -512,6 +516,28 @@ def _build_parser() -> argparse.ArgumentParser:
     p_hsc.add_argument("--format", default="auto", help="Table format hint (auto, markdown, csv, tsv, html, prose).")
     p_hsc.add_argument("--out", default=None, help="Optional output JSON receipt path.")
     p_hsc.add_argument("--harvester-grid", default=None, help="Optional screen_harvester_grid.json path.")
+
+    p_epa = sub.add_parser(
+        "evaluate-pre-action",
+        help="Evaluate a proposed Computer-Use UI action against governing Org Brain signals on a 0-100% analog scale.",
+    )
+    p_epa.add_argument("--action", required=True, help="Proposed GUI click or action description.")
+    p_epa.add_argument("--screen-text", default="", help="Inline captured on-screen modal or DOM text.")
+    p_epa.add_argument("--screen-file", default=None, help="Optional file path to captured on-screen text.")
+    p_epa.add_argument("--signals-json", default=None, help="Optional JSON file containing array of governing signals.")
+    p_epa.add_argument("--governing-text", action="append", default=None, help="Inline governing signal text (repeatable).")
+    p_epa.add_argument("--action-id", default="act_01", help="Action identifier.")
+    p_epa.add_argument("--source-ref", default="urn:cli:pre_action", help="Provenance URN.")
+    p_epa.add_argument("--window-title", default="", help="Optional window or tab title.")
+    p_epa.add_argument("--fencing-token", type=int, default=1, help="Monotonic positive lease fencing token.")
+    p_epa.add_argument(
+        "--usable-confidence",
+        type=float,
+        default=None,
+        help="Continuous 0-100 usable confidence floor (defaults to grid 70).",
+    )
+    p_epa.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_epa.add_argument("--copilot-grid", default=None, help="Optional pre_action_copilot_grid.json path.")
 
     return parser
 
@@ -1166,6 +1192,38 @@ def main(argv: Sequence[str] | None = None) -> int:
                 usable_confidence_0_100=args.usable_confidence,
                 fmt=str(args.format or "auto"),
                 grid=h_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "evaluate-pre-action":
+            c_grid = load_pre_action_copilot_grid(Path(args.copilot_grid)) if args.copilot_grid else None
+            scr_txt = (
+                Path(args.screen_file).read_text(encoding="utf-8")
+                if args.screen_file
+                else str(args.screen_text or "")
+            )
+            gov_list: list[object] = []
+            if args.signals_json:
+                loaded_sigs = json.loads(Path(args.signals_json).read_text(encoding="utf-8"))
+                if isinstance(loaded_sigs, list):
+                    gov_list.extend(loaded_sigs)
+            if args.governing_text:
+                gov_list.extend(str(x) for x in args.governing_text)
+            receipt = evaluate_pre_action_confidence(
+                str(args.action),
+                screen_text=scr_txt,
+                governing_signals=gov_list,  # type: ignore[arg-type]
+                action_id=str(args.action_id),
+                source_ref=str(args.source_ref),
+                window_title=str(args.window_title or ""),
+                fencing_token=int(args.fencing_token),
+                usable_confidence_0_100=args.usable_confidence,
+                grid=c_grid,
             )
             if args.out:
                 out_path = Path(args.out)

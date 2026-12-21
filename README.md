@@ -115,6 +115,7 @@ org-brain-generator query-portfolio-brain --db ./portfolio_brain.sqlite --query 
 org-brain-generator plan-computer-use-journey --viewport desktop --usable-confidence 70 --out ./journey_plan.json
 org-brain-generator run-computer-use-journey --plan ./journey_plan.json --out-dir ./cu_artifacts --mode http_and_cli_probe
 org-brain-generator harvest-screen-episode --input ./screen_dump.txt --capture-id cap_01 --source-ref urn:capture:window_01 --fencing-token 1 --usable-confidence 70 --out ./screen_receipt.json
+org-brain-generator evaluate-pre-action --action "Click Send $129 Priority Dispatch Quote (2 hours)" --screen-text "Line item: $129" --governing-text "Priority dispatch fee is $129 within 2 hours." --usable-confidence 70 --out ./pre_action.json
 org-brain-generator serve-mcp
 ```
 
@@ -145,6 +146,10 @@ org-brain-generator serve-mcp
 ## Zero-API Computer-Use Screen, DOM, and Table Harvester
 
 `screen_harvester.py` and `config/screen_harvester_grid.json` (`harvest-screen-episode` CLI and `harvest_screen_episode` MCP tool) transform noisy desktop, browser, OCR, and clipboard captures into PII-scrubbed (`OS-14` credential, email, national ID, and Luhn account-number redaction), bi-temporally anchored `0-100` analog Org Brain signals. Signals are partitioned continuously around the `70%` (`70/100`) Default Usable Confidence floor (`usable_signals` vs `manifold_retained_signals` with prompt-injection hazard penalties and fail-closed `human_handoff_required` pauses on authentication/challenge screens) and sealed with canonical RFC 8785 JCS SHA-256 receipts (`universal.computer_use_screen_harvest_receipt.v1`).
+
+## Pre-Action 70% Analog Confidence Co-Pilot Gate
+
+`pre_action_copilot.py` and `config/pre_action_copilot_grid.json` (`evaluate-pre-action` CLI and `evaluate_pre_action` MCP tool) evaluate a proposed Computer-Use UI action and captured on-screen modal/DOM text against governing Org Brain context signals before an autonomous click executes. The gate computes continuous `0-100` `signal_alignment_0_100`, `contention_0_100` (quantitative `$USD`/duration/threshold clashes plus restrictive-vs-permissive polarity clashes), `screen_hygiene_0_100` (prompt-injection hazard and OS-14 secret redaction penalties), and `pre_action_confidence_0_100` relative to the `70%` (`70/100`) Default Usable Confidence floor, sealing canonical RFC 8785 JCS SHA-256 receipts (`universal.computer_use_pre_action_receipt.v1`).
 
 ## Verification
 
