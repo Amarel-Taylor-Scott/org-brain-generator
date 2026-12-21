@@ -112,6 +112,8 @@ org-brain-generator diff-snapshots --base ./snap_v1.json --target ./snap_v2.json
 org-brain-generator diff-snapshots --verify-chain ./delta_001.json ./delta_002.json
 org-brain-generator build-portfolio-brain --manifest ./public_repos.json --db ./portfolio_brain.sqlite
 org-brain-generator query-portfolio-brain --db ./portfolio_brain.sqlite --query "hybrid vector graph mcp memory" --top-k 5 --min-confidence 70
+org-brain-generator plan-computer-use-journey --viewport desktop --usable-confidence 70 --out ./journey_plan.json
+org-brain-generator run-computer-use-journey --plan ./journey_plan.json --out-dir ./cu_artifacts --mode http_and_cli_probe
 org-brain-generator serve-mcp
 ```
 
@@ -134,6 +136,10 @@ org-brain-generator serve-mcp
 ## 384-d Hybrid Vector DB and Typed Property Graph Portfolio Org Brain (70% Default Usable Confidence)
 
 `portfolio_brain.py` and `config/portfolio_brain_grid.json` build and query a pure-stdlib SQLite `384-d` dense Vector DB (`portfolio_vectors`), FTS5 BM25 lexical index (`portfolio_fts`), and Typed Property Graph DB (`portfolio_graph_nodes` across `repository`, `file_artifact`, `use_case`, `domain_cluster`, `surface_primitive`; `portfolio_graph_edges` across `contains_file`, `solves_use_case`, `has_domain_affinity`, `exposes_surface`, `composes_with_repo` [`synergy_0_100`], and `overlaps_scope_contention` [`contention_0_100`]). Every node, edge, and Reciprocal Rank Fusion + 1-hop graph query result emits a continuous `0-100` analog confidence vector (`confidence_0_100`, `semantic_affinity_0_100`, `lexical_affinity_0_100`, `signal_strength_0_100`, `freshness_0_100`, `contention_0_100`) with zero binary epistemic verdict booleans and a **`70%` (`70/100`) Default Usable Confidence** floor (`default_usable_confidence_0_100: 70` in `config/generator_grid.json` and `config/portfolio_brain_grid.json`, continuously configurable `0-100`).
+
+## Computer-Use Visual and Startup-to-Finish Journey Engine
+
+`computer_use_harness.py` and `config/computer_use_grid.json` compile and execute end-to-end Startup-to-Finish journeys across CLI cold-start generation, adversarial smoke verification, loopback Streamable HTTP `/mcp/v1` JSON-RPC 2.0 handshakes, and visual browser Computer-Use interactions (`dry_run_plan`, `http_and_cli_probe`, and `live_playwright` subprocess execution with Set-of-Mark `[1..N]` bounding-box overlays, cursor crosshairs, `(x, y)` clicks, `70%` usable-confidence range-slider drags, DOM horizontal-overflow telemetry, and JS console-error tracking). Every step and journey emits continuous `0-100` analog confidence vectors (`default_usable_confidence_0_100: 70`), hash-chained RFC 8785 JCS `computer_use_tape.jsonl` step tapes, and fail-closed `human_handoff_required` halts whenever any CAPTCHA, Turnstile, hCaptcha, reCAPTCHA, or MFA challenge is detected.
 
 ## Verification
 

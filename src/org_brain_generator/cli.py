@@ -83,6 +83,11 @@ from .portfolio_brain import (
     load_portfolio_brain_grid,
     query_portfolio_org_brain,
 )
+from .computer_use_harness import (
+    compile_startup_to_finish_journey,
+    load_computer_use_grid,
+    run_computer_use_journey,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -389,6 +394,96 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p_pq.add_argument("--out", default=None, help="Optional output JSON path for query receipt.")
     p_pq.add_argument("--portfolio-grid", default=None, help="Optional portfolio_brain_grid.json path.")
+
+    p_cup = sub.add_parser(
+        "plan-computer-use-journey",
+        help="Compile a declarative Startup-to-Finish Computer-Use visual & protocol journey plan.",
+    )
+    p_cup.add_argument(
+        "--target-url",
+        default=None,
+        help="Target HTTPS or loopback base URL (defaults to grid default_target_host).",
+    )
+    p_cup.add_argument(
+        "--skip-local-cli-mcp",
+        action="store_true",
+        help="Omit local CLI cold-start and loopback MCP JSON-RPC startup steps.",
+    )
+    p_cup.add_argument(
+        "--viewport",
+        default="desktop",
+        choices=("desktop", "mobile"),
+        help="Viewport preset regime (default: desktop).",
+    )
+    p_cup.add_argument(
+        "--usable-confidence",
+        type=float,
+        default=None,
+        help="Continuous 0-100 usable confidence floor (defaults to grid 70).",
+    )
+    p_cup.add_argument(
+        "--extra-route",
+        action="append",
+        default=None,
+        help="Optional extra relative or absolute route to navigate and audit (repeatable).",
+    )
+    p_cup.add_argument(
+        "--record-video",
+        action="store_true",
+        help="Enable video capture when executed in live_playwright mode.",
+    )
+    p_cup.add_argument("--out", default=None, help="Optional output JSON path for journey plan.")
+    p_cup.add_argument("--computer-use-grid", default=None, help="Optional computer_use_grid.json path.")
+
+    p_cur = sub.add_parser(
+        "run-computer-use-journey",
+        help="Execute a Computer-Use Startup-to-Finish journey and emit hash-chained tape + 0-100 analog receipt.",
+    )
+    p_cur.add_argument(
+        "--plan",
+        default=None,
+        help="Path to journey plan JSON file (when omitted, compiles a Startup-to-Finish plan automatically).",
+    )
+    p_cur.add_argument(
+        "--target-url",
+        default=None,
+        help="Target HTTPS or loopback base URL when compiling plan on the fly.",
+    )
+    p_cur.add_argument(
+        "--out-dir",
+        required=True,
+        help="Output directory for computer_use_tape.jsonl, journey_receipt.json, and screenshots.",
+    )
+    p_cur.add_argument(
+        "--mode",
+        default="http_and_cli_probe",
+        choices=("dry_run_plan", "http_and_cli_probe", "live_playwright"),
+        help="Execution mode (default: http_and_cli_probe).",
+    )
+    p_cur.add_argument(
+        "--skip-local-cli-mcp",
+        action="store_true",
+        help="Omit local CLI cold-start and loopback MCP JSON-RPC startup steps when compiling on the fly.",
+    )
+    p_cur.add_argument(
+        "--viewport",
+        default="desktop",
+        choices=("desktop", "mobile"),
+        help="Viewport preset regime when compiling on the fly (default: desktop).",
+    )
+    p_cur.add_argument(
+        "--usable-confidence",
+        type=float,
+        default=None,
+        help="Continuous 0-100 usable confidence floor (defaults to grid 70).",
+    )
+    p_cur.add_argument(
+        "--record-video",
+        action="store_true",
+        help="Enable video capture when running in live_playwright mode.",
+    )
+    p_cur.add_argument("--out", default=None, help="Optional extra JSON output path for journey receipt.")
+    p_cur.add_argument("--computer-use-grid", default=None, help="Optional computer_use_grid.json path.")
 
     return parser
 
@@ -972,6 +1067,50 @@ def main(argv: Sequence[str] | None = None) -> int:
                 top_k=args.top_k,
                 min_confidence_0_100=args.min_confidence,
                 grid=p_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "plan-computer-use-journey":
+            cu_grid = load_computer_use_grid(Path(args.computer_use_grid)) if args.computer_use_grid else None
+            plan = compile_startup_to_finish_journey(
+                args.target_url,
+                include_local_cli_and_mcp=not bool(args.skip_local_cli_mcp),
+                viewport_regime=str(args.viewport),
+                usable_confidence_0_100=args.usable_confidence,
+                extra_routes=args.extra_route,
+                record_video=bool(args.record_video),
+                grid=cu_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(plan, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(plan, indent=indent)
+            return 0
+
+        if args.command == "run-computer-use-journey":
+            cu_grid = load_computer_use_grid(Path(args.computer_use_grid)) if args.computer_use_grid else None
+            if args.plan:
+                plan_input: object = Path(args.plan)
+            else:
+                plan_input = compile_startup_to_finish_journey(
+                    args.target_url,
+                    include_local_cli_and_mcp=not bool(args.skip_local_cli_mcp),
+                    viewport_regime=str(args.viewport),
+                    usable_confidence_0_100=args.usable_confidence,
+                    record_video=bool(args.record_video),
+                    grid=cu_grid,
+                )
+            receipt = run_computer_use_journey(
+                plan_input,  # type: ignore[arg-type]
+                Path(args.out_dir),
+                mode=str(args.mode),
+                grid=cu_grid,
             )
             if args.out:
                 out_path = Path(args.out)

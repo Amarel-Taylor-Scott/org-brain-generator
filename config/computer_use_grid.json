@@ -1,0 +1,185 @@
+{
+  "schema_id": "universal.computer_use_grid.v1",
+  "plan_schema_id": "universal.computer_use_journey_plan.v1",
+  "receipt_schema_id": "universal.computer_use_journey_receipt.v1",
+  "tape_step_schema_id": "universal.computer_use_tape_step.v1",
+  "generation": 1,
+  "epistemic_defaults": {
+    "default_usable_confidence_0_100": 70.0,
+    "analog_min_0_100": 0.0,
+    "analog_max_0_100": 100.0,
+    "round_digits": 2,
+    "json_indent": 2,
+    "genesis_prev_sha256_fill": "0",
+    "sha256_hex_length": 64,
+    "id_hash_prefix_chars": 16
+  },
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "device_scale_factor": 1,
+      "is_mobile": false
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "device_scale_factor": 2,
+      "is_mobile": true
+    }
+  },
+  "som_overlay": {
+    "max_som_marks": 64,
+    "min_box_px": 8,
+    "interactive_selector": "a[href], button, input, select, textarea, summary, [role='button'], [role='slider'], [tabindex]",
+    "badge_font_px": 11,
+    "border_px": 2,
+    "crosshair_radius_px": 12,
+    "crosshair_stroke_px": 2,
+    "badge_bg_rgba": "rgba(220, 38, 38, 0.92)",
+    "border_rgba": "rgba(220, 38, 38, 0.88)",
+    "crosshair_rgba": "rgba(239, 68, 68, 0.95)",
+    "label_max_chars": 80
+  },
+  "supported_actions": [
+    "navigate",
+    "som_click",
+    "pixel_click",
+    "type_text",
+    "set_range_slider",
+    "press_key",
+    "scroll_wheel",
+    "capture_screenshot",
+    "probe_http_json",
+    "probe_mcp_jsonrpc",
+    "exec_cli_subcommand"
+  ],
+  "execution_modes": [
+    "dry_run_plan",
+    "http_and_cli_probe",
+    "live_playwright"
+  ],
+  "step_confidence_weights": {
+    "visual_layout_weight": 0.25,
+    "interaction_weight": 0.25,
+    "console_cleanliness_weight": 0.20,
+    "overflow_free_weight": 0.15,
+    "analog_hygiene_weight": 0.15
+  },
+  "analog_scoring": {
+    "dry_run_prior_confidence_0_100": 76.0,
+    "non_browser_visual_baseline_0_100": 92.0,
+    "http_fallback_visual_prior_0_100": 84.0,
+    "playwright_visual_base_0_100": 96.0,
+    "http_status_ok_min": 200,
+    "http_status_ok_max": 299,
+    "http_status_redirect_max": 399,
+    "http_ok_interaction_0_100": 96.0,
+    "http_redirect_interaction_0_100": 80.0,
+    "http_error_interaction_0_100": 15.0,
+    "cli_zero_exit_interaction_0_100": 98.0,
+    "cli_nonzero_exit_interaction_0_100": 10.0,
+    "mcp_valid_rpc_interaction_0_100": 97.0,
+    "mcp_error_rpc_interaction_0_100": 18.0,
+    "playwright_action_ok_0_100": 97.0,
+    "playwright_action_fallback_0_100": 74.0,
+    "playwright_action_error_0_100": 12.0,
+    "console_error_penalty_per_item_0_100": 22.0,
+    "overflow_px_penalty_scale_0_100": 1.5,
+    "overflow_tolerance_px": 2,
+    "hygiene_violation_penalty_0_100": 45.0,
+    "som_zero_marks_penalty_0_100": 14.0,
+    "slider_value_tolerance": 1.0,
+    "slider_mismatch_penalty_0_100": 24.0
+  },
+  "network": {
+    "default_target_scheme": "https",
+    "default_target_host": "teleionlabs.com",
+    "allowed_remote_schemes": [
+      "https"
+    ],
+    "allowed_loopback_schemes": [
+      "http",
+      "https"
+    ],
+    "allowed_loopback_hosts": [
+      "127.0.0.1",
+      "localhost",
+      "::1"
+    ],
+    "blocked_ports": [
+      11434
+    ],
+    "blocked_host_substrings_hex": [
+      "6f6c6c616d61"
+    ],
+    "http_timeout_seconds": 15,
+    "cli_timeout_seconds": 30,
+    "playwright_timeout_ms": 15000,
+    "playwright_settle_ms": 120,
+    "playwright_subprocess_timeout_seconds": 90,
+    "max_body_snippet_chars": 4096,
+    "user_agent": "org-brain-generator-computer-use/0.9"
+  },
+  "human_handoff_gate": {
+    "handoff_trigger_threshold_0_100": 50.0,
+    "single_marker_confidence_0_100": 88.0,
+    "multi_marker_bonus_0_100": 6.0,
+    "challenge_header_confidence_0_100": 95.0,
+    "clean_page_handoff_confidence_0_100": 0.0,
+    "handoff_step_confidence_0_100": 0.0,
+    "challenge_header_keys": [
+      "cf-mitigated",
+      "x-captcha-required",
+      "x-mfa-required",
+      "x-human-verification"
+    ],
+    "human_handoff_challenge_markers": [
+      "g-recaptcha",
+      "recaptcha/api",
+      "h-captcha",
+      "hcaptcha.com",
+      "cf-turnstile",
+      "cf_chl_opt",
+      "turnstile/v0",
+      "altcha-widget",
+      "verify you are human",
+      "confirm you are human",
+      "are you a human",
+      "complete the security check",
+      "security challenge required",
+      "enter your authentication code",
+      "two-factor authentication",
+      "multi-factor authentication",
+      "one-time passcode"
+    ],
+    "human_handoff_challenge_markers_hex": [
+      "6368616c6c656e6765732e636c6f7564666c6172652e636f6d",
+      "63646e2d6367692f6368616c6c656e67652d706c6174666f726d"
+    ]
+  },
+  "journey_template": {
+    "default_preset": "solo_local_sqlite",
+    "default_mcp_endpoint_token": "auto_loopback_mcp",
+    "default_mcp_contention_id": "startup_journey_sla_check",
+    "default_mcp_support_0_100": 84.0,
+    "default_mcp_refutation_0_100": 26.0,
+    "default_som_target_mark": 1,
+    "default_slider_selector": "input[type='range'], [role='slider']",
+    "default_input_selector": "input[type='search'], input[type='text'], textarea",
+    "default_query_text": "hybrid vector graph analog confidence",
+    "default_press_key": "Enter",
+    "default_scroll_dx": 0,
+    "default_scroll_dy": 280,
+    "default_click_x_ratio": 0.5,
+    "default_click_y_ratio": 0.35,
+    "slider_default_min": 0.0,
+    "slider_default_max": 100.0,
+    "slider_drag_steps": 6,
+    "tape_filename": "computer_use_tape.jsonl",
+    "receipt_filename": "journey_receipt.json",
+    "screenshots_dirname": "screenshots",
+    "videos_dirname": "videos",
+    "workspace_dirname": "cold_start_workspace"
+  }
+}

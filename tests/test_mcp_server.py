@@ -23,7 +23,7 @@ def test_mcp_initialize_ping_notification_and_tool_list() -> None:
     init_resp = handle_mcp_message({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
     assert init_resp is not None
     assert init_resp["result"]["serverInfo"]["name"] == "org-brain-generator"
-    assert init_resp["result"]["serverInfo"]["version"] == "0.8.0"
+    assert init_resp["result"]["serverInfo"]["version"] == "0.9.0"
 
     assert handle_mcp_message({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
 
@@ -34,10 +34,12 @@ def test_mcp_initialize_ping_notification_and_tool_list() -> None:
     assert list_resp is not None
     names = {t["name"] for t in list_resp["result"]["tools"]}
     assert names == {t["name"] for t in list_mcp_tools()}
-    assert len(names) == 12
+    assert len(names) == 14
     assert "diff_workspace_snapshots" in names
     assert "build_portfolio_org_brain" in names
     assert "query_portfolio_org_brain" in names
+    assert "plan_computer_use_journey" in names
+    assert "run_computer_use_journey" in names
 
 
 def test_mcp_tools_call_presets_contention_tagging_situations_and_tier_fit() -> None:

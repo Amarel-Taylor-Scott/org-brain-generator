@@ -1,6 +1,6 @@
 ---
 name: org-brain-generator
-description: Pure-stdlib generator for self-contained, tenant-isolated Org Brain workspaces across 6 composable axes and 7 presets, plus continuous 0-100 analog epistemic confidence grading (70% default usable confidence floor), 384-d hybrid vector + property graph portfolio Org Brains, 120.8B-context question-set catalogs, bi-temporal episode ingestion, analog entity extraction, RFC 8785 delta sync, and Obsidian vault sync.
+description: Pure-stdlib generator for self-contained, tenant-isolated Org Brain workspaces across 6 composable axes and 7 presets, plus continuous 0-100 analog epistemic confidence grading (70% default usable confidence floor), 384-d hybrid vector + property graph portfolio Org Brains, 120.8B-context question-set catalogs, bi-temporal episode ingestion, analog entity extraction, RFC 8785 delta sync, Computer-Use startup-to-finish visual journeys, and Obsidian vault sync.
 ---
 
 # org-brain-generator
@@ -27,7 +27,7 @@ Use this skill when generating a standalone Org Brain workspace from a declarati
 - `handshake_and_auth`: `none_loopback`, `scoped_api_key_slots`, `tenant_handshake_v1`.
 - Presets: `solo_local_sqlite`, `edge_serverless_stack`, `self_hosted_sovereign`, `multi_tenant_agency_fleet`, `research_verification_brain`, `hybrid_local_plus_edge_sync`, `zero_llm_airgapped_catalog`.
 
-## Complete 42-Subcommand CLI Reference
+## Complete 44-Subcommand CLI Reference
 
 ### 1. Workspace Blueprint and Adversarial Smoke Commands (`6`)
 ```bash
@@ -72,7 +72,7 @@ org-brain-generator qset-readiness --db /tmp/question_sets_200k.sqlite --org-id 
 org-brain-generator qset-explorer --db /tmp/question_sets_200k.sqlite --out-html /tmp/QUESTION_SET_EXPLORER.html
 ```
 
-### 5. Virtual Fleet, Canonical Onboarding, Episode Ingest, Entity Extraction, Delta Sync, Portfolio Vector+Graph Brain, Obsidian Vault, Edge Export, and MCP Commands (`15`)
+### 5. Virtual Fleet, Canonical Onboarding, Episode Ingest, Entity Extraction, Delta Sync, Portfolio Vector+Graph Brain, Computer-Use Journeys, Obsidian Vault, Edge Export, and MCP Commands (`17`)
 ```bash
 org-brain-generator org-fleet-build --db /tmp/virtual_org_fleet.sqlite --count 1000
 org-brain-generator org-fleet-export-tree --db /tmp/virtual_org_fleet.sqlite --org-id org_0 --out-dir /tmp/org_tree
@@ -89,6 +89,8 @@ org-brain-generator diff-snapshots --base /tmp/snap_v1.json --target /tmp/snap_v
 org-brain-generator diff-snapshots --verify-chain /tmp/delta_001.json /tmp/delta_002.json
 org-brain-generator build-portfolio-brain --manifest /tmp/public_repos.json --db /tmp/portfolio_brain.sqlite
 org-brain-generator query-portfolio-brain --db /tmp/portfolio_brain.sqlite --query "hybrid vector graph mcp memory" --top-k 5 --min-confidence 70
+org-brain-generator plan-computer-use-journey --viewport desktop --usable-confidence 70 --out /tmp/cu_plan.json
+org-brain-generator run-computer-use-journey --plan /tmp/cu_plan.json --out-dir /tmp/cu_run --mode http_and_cli_probe
 org-brain-generator serve-mcp --transport stdio
 org-brain-generator serve-mcp --transport http --host 127.0.0.1 --port 8765
 ```

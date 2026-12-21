@@ -25,6 +25,10 @@ from .episode_ingest import ingest_bitemporal_episode
 from .grid_runtime import NodeGrid, load_grid
 from .portfolio_brain import build_portfolio_org_brain, query_portfolio_org_brain
 from .situation_matrix import prioritize_for_business
+from .computer_use_harness import (
+    compile_startup_to_finish_journey,
+    run_computer_use_journey,
+)
 
 
 class SessionContextCache:
@@ -334,6 +338,82 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["db_path", "query_text"],
             },
         },
+        {
+            "name": "plan_computer_use_journey",
+            "description": "Compile a declarative Startup-to-Finish Computer-Use journey plan covering CLI cold-start, loopback /mcp/v1 JSON-RPC, Set-of-Mark [1..N] visual grounding, 70% usable-confidence slider interaction, and fail-closed human-handoff challenge gates.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "target_base_url": {
+                        "type": "string",
+                        "description": "Optional HTTPS or loopback base URL (defaults to grid default_target_host).",
+                    },
+                    "include_local_cli_and_mcp": {
+                        "type": "boolean",
+                        "description": "Include local CLI cold-start and loopback MCP JSON-RPC startup steps (default: true).",
+                    },
+                    "viewport_regime": {
+                        "type": "string",
+                        "description": "Viewport preset regime (desktop or mobile).",
+                    },
+                    "usable_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid 70).",
+                    },
+                    "extra_routes": {
+                        "type": "array",
+                        "items": {"type": "string"},
+                        "description": "Optional list of extra routes to navigate and visually audit.",
+                    },
+                    "record_video": {
+                        "type": "boolean",
+                        "description": "Record video when later executed in live_playwright mode.",
+                    },
+                },
+            },
+        },
+        {
+            "name": "run_computer_use_journey",
+            "description": "Execute a Computer-Use Startup-to-Finish journey (dry_run_plan, http_and_cli_probe, or live_playwright) and emit hash-chained computer_use_tape.jsonl and 0-100 analog journey_receipt.json.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "output_dir": {
+                        "type": "string",
+                        "description": "Directory for computer_use_tape.jsonl, journey_receipt.json, and screenshots.",
+                    },
+                    "journey_plan": {
+                        "type": "object",
+                        "description": "Optional precompiled journey plan object (alternative to journey_plan_path or target_base_url).",
+                    },
+                    "journey_plan_path": {
+                        "type": "string",
+                        "description": "Optional path to precompiled journey plan JSON file.",
+                    },
+                    "target_base_url": {
+                        "type": "string",
+                        "description": "Optional HTTPS or loopback base URL when compiling plan automatically.",
+                    },
+                    "mode": {
+                        "type": "string",
+                        "description": "Execution mode: dry_run_plan, http_and_cli_probe, or live_playwright.",
+                    },
+                    "include_local_cli_and_mcp": {
+                        "type": "boolean",
+                        "description": "Include CLI cold-start and loopback MCP JSON-RPC startup steps when compiling automatically.",
+                    },
+                    "viewport_regime": {
+                        "type": "string",
+                        "description": "Viewport regime (desktop or mobile) when compiling automatically.",
+                    },
+                    "usable_confidence_0_100": {
+                        "type": "number",
+                        "description": "Continuous 0-100 usable confidence floor (defaults to grid 70).",
+                    },
+                },
+                "required": ["output_dir"],
+            },
+        },
     ]
 
 
@@ -596,6 +676,48 @@ def handle_mcp_message(
                         if args.get("min_confidence_0_100") is not None
                         else None
                     ),
+                )
+            elif tool_name == "plan_computer_use_journey":
+                extra_r = args.get("extra_routes")
+                payload = compile_startup_to_finish_journey(
+                    str(args["target_base_url"]) if args.get("target_base_url") is not None else None,
+                    include_local_cli_and_mcp=bool(args.get("include_local_cli_and_mcp", True)),
+                    viewport_regime=str(args.get("viewport_regime") or "desktop"),
+                    usable_confidence_0_100=(
+                        float(args["usable_confidence_0_100"])
+                        if args.get("usable_confidence_0_100") is not None
+                        else None
+                    ),
+                    extra_routes=[str(x) for x in extra_r] if isinstance(extra_r, list) else None,
+                    record_video=bool(args.get("record_video", False)),
+                )
+            elif tool_name == "run_computer_use_journey":
+                out_d = str(args.get("output_dir") or "").strip()
+                if not out_d:
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {"code": err_bad_params, "message": "output_dir is required"},
+                    }
+                if isinstance(args.get("journey_plan"), Mapping):
+                    plan_obj: Any = args["journey_plan"]
+                elif args.get("journey_plan_path"):
+                    plan_obj = Path(str(args["journey_plan_path"]))
+                else:
+                    plan_obj = compile_startup_to_finish_journey(
+                        str(args["target_base_url"]) if args.get("target_base_url") is not None else None,
+                        include_local_cli_and_mcp=bool(args.get("include_local_cli_and_mcp", True)),
+                        viewport_regime=str(args.get("viewport_regime") or "desktop"),
+                        usable_confidence_0_100=(
+                            float(args["usable_confidence_0_100"])
+                            if args.get("usable_confidence_0_100") is not None
+                            else None
+                        ),
+                    )
+                payload = run_computer_use_journey(
+                    plan_obj,
+                    Path(out_d),
+                    mode=str(args.get("mode") or "http_and_cli_probe"),
                 )
             else:
                 return {

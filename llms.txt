@@ -3,7 +3,7 @@
 > Pure-stdlib Python 3.10+ Org Brain generator producing self-contained, tenant-isolated workspaces across 7 presets and 6 composable stack axes, backed by a continuous 0-100 analog epistemic engine, a 120.8B-context multi-probe question-set factory, a zero-dependency JSON-RPC 2.0 STDIO MCP server, and a 1-command bulk-upsert cloud exporter.
 
 ## Key Artifacts
-- [README.md](README.md): Architecture, 7 composable presets, 6 adversarial smoke tests, and 42 CLI subcommands.
+- [README.md](README.md): Architecture, 7 composable presets, 6 adversarial smoke tests, and 44 CLI subcommands.
 - [SKILL.md](SKILL.md): Complete agent skill reference and guardrails.
 - [OPEN_CORE_MODEL.md](OPEN_CORE_MODEL.md): MIT open-core boundary vs managed multi-vault edge hosting.
 - [server.json](server.json): MCP Registry discovery manifest (`org-brain-generator serve-mcp`).

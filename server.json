@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "io.github.Amarel-Taylor-Scott/org-brain-generator",
-  "description": "Pure-stdlib Org Brain workspace generator, 0-100 analog epistemic contention engine, 120.8B-context situation prioritizer, 384-d hybrid vector + property graph portfolio brain, bi-temporal episode ingester, analog entity extractor, RFC 8785 delta synchronizer, and STDIO/loopback-HTTP MCP server.",
-  "version": "0.8.0",
+  "description": "Pure-stdlib Org Brain workspace generator, 0-100 analog epistemic contention engine, 120.8B-context situation prioritizer, 384-d hybrid vector + property graph portfolio brain, bi-temporal episode ingester, analog entity extractor, RFC 8785 delta synchronizer, Computer-Use startup-to-finish journey engine, and STDIO/loopback-HTTP MCP server.",
+  "version": "0.9.0",
   "repository": {
     "url": "https://github.com/Amarel-Taylor-Scott/org-brain-generator",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "org-brain-generator",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "runtimeHint": "python3",
       "transport": {
         "type": "stdio"

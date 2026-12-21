@@ -137,6 +137,14 @@ from .portfolio_brain import (
     query_portfolio_org_brain,
     semantic_affinity_0_100,
 )
+from .computer_use_harness import (
+    compile_startup_to_finish_journey,
+    detect_human_handoff_gate,
+    load_computer_use_grid,
+    run_computer_use_journey,
+    validate_computer_use_url,
+    verify_computer_use_tape,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -145,7 +153,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
 
 __all__ = [
     "__version__",
@@ -191,6 +199,7 @@ __all__ = [
     "check_combo_compatibility",
     "clamp_analog_axis",
     "collapse_echo_mentions",
+    "compile_startup_to_finish_journey",
     "compare_contexts",
     "compute_jcs_sha256",
     "compute_org_readiness_profile",
@@ -198,6 +207,7 @@ __all__ = [
     "cosine_similarity_0_100",
     "create_loopback_mcp_http_server",
     "describe_matrix_universe",
+    "detect_human_handoff_gate",
     "diff_workspace_snapshots",
     "embed_text_deterministic",
     "embed_text_vector",
@@ -226,6 +236,7 @@ __all__ = [
     "list_question_sets",
     "load_analog_grid",
     "load_blueprint",
+    "load_computer_use_grid",
     "load_config",
     "load_delta_sync_grid",
     "load_edge_exporter_grid",
@@ -251,6 +262,7 @@ __all__ = [
     "render_vault_note_markdown",
     "resolve_analog_grid_path",
     "resolve_analog_regime",
+    "run_computer_use_journey",
     "run_contention_benchmark",
     "run_smoke_test",
     "score_profile",
@@ -264,6 +276,8 @@ __all__ = [
     "synthesize_question_set",
     "tag_and_label_analog",
     "validate_blueprint",
+    "validate_computer_use_url",
     "validate_extraction_endpoint",
+    "verify_computer_use_tape",
     "verify_delta_chain",
 ]
