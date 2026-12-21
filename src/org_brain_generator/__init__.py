@@ -168,6 +168,15 @@ from .public_footprint_clone import (
     run_clone_refinement_trial,
     synthesize_public_clone,
 )
+from .discovery_pool import (
+    build_multidim_assertion,
+    compute_brier_and_ece,
+    load_discovery_pool_grid,
+    plan_non_linear_discovery_pool,
+    reconcile_competing_assertions,
+    resolve_discovery_pool_grid_path,
+    score_discovery_priority,
+)
 from .virtual_org_factory import (
     build_virtual_org_fleet,
     export_sharded_drive_packs,
@@ -176,7 +185,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.13.0"
+__version__ = "0.14.0"
 
 __all__ = [
     "__version__",
@@ -318,4 +327,11 @@ __all__ = [
     "resolve_public_clone_grid_path",
     "run_clone_refinement_trial",
     "synthesize_public_clone",
+    "build_multidim_assertion",
+    "compute_brier_and_ece",
+    "load_discovery_pool_grid",
+    "plan_non_linear_discovery_pool",
+    "reconcile_competing_assertions",
+    "resolve_discovery_pool_grid_path",
+    "score_discovery_priority",
 ]

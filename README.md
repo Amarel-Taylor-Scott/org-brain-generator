@@ -155,6 +155,10 @@ org-brain-generator serve-mcp
 
 `public_footprint_clone.py` and `config/public_footprint_clone_grid.json` (`synthesize-public-clone`, `classify-org-artifact`, `run-clone-trial` CLI commands and `synthesize_public_clone`, `classify_org_artifact`, `evaluate_explicit_transition` MCP tools) build a skeletal `0-100` analog Org Brain from public web footprints (HTML, HTTP headers, JSON-LD) and public registry records, route paired explicit discovery questions (ranked by Expected Information Gain) and implicit background classification questions across `edge_agent_loop`, `managed_cloud_loop`, or `hybrid_dual_loop`, classify both full files and metadata-only stubs across `8` universal artifact classes with continuous `canonical_vs_draft_0_100` scoring, and govern all onboarding transitions (`adopt_existing_clone`, `start_from_template`, `crawl_public_footprint`) via an explicit declarative transition table with RFC 8785 JCS SHA-256 receipts (zero implicit state machines).
 
+## Non-Linear Persistent Discovery Pool, 6-Axis Assertions, and Deterministic Security (v0.14.0)
+
+`discovery_pool.py` and `config/non_linear_discovery_pool_grid.json` (`plan-discovery-pool`, `reconcile-assertions` CLI commands and `plan_non_linear_discovery_pool`, `reconcile_competing_assertions` MCP tools) replace rigid linear workflows with an independently executable concurrent discovery pool prioritized via `P(q) = (V(q) * I(q) * R(q) * U(q)) / (C(q) + eps)` across `12` formal question families and `8` recursive signal-triggered discovery rules. Every assertion carries `6` continuous `0-100` uncertainty axes (`confidence`, `source_authority`, `freshness`, `independent_corroboration`, `entity_resolution`, `operational_relevance`), explicit `unknown_unobserved` separation from `0`, non-destructive competing-assertion preservation, `5` customer-controlled document retention modes (`reference_only` through `full_document`), Brier/ECE calibration metrics, and fail-closed deterministic authorization scope gates.
+
 ## Verification
 
 ```bash

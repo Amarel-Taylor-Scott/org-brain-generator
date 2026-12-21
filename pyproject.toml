@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "org-brain-generator"
-version = "0.13.0"
+version = "0.14.0"
 description = "Pure-stdlib, domain-agnostic generator that builds self-contained Org Brain workspaces from declarative blueprints with executable multi-tenant isolation and adversarial smoke tests."
 readme = "README.md"
 license = "MIT"
@@ -50,6 +50,7 @@ org_brain_generator = ["templates/*"]
     "config/pre_action_copilot_grid.json",
     "config/vault_sweeper_grid.json",
     "config/public_footprint_clone_grid.json",
+    "config/non_linear_discovery_pool_grid.json",
 ]
 "share/org_brain_generator/examples/blueprints" = [
     "examples/blueprints/solo_local_sqlite.json",

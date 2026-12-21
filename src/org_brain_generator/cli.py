@@ -108,6 +108,11 @@ from .public_footprint_clone import (
     run_clone_refinement_trial,
     synthesize_public_clone,
 )
+from .discovery_pool import (
+    load_discovery_pool_grid,
+    plan_non_linear_discovery_pool,
+    reconcile_competing_assertions,
+)
 
 
 def _emit_json(payload: object, indent: int) -> None:
@@ -605,6 +610,25 @@ def _build_parser() -> argparse.ArgumentParser:
     p_rct.add_argument("--usable-confidence", type=float, default=None, help="Continuous 0-100 usable confidence floor (defaults to grid 70).")
     p_rct.add_argument("--out", default=None, help="Optional output JSON receipt path.")
     p_rct.add_argument("--clone-grid", default=None, help="Optional public_footprint_clone_grid.json path.")
+
+    p_dp = sub.add_parser(
+        "plan-discovery-pool",
+        help="Plan a non-linear concurrent discovery pool scored by P(q) = (V*I*R*U)/(C+eps) with deterministic security scopes.",
+    )
+    p_dp.add_argument("pool_input_json", help="Path to JSON containing entity_id, observed_signals, optional candidate_tasks and authorized_scopes.")
+    p_dp.add_argument("--representation-tier", default="public_data_twin", help="synthetic_organization | archetype_template | public_data_twin | living_organizational_brain.")
+    p_dp.add_argument("--retention-mode", default="structured_assertions", help="reference_only | metadata_only | semantic_summary | structured_assertions | full_document.")
+    p_dp.add_argument("--batch-size", type=int, default=None, help="Max concurrent executable tasks to emit.")
+    p_dp.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_dp.add_argument("--pool-grid", default=None, help="Optional non_linear_discovery_pool_grid.json path.")
+
+    p_ra = sub.add_parser(
+        "reconcile-assertions",
+        help="Preserve competing 6-axis analog assertions without silent overwrite and emit disambiguation triggers.",
+    )
+    p_ra.add_argument("assertions_json", help="Path to JSON array of 6-axis assertions.")
+    p_ra.add_argument("--out", default=None, help="Optional output JSON receipt path.")
+    p_ra.add_argument("--pool-grid", default=None, help="Optional non_linear_discovery_pool_grid.json path.")
 
     return parser
 
@@ -1381,6 +1405,39 @@ def main(argv: Sequence[str] | None = None) -> int:
                 usable_confidence_0_100=args.usable_confidence,
                 grid=c_grid,
             )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "plan-discovery-pool":
+            d_grid = load_discovery_pool_grid(Path(args.pool_grid)) if args.pool_grid else None
+            p_obj = json.loads(Path(args.pool_input_json).read_text(encoding="utf-8"))
+            receipt = plan_non_linear_discovery_pool(
+                entity_id=str(p_obj.get("entity_id") or ""),
+                representation_tier=str(args.representation_tier),
+                observed_signals=p_obj.get("observed_signals"),
+                candidate_tasks=p_obj.get("candidate_tasks"),
+                authorized_scopes=p_obj.get("authorized_scopes"),
+                retention_mode=str(args.retention_mode),
+                batch_size=args.batch_size,
+                grid=d_grid,
+            )
+            if args.out:
+                out_path = Path(args.out)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json.dumps(receipt, indent=indent) + "\n", encoding="utf-8")
+            _emit_json(receipt, indent=indent)
+            return 0
+
+        if args.command == "reconcile-assertions":
+            d_grid = load_discovery_pool_grid(Path(args.pool_grid)) if args.pool_grid else None
+            a_obj = json.loads(Path(args.assertions_json).read_text(encoding="utf-8"))
+            if not isinstance(a_obj, list):
+                raise ValueError("assertions-json must contain a JSON array")
+            receipt = reconcile_competing_assertions(a_obj, grid=d_grid)
             if args.out:
                 out_path = Path(args.out)
                 out_path.parent.mkdir(parents=True, exist_ok=True)

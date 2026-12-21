@@ -37,6 +37,10 @@ from .public_footprint_clone import (
     evaluate_explicit_transition,
     synthesize_public_clone,
 )
+from .discovery_pool import (
+    plan_non_linear_discovery_pool,
+    reconcile_competing_assertions,
+)
 
 
 class SessionContextCache:
@@ -634,6 +638,34 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["current_stage", "trigger_event"],
             },
         },
+        {
+            "name": "plan_non_linear_discovery_pool",
+            "description": "Plan an independently executable concurrent discovery pool scored by P(q) = (V*I*R*U)/(C+eps) with recursive signal triggers, 5 customer retention modes, and fail-closed deterministic authorization scopes.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "entity_id": {"type": "string"},
+                    "representation_tier": {"type": "string"},
+                    "observed_signals": {"type": "array", "items": {"type": "object"}},
+                    "candidate_tasks": {"type": "array", "items": {"type": "object"}},
+                    "authorized_scopes": {"type": "array", "items": {"type": "string"}},
+                    "retention_mode": {"type": "string"},
+                    "batch_size": {"type": "integer"},
+                },
+                "required": ["entity_id"],
+            },
+        },
+        {
+            "name": "reconcile_competing_assertions",
+            "description": "Preserve competing 6-axis analog assertions (confidence, authority, freshness, corroboration, resolution, relevance) without silent overwrite and emit contradiction-disambiguation triggers.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "assertions": {"type": "array", "items": {"type": "object"}},
+                },
+                "required": ["assertions"],
+            },
+        },
     ]
 
 
@@ -1097,6 +1129,32 @@ def handle_mcp_message(
                     provided_artifacts=list(args.get("provided_artifacts") or []),
                     execution_topology=str(args.get("execution_topology") or "hybrid_dual_loop"),
                 )
+            elif tool_name == "plan_non_linear_discovery_pool":
+                eid_arg = str(args.get("entity_id") or "").strip()
+                if not eid_arg:
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {"code": err_bad_params, "message": "entity_id is required"},
+                    }
+                payload = plan_non_linear_discovery_pool(
+                    entity_id=eid_arg,
+                    representation_tier=str(args.get("representation_tier") or "public_data_twin"),
+                    observed_signals=args.get("observed_signals"),
+                    candidate_tasks=args.get("candidate_tasks"),
+                    authorized_scopes=args.get("authorized_scopes"),
+                    retention_mode=str(args.get("retention_mode") or "structured_assertions"),
+                    batch_size=int(args["batch_size"]) if args.get("batch_size") is not None else None,
+                )
+            elif tool_name == "reconcile_competing_assertions":
+                a_arg = args.get("assertions")
+                if not isinstance(a_arg, list):
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {"code": err_bad_params, "message": "assertions array is required"},
+                    }
+                payload = reconcile_competing_assertions(a_arg)
             else:
                 return {
                     "jsonrpc": jsonrpc_ver,

@@ -1,0 +1,221 @@
+{
+  "schema_id": "universal.non_linear_discovery_pool_grid.v1",
+  "pool_receipt_schema_id": "universal.discovery_pool_dispatch_receipt.v1",
+  "assertion_receipt_schema_id": "universal.multidim_assertion_graph_receipt.v1",
+  "benchmark_receipt_schema_id": "universal.discovery_strategy_benchmark_receipt.v1",
+  "default_usable_confidence_0_100": 70.0,
+  "limits": {
+    "analog_min": 0.0,
+    "analog_max": 100.0,
+    "round_digits": 2,
+    "priority_epsilon": 0.05,
+    "max_pool_tasks": 250,
+    "max_batch_size": 25,
+    "default_batch_size": 8,
+    "unknown_interval_low_0_100": 0.0,
+    "unknown_interval_high_0_100": 100.0,
+    "default_half_width_divisor": 2.5,
+    "min_half_width_0_100": 3.0,
+    "max_half_width_0_100": 45.0,
+    "brier_scale_divisor": 100.0,
+    "ece_bin_count": 10
+  },
+  "retention_modes": [
+    {
+      "mode_id": "reference_only",
+      "retains_raw_body": false,
+      "retains_metadata": false,
+      "retains_embeddings": false,
+      "retains_assertions": false,
+      "privacy_score_0_100": 98.0
+    },
+    {
+      "mode_id": "metadata_only",
+      "retains_raw_body": false,
+      "retains_metadata": true,
+      "retains_embeddings": false,
+      "retains_assertions": false,
+      "privacy_score_0_100": 92.0
+    },
+    {
+      "mode_id": "semantic_summary",
+      "retains_raw_body": false,
+      "retains_metadata": true,
+      "retains_embeddings": true,
+      "retains_assertions": false,
+      "privacy_score_0_100": 84.0
+    },
+    {
+      "mode_id": "structured_assertions",
+      "retains_raw_body": false,
+      "retains_metadata": true,
+      "retains_embeddings": true,
+      "retains_assertions": true,
+      "privacy_score_0_100": 78.0
+    },
+    {
+      "mode_id": "full_document",
+      "retains_raw_body": true,
+      "retains_metadata": true,
+      "retains_embeddings": true,
+      "retains_assertions": true,
+      "privacy_score_0_100": 62.0
+    }
+  ],
+  "representation_tiers": [
+    "synthetic_organization",
+    "archetype_template",
+    "public_data_twin",
+    "living_organizational_brain"
+  ],
+  "authorization_scopes": [
+    "public_read_only",
+    "metadata_index_read",
+    "internal_document_read",
+    "draft_proposal_write",
+    "privileged_system_action"
+  ],
+  "assertion_dimensions": [
+    {"axis_id": "confidence_0_100", "weight": 0.24},
+    {"axis_id": "source_authority_0_100", "weight": 0.2},
+    {"axis_id": "freshness_0_100", "weight": 0.16},
+    {"axis_id": "independent_corroboration_0_100", "weight": 0.16},
+    {"axis_id": "entity_resolution_0_100", "weight": 0.12},
+    {"axis_id": "operational_relevance_0_100", "weight": 0.12}
+  ],
+  "epistemic_states": {
+    "unknown_unobserved": "unknown_unobserved",
+    "observed_supported": "observed_supported",
+    "contested_competing": "contested_competing",
+    "stale_needs_refresh": "stale_needs_refresh"
+  },
+  "thresholds": {
+    "stale_freshness_floor_0_100": 45.0,
+    "competing_min_strength_0_100": 35.0,
+    "high_authority_floor_0_100": 75.0,
+    "recursive_trigger_min_confidence_0_100": 50.0,
+    "urgent_expiry_boost_0_100": 92.0,
+    "contradiction_urgency_0_100": 88.0,
+    "default_urgency_0_100": 55.0
+  },
+  "question_families_12": [
+    {"family_id": "organizational_identity", "default_value_0_100": 82.0, "default_cost": 1.2, "required_scope": "public_read_only"},
+    {"family_id": "technology_discovery", "default_value_0_100": 78.0, "default_cost": 1.0, "required_scope": "public_read_only"},
+    {"family_id": "entity_discovery", "default_value_0_100": 84.0, "default_cost": 1.5, "required_scope": "metadata_index_read"},
+    {"family_id": "relationship_discovery", "default_value_0_100": 86.0, "default_cost": 1.8, "required_scope": "metadata_index_read"},
+    {"family_id": "document_classification", "default_value_0_100": 80.0, "default_cost": 1.1, "required_scope": "metadata_index_read"},
+    {"family_id": "document_authority", "default_value_0_100": 88.0, "default_cost": 1.4, "required_scope": "internal_document_read"},
+    {"family_id": "confidence_assessment", "default_value_0_100": 85.0, "default_cost": 1.6, "required_scope": "internal_document_read"},
+    {"family_id": "contradiction_discovery", "default_value_0_100": 94.0, "default_cost": 1.7, "required_scope": "internal_document_read"},
+    {"family_id": "temporal_discovery", "default_value_0_100": 90.0, "default_cost": 1.3, "required_scope": "metadata_index_read"},
+    {"family_id": "process_discovery", "default_value_0_100": 82.0, "default_cost": 2.0, "required_scope": "internal_document_read"},
+    {"family_id": "knowledge_gap_discovery", "default_value_0_100": 84.0, "default_cost": 1.2, "required_scope": "metadata_index_read"},
+    {"family_id": "outcome_verification", "default_value_0_100": 92.0, "default_cost": 2.1, "required_scope": "internal_document_read"}
+  ],
+  "recursive_trigger_rules": [
+    {
+      "rule_id": "rec_financing_partner_detected",
+      "signal_tag": "third_party_financing",
+      "spawns_family": "outcome_verification",
+      "task_title": "Reconcile partner financing settlements and open financed balances",
+      "business_value_0_100": 91.0,
+      "info_gain_0_100": 86.0,
+      "resolution_prob_0_100": 78.0,
+      "urgency_0_100": 80.0,
+      "execution_cost": 1.6,
+      "execution_mechanisms": ["edge_agent_loop", "managed_cloud_loop", "manual_upload"],
+      "required_scope": "internal_document_read"
+    },
+    {
+      "rule_id": "rec_flat_rate_pricing_detected",
+      "signal_tag": "flat_rate_pricing",
+      "spawns_family": "document_authority",
+      "task_title": "Verify authoritative active rate sheet, revision date, and exception overrides",
+      "business_value_0_100": 93.0,
+      "info_gain_0_100": 88.0,
+      "resolution_prob_0_100": 82.0,
+      "urgency_0_100": 84.0,
+      "execution_cost": 1.3,
+      "execution_mechanisms": ["edge_agent_loop", "manual_upload", "hybrid_dual_loop"],
+      "required_scope": "internal_document_read"
+    },
+    {
+      "rule_id": "rec_multi_territory_detected",
+      "signal_tag": "multi_territory_coverage",
+      "spawns_family": "relationship_discovery",
+      "task_title": "Map operating territories to crew dispatch zones, travel buffers, and municipal permit rules",
+      "business_value_0_100": 87.0,
+      "info_gain_0_100": 82.0,
+      "resolution_prob_0_100": 80.0,
+      "urgency_0_100": 72.0,
+      "execution_cost": 1.5,
+      "execution_mechanisms": ["managed_cloud_loop", "edge_agent_loop"],
+      "required_scope": "metadata_index_read"
+    },
+    {
+      "rule_id": "rec_manufacturer_warranty_detected",
+      "signal_tag": "equipment_warranty_program",
+      "spawns_family": "temporal_discovery",
+      "task_title": "Link installed equipment serial records to active manufacturer warranty windows",
+      "business_value_0_100": 89.0,
+      "info_gain_0_100": 85.0,
+      "resolution_prob_0_100": 76.0,
+      "urgency_0_100": 78.0,
+      "execution_cost": 1.7,
+      "execution_mechanisms": ["edge_agent_loop", "hybrid_dual_loop"],
+      "required_scope": "internal_document_read"
+    },
+    {
+      "rule_id": "rec_competing_locations_detected",
+      "signal_tag": "competing_location_records",
+      "spawns_family": "contradiction_discovery",
+      "task_title": "Disambiguate competing addresses into registered office, operating depot, mailing, or branch roles",
+      "business_value_0_100": 92.0,
+      "info_gain_0_100": 90.0,
+      "resolution_prob_0_100": 85.0,
+      "urgency_0_100": 88.0,
+      "execution_cost": 1.2,
+      "execution_mechanisms": ["managed_cloud_loop", "edge_agent_loop", "manual_upload"],
+      "required_scope": "public_read_only"
+    },
+    {
+      "rule_id": "rec_expiring_credential_detected",
+      "signal_tag": "expiring_license_or_coverage",
+      "spawns_family": "temporal_discovery",
+      "task_title": "Verify renewal filing status for expiring license, permit, or liability coverage certificate",
+      "business_value_0_100": 96.0,
+      "info_gain_0_100": 89.0,
+      "resolution_prob_0_100": 84.0,
+      "urgency_0_100": 95.0,
+      "execution_cost": 1.1,
+      "execution_mechanisms": ["edge_agent_loop", "managed_cloud_loop", "manual_upload"],
+      "required_scope": "metadata_index_read"
+    },
+    {
+      "rule_id": "rec_accounting_ledger_detected",
+      "signal_tag": "ledger_software_observed",
+      "spawns_family": "outcome_verification",
+      "task_title": "Link ledger invoices to completed job tickets and verify unpaid balances",
+      "business_value_0_100": 95.0,
+      "info_gain_0_100": 90.0,
+      "resolution_prob_0_100": 80.0,
+      "urgency_0_100": 86.0,
+      "execution_cost": 1.8,
+      "execution_mechanisms": ["edge_agent_loop", "hybrid_dual_loop"],
+      "required_scope": "internal_document_read"
+    },
+    {
+      "rule_id": "rec_missing_maintenance_log_detected",
+      "signal_tag": "asset_maintenance_gap",
+      "spawns_family": "knowledge_gap_discovery",
+      "task_title": "Identify active fleet or equipment assets missing recent inspection or maintenance records",
+      "business_value_0_100": 88.0,
+      "info_gain_0_100": 84.0,
+      "resolution_prob_0_100": 79.0,
+      "urgency_0_100": 82.0,
+      "execution_cost": 1.4,
+      "execution_mechanisms": ["edge_agent_loop", "manual_upload"],
+      "required_scope": "metadata_index_read"
+    }
+  ]
+}
