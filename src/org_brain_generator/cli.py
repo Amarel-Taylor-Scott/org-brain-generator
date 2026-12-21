@@ -1131,3 +1131,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     ) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}), file=sys.stderr)
         return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

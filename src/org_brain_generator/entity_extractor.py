@@ -314,8 +314,16 @@ def _resolve_subject_key_for_threshold(
     content_tokens = [
         tok.lower()
         for tok in _WORD_TOKEN_RE.findall(local_prefix)
-        if len(tok) >= min_tok_len and tok.lower() not in stopwords
+        if len(tok) >= min_tok_len and tok.lower() not in stopwords and not tok.isdigit()
     ]
+    if not content_tokens and subclause_start > sent_start:
+        sent_win_start = max(sent_start, subclause_start - lookback)
+        sent_prefix = raw_text[sent_win_start:subclause_start]
+        content_tokens = [
+            tok.lower()
+            for tok in _WORD_TOKEN_RE.findall(sent_prefix)
+            if len(tok) >= min_tok_len and tok.lower() not in stopwords and not tok.isdigit()
+        ]
     if content_tokens:
         chosen = content_tokens[-max_fallback_toks:]
         return _safe_slug("_".join(chosen), max_slug, default_key)
