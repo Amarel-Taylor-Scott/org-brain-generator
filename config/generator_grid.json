@@ -741,12 +741,36 @@
       "jsonrpc_version": "2.0",
       "protocol_version": "2024-11-05",
       "server_name": "org-brain-generator",
-      "server_version": "0.4.0",
+      "server_version": "0.5.0",
       "err_parse": -32700,
       "err_invalid_request": -32600,
       "err_method_not_found": -32601,
       "err_invalid_params": -32602,
-      "err_internal": -32603
+      "err_internal": -32603,
+      "allowed_loopback_hosts": [
+        "localhost",
+        "127.0.0.1",
+        "::1"
+      ],
+      "http_default_host": "127.0.0.1",
+      "http_default_port": 8765,
+      "http_endpoint_path": "/mcp/v1",
+      "http_health_path": "/health",
+      "http_max_request_bytes": 262144,
+      "http_status_ok": 200,
+      "http_status_accepted": 202,
+      "http_status_bad_request": 400,
+      "http_status_forbidden": 403,
+      "http_status_not_found": 404,
+      "http_status_method_not_allowed": 405,
+      "http_status_payload_too_large": 413,
+      "session_header_name": "Mcp-Session-Id",
+      "default_session_id": "default_local_session",
+      "session_cache_max_entries": 256,
+      "promotion_min_hits": 2,
+      "promotion_min_confidence_0_100": 75.0,
+      "promotion_max_tension_0_100": 35.0,
+      "analog_scale_max": 100.0
     }
   }
 }

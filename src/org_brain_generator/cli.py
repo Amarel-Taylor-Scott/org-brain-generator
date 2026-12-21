@@ -40,7 +40,7 @@ from .blueprint import (
 )
 from .generator import generate_workspace
 from .grid_runtime import GridValidationError, load_config, load_grid
-from .mcp_server import serve_stdio
+from .mcp_server import serve_http, serve_stdio
 from .question_set_engine import (
     build_question_set_catalog,
     compute_org_readiness_profile,
@@ -260,10 +260,18 @@ def _build_parser() -> argparse.ArgumentParser:
     p_eb.add_argument("--qset-budget", type=int, default=None, help="Optional pending interrogatory count when --qset-db is used.")
     p_eb.add_argument("--vault-count", type=int, default=None, help="Optional target vault count for multi-vault tier fit.")
 
-    sub.add_parser(
+    p_mcp = sub.add_parser(
         "serve-mcp",
-        help="Run zero-dependency JSON-RPC 2.0 STDIO MCP server for Org Brain presets, 0-100 analog contention, and tier fit.",
+        help="Run zero-dependency JSON-RPC 2.0 STDIO or loopback Streamable HTTP MCP server.",
     )
+    p_mcp.add_argument(
+        "--transport",
+        choices=("stdio", "http"),
+        default="stdio",
+        help="MCP transport mode (default: stdio).",
+    )
+    p_mcp.add_argument("--host", default=None, help="Loopback bind host when --transport http is used.")
+    p_mcp.add_argument("--port", type=int, default=None, help="Loopback bind port when --transport http is used.")
 
     p_ev = sub.add_parser(
         "export-vault",
@@ -711,6 +719,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if args.command == "serve-mcp":
+            if args.transport == "http":
+                return serve_http(host=args.host, port=args.port, grid=grid)
             return serve_stdio(grid=grid)
 
         if args.command == "export-vault":

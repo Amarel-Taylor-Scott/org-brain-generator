@@ -1,9 +1,12 @@
-"""Zero-dependency JSON-RPC 2.0 STDIO MCP server for org-brain-generator."""
+"""Zero-dependency JSON-RPC 2.0 STDIO & loopback Streamable HTTP MCP server with per-session analog cache promotion."""
 
 from __future__ import annotations
 
 import json
 import sys
+import threading
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Mapping, TextIO
 
 from .analog_epistemic import evaluate_contention, load_analog_grid
@@ -17,6 +20,109 @@ from .blueprint import list_presets
 from .edge_exporter import load_edge_exporter_grid, recommend_tier_fit
 from .grid_runtime import NodeGrid, load_grid
 from .situation_matrix import prioritize_for_business
+
+
+class SessionContextCache:
+    """Thread-safe per-session analog 0-100 context cache with contention-guarded memory promotion."""
+
+    def __init__(self, grid: NodeGrid | None = None) -> None:
+        active = grid if grid is not None else load_grid()
+        proto = dict(active.const("mcp_protocol"))
+        self._max_entries = int(proto["session_cache_max_entries"])
+        self._min_hits = int(proto["promotion_min_hits"])
+        self._min_conf = float(proto["promotion_min_confidence_0_100"])
+        self._max_tension = float(proto["promotion_max_tension_0_100"])
+        self._scale_max = float(proto["analog_scale_max"])
+        self._default_session = str(proto["default_session_id"])
+        self._lock = threading.Lock()
+        self._sessions: dict[str, dict[str, dict[str, Any]]] = {}
+
+    def _clamp_0_100(self, value: float) -> float:
+        if value < 0.0:
+            return 0.0
+        if value > self._scale_max:
+            return self._scale_max
+        return float(value)
+
+    def record_signal(
+        self,
+        *,
+        record_id: str,
+        confidence_0_100: float,
+        signal_strength_0_100: float,
+        tension_0_100: float = 0.0,
+        summary: str = "",
+        session_id: str | None = None,
+    ) -> dict[str, Any]:
+        clean_id = str(record_id).strip()
+        if not clean_id:
+            raise ValueError("record_id must be non-empty")
+        sid = str(session_id or self._default_session).strip() or self._default_session
+        conf = self._clamp_0_100(float(confidence_0_100))
+        strength = self._clamp_0_100(float(signal_strength_0_100))
+        tension = self._clamp_0_100(float(tension_0_100))
+
+        with self._lock:
+            bucket = self._sessions.setdefault(sid, {})
+            if clean_id not in bucket and len(bucket) >= self._max_entries:
+                oldest_key = next(iter(bucket.keys()))
+                del bucket[oldest_key]
+
+            prev = bucket.get(clean_id)
+            hits = (int(prev["hit_count"]) + 1) if prev is not None else 1
+            promoted = (
+                hits >= self._min_hits
+                and conf >= self._min_conf
+                and tension <= self._max_tension
+            )
+            disposition = (
+                "session_promoted_memory"
+                if promoted
+                else (
+                    "blocked_high_contention"
+                    if tension > self._max_tension
+                    else "candidate_observing"
+                )
+            )
+            entry = {
+                "session_id": sid,
+                "record_id": clean_id,
+                "summary": str(summary).strip(),
+                "confidence_0_100": conf,
+                "signal_strength_0_100": strength,
+                "tension_0_100": tension,
+                "hit_count": hits,
+                "promoted": promoted,
+                "promotion_disposition": disposition,
+            }
+            bucket[clean_id] = entry
+            return dict(entry)
+
+    def list_signals(
+        self,
+        *,
+        session_id: str | None = None,
+        promoted_only: bool = False,
+    ) -> dict[str, Any]:
+        sid = str(session_id or self._default_session).strip() or self._default_session
+        with self._lock:
+            bucket = dict(self._sessions.get(sid, {}))
+
+        items = [dict(v) for v in bucket.values() if (not promoted_only or bool(v["promoted"]))]
+        items.sort(
+            key=lambda row: (
+                0 if bool(row["promoted"]) else 1,
+                -float(row["confidence_0_100"]),
+                -int(row["hit_count"]),
+                str(row["record_id"]),
+            )
+        )
+        return {
+            "session_id": sid,
+            "total_cached": len(bucket),
+            "promoted_count": sum(1 for v in bucket.values() if bool(v["promoted"])),
+            "signals": items,
+        }
 
 
 def list_mcp_tools() -> list[dict[str, Any]]:
@@ -88,6 +194,33 @@ def list_mcp_tools() -> list[dict[str, Any]]:
                 "required": ["signal_count"],
             },
         },
+        {
+            "name": "record_session_context_signal",
+            "description": "Record an analog 0-100 context signal in the active MCP session cache and evaluate contention-guarded promotion.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "record_id": {"type": "string"},
+                    "confidence_0_100": {"type": "number"},
+                    "signal_strength_0_100": {"type": "number"},
+                    "tension_0_100": {"type": "number"},
+                    "summary": {"type": "string"},
+                    "session_id": {"type": "string"},
+                },
+                "required": ["record_id", "confidence_0_100", "signal_strength_0_100"],
+            },
+        },
+        {
+            "name": "list_promoted_session_signals",
+            "description": "List per-session cached and promoted 0-100 analog context signals.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "session_id": {"type": "string"},
+                    "promoted_only": {"type": "boolean"},
+                },
+            },
+        },
     ]
 
 
@@ -95,9 +228,12 @@ def handle_mcp_message(
     message: Any,
     *,
     grid: NodeGrid | None = None,
+    session_cache: SessionContextCache | None = None,
+    default_session_id: str | None = None,
 ) -> dict[str, Any] | None:
     """Process a single JSON-RPC 2.0 MCP message and return a response dict (or None for notifications)."""
     active_grid = grid if grid is not None else load_grid()
+    cache = session_cache if session_cache is not None else SessionContextCache(active_grid)
     proto = dict(active_grid.const("mcp_protocol"))
     jsonrpc_ver = str(proto["jsonrpc_version"])
     indent = int(active_grid.const("json_indent"))
@@ -156,6 +292,8 @@ def handle_mcp_message(
                 "id": req_id,
                 "error": {"code": err_bad_params, "message": "arguments must be an object"},
             }
+
+        eff_session = str(args.get("session_id") or default_session_id or proto["default_session_id"])
 
         try:
             if tool_name == "list_brain_presets":
@@ -222,6 +360,29 @@ def handle_mcp_message(
                     vault_count=int(args["vault_count"]) if args.get("vault_count") is not None else None,
                     exporter_grid=load_edge_exporter_grid(),
                 )
+            elif tool_name == "record_session_context_signal":
+                if "record_id" not in args or "confidence_0_100" not in args or "signal_strength_0_100" not in args:
+                    return {
+                        "jsonrpc": jsonrpc_ver,
+                        "id": req_id,
+                        "error": {
+                            "code": err_bad_params,
+                            "message": "record_id, confidence_0_100, and signal_strength_0_100 are required",
+                        },
+                    }
+                payload = cache.record_signal(
+                    record_id=str(args["record_id"]),
+                    confidence_0_100=float(args["confidence_0_100"]),
+                    signal_strength_0_100=float(args["signal_strength_0_100"]),
+                    tension_0_100=float(args.get("tension_0_100", 0.0)),
+                    summary=str(args.get("summary") or ""),
+                    session_id=eff_session,
+                )
+            elif tool_name == "list_promoted_session_signals":
+                payload = cache.list_signals(
+                    session_id=eff_session,
+                    promoted_only=bool(args.get("promoted_only", False)),
+                )
             else:
                 return {
                     "jsonrpc": jsonrpc_ver,
@@ -256,9 +417,11 @@ def serve_stdio(
     stdout: TextIO | None = None,
     *,
     grid: NodeGrid | None = None,
+    session_cache: SessionContextCache | None = None,
 ) -> int:
     """Run line-delimited JSON-RPC 2.0 STDIO MCP loop."""
     active_grid = grid if grid is not None else load_grid()
+    cache = session_cache if session_cache is not None else SessionContextCache(active_grid)
     proto = dict(active_grid.const("mcp_protocol"))
     jsonrpc_ver = str(proto["jsonrpc_version"])
     err_parse = int(proto["err_parse"])
@@ -279,8 +442,153 @@ def serve_stdio(
                 "error": {"code": err_parse, "message": "Parse error"},
             }
         else:
-            resp = handle_mcp_message(parsed, grid=active_grid)
+            resp = handle_mcp_message(parsed, grid=active_grid, session_cache=cache)
         if resp is not None:
             out_stream.write(json.dumps(resp) + "\n")
             out_stream.flush()
+    return 0
+
+
+def _is_allowed_loopback_origin(origin_header: str, allowed_hosts: set[str]) -> bool:
+    if not origin_header:
+        return True
+    parsed = urllib.parse.urlsplit(origin_header.strip())
+    host = (parsed.hostname or "").lower()
+    return host in allowed_hosts
+
+
+def create_loopback_mcp_http_server(
+    host: str | None = None,
+    port: int | None = None,
+    *,
+    grid: NodeGrid | None = None,
+    session_cache: SessionContextCache | None = None,
+) -> ThreadingHTTPServer:
+    """Create a loopback-guarded Streamable HTTP JSON-RPC 2.0 MCP server."""
+    active_grid = grid if grid is not None else load_grid()
+    cache = session_cache if session_cache is not None else SessionContextCache(active_grid)
+    proto = dict(active_grid.const("mcp_protocol"))
+
+    allowed_hosts = {str(h).lower() for h in proto["allowed_loopback_hosts"]}
+    bind_host = str(host if host is not None else proto["http_default_host"]).strip()
+    if bind_host.lower() not in allowed_hosts:
+        raise ValueError(f"Streamable HTTP MCP server refuses non-loopback host bind: {bind_host}")
+
+    bind_port = int(proto["http_default_port"]) if port is None else int(port)
+    endpoint_path = str(proto["http_endpoint_path"])
+    health_path = str(proto["http_health_path"])
+    max_bytes = int(proto["http_max_request_bytes"])
+    session_hdr = str(proto["session_header_name"])
+    default_sid = str(proto["default_session_id"])
+    jsonrpc_ver = str(proto["jsonrpc_version"])
+    err_parse = int(proto["err_parse"])
+
+    st_ok = int(proto["http_status_ok"])
+    st_accepted = int(proto["http_status_accepted"])
+    st_bad = int(proto["http_status_bad_request"])
+    st_forbidden = int(proto["http_status_forbidden"])
+    st_not_found = int(proto["http_status_not_found"])
+    st_method = int(proto["http_status_method_not_allowed"])
+    st_too_large = int(proto["http_status_payload_too_large"])
+
+    class _LoopbackMcpHandler(BaseHTTPRequestHandler):
+        def log_message(self, format_str: str, *args: Any) -> None:  # noqa: A002
+            return
+
+        def _send_json(self, status_code: int, payload: Any, session_id: str) -> None:
+            raw = json.dumps(payload).encode("utf-8")
+            self.send_response(status_code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header(session_hdr, session_id)
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self) -> None:  # noqa: N802
+            origin = str(self.headers.get("Origin") or "")
+            if not _is_allowed_loopback_origin(origin, allowed_hosts):
+                self._send_json(st_forbidden, {"ok": False, "error": "forbidden_origin"}, default_sid)
+                return
+            clean_path = urllib.parse.urlsplit(self.path).path
+            if clean_path == health_path:
+                self._send_json(
+                    st_ok,
+                    {
+                        "ok": True,
+                        "transport": "streamable_http",
+                        "server_name": str(proto["server_name"]),
+                        "server_version": str(proto["server_version"]),
+                        "endpoint": endpoint_path,
+                    },
+                    default_sid,
+                )
+                return
+            if clean_path == endpoint_path:
+                self._send_json(st_method, {"ok": False, "error": "use_post_jsonrpc"}, default_sid)
+                return
+            self._send_json(st_not_found, {"ok": False, "error": "not_found"}, default_sid)
+
+        def do_POST(self) -> None:  # noqa: N802
+            origin = str(self.headers.get("Origin") or "")
+            sid = str(self.headers.get(session_hdr) or default_sid).strip() or default_sid
+            if not _is_allowed_loopback_origin(origin, allowed_hosts):
+                self._send_json(st_forbidden, {"ok": False, "error": "forbidden_origin"}, sid)
+                return
+            clean_path = urllib.parse.urlsplit(self.path).path
+            if clean_path != endpoint_path:
+                self._send_json(st_not_found, {"ok": False, "error": "not_found"}, sid)
+                return
+
+            try:
+                content_len = int(self.headers.get("Content-Length") or "0")
+            except ValueError:
+                self._send_json(st_bad, {"ok": False, "error": "invalid_content_length"}, sid)
+                return
+
+            if content_len < 0 or content_len > max_bytes:
+                self._send_json(st_too_large, {"ok": False, "error": "payload_too_large"}, sid)
+                return
+
+            raw_body = self.rfile.read(content_len)
+            try:
+                parsed = json.loads(raw_body.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                self._send_json(
+                    st_bad,
+                    {"jsonrpc": jsonrpc_ver, "id": None, "error": {"code": err_parse, "message": "Parse error"}},
+                    sid,
+                )
+                return
+
+            resp = handle_mcp_message(
+                parsed,
+                grid=active_grid,
+                session_cache=cache,
+                default_session_id=sid,
+            )
+            if resp is None:
+                self.send_response(st_accepted)
+                self.send_header("Content-Length", "0")
+                self.send_header(session_hdr, sid)
+                self.end_headers()
+                return
+            self._send_json(st_ok, resp, sid)
+
+    return ThreadingHTTPServer((bind_host, bind_port), _LoopbackMcpHandler)
+
+
+def serve_http(
+    host: str | None = None,
+    port: int | None = None,
+    *,
+    grid: NodeGrid | None = None,
+) -> int:
+    """Run blocking loopback Streamable HTTP JSON-RPC 2.0 MCP server."""
+    server = create_loopback_mcp_http_server(host=host, port=port, grid=grid)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
     return 0

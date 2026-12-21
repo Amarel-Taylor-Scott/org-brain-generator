@@ -97,8 +97,11 @@ from .edge_exporter import (
     recommend_tier_fit,
 )
 from .mcp_server import (
+    SessionContextCache,
+    create_loopback_mcp_http_server,
     handle_mcp_message,
     list_mcp_tools,
+    serve_http,
     serve_stdio,
 )
 from .obsidian_vault import (
@@ -117,7 +120,7 @@ from .virtual_org_factory import (
     run_contention_benchmark,
 )
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "__version__",
@@ -142,6 +145,7 @@ __all__ = [
     "ResolvedConfig",
     "SecretFirewallGate",
     "SecuritySpec",
+    "SessionContextCache",
     "SmokeCaseResult",
     "SmokeReport",
     "StdlibOnlyImportGate",
@@ -163,6 +167,7 @@ __all__ = [
     "compute_org_readiness_profile",
     "compute_universe_summary",
     "cosine_similarity_0_100",
+    "create_loopback_mcp_http_server",
     "describe_matrix_universe",
     "embed_text_deterministic",
     "evaluate_calibration",
@@ -214,6 +219,7 @@ __all__ = [
     "search_question_sets",
     "select_adaptive_next_batch",
     "select_question_sets_for_text",
+    "serve_http",
     "serve_stdio",
     "synthesize_question_set",
     "tag_and_label_analog",
