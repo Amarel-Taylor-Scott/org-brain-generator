@@ -1,4 +1,4 @@
-"""Cloud-upgrade exporter emitting bulk-upsert edge vault bundles from local Org Brains.
+"""Writes a local Org Brain as one bundle that a Teleion Org Brain can take in.
 
 Bridges open-source local SQLite catalogs, canonical organization rows, or generated
 Org Brain workspaces into a `POST /api/v1/scoped-records/bulk-upsert`-compatible JSON
@@ -91,7 +91,7 @@ def recommend_tier_fit(
     vault_count: int | None = None,
     exporter_grid: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Deterministically recommend a hosted_edge_vault plan tier from grid thresholds."""
+    """Pick the row of tier_thresholds in the settings that the bundle fits. Today there is one offer and one row."""
     grid = exporter_grid or load_edge_exporter_grid()
     limits = grid["limits"]
     statuses = grid["statuses"]
@@ -128,8 +128,8 @@ def recommend_tier_fit(
         )
     else:
         rationale = (
-            f"Exported bundle requires {tier_id} capacity ({total_rules} rules across "
-            f"{active_vaults} vault(s) exceeds single-vault tier ceilings)."
+            f"Exported bundle has {total_rules} rules across {active_vaults} vault(s). "
+            f"{chosen['label']}: {chosen['summary']}"
         )
 
     return {

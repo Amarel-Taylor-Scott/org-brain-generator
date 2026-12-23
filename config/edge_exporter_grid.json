@@ -21,52 +21,12 @@
   },
   "tier_thresholds": [
     {
-      "tier_id": "free_sandbox",
-      "label": "Free Sandbox",
-      "max_rules": 25,
-      "max_vaults": 1,
-      "multi_vault": false,
-      "summary": "Single hosted_edge_vault up to 25 scoped rules for evaluation and policy grading."
-    },
-    {
-      "tier_id": "pro",
-      "label": "Pro Single-Vault",
-      "max_rules": 250,
-      "max_vaults": 1,
-      "multi_vault": false,
-      "summary": "Production hosted_edge_vault up to 250 active and draft-gated rules."
-    },
-    {
-      "tier_id": "team_ops",
-      "label": "Team Operations",
-      "max_rules": 1000,
-      "max_vaults": 3,
-      "multi_vault": true,
-      "summary": "Multi-environment hosted_edge_vault up to 1000 rules across up to 3 isolated vaults."
-    },
-    {
-      "tier_id": "agency",
-      "label": "Multi-Vault Partner Fleet",
-      "max_rules": 2500,
-      "max_vaults": 10,
-      "multi_vault": true,
-      "summary": "Multi-vault partner fleet up to 2500 rules across up to 10 isolated tenant vaults."
-    },
-    {
-      "tier_id": "agency_scale",
-      "label": "Partner Scale Fleet",
-      "max_rules": 10000,
-      "max_vaults": 35,
-      "multi_vault": true,
-      "summary": "High-capacity multi-vault fleet up to 10000 rules across up to 35 isolated tenant vaults."
-    },
-    {
-      "tier_id": "enterprise_fleet",
-      "label": "Enterprise Sovereign Fleet",
+      "tier_id": "org_brain",
+      "label": "Teleion Org Brain",
       "max_rules": null,
       "max_vaults": null,
       "multi_vault": true,
-      "summary": "Sovereign fleet capacity exceeding 10000 rules or 35 isolated tenant vaults."
+      "summary": "One price for everything: $49 a month."
     }
   ],
   "upload_contract": {

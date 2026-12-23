@@ -126,7 +126,7 @@ def test_mcp_tools_call_presets_contention_tagging_situations_and_tier_fit() -> 
     )
     assert tier_resp is not None
     tier_data = json.loads(tier_resp["result"]["content"][0]["text"])
-    assert tier_data["recommended_tier"] == "pro"
+    assert tier_data["recommended_tier"] == "org_brain"
     assert tier_data["hold_pending_draft_activates"] is True
 
     d_resp = handle_mcp_message(

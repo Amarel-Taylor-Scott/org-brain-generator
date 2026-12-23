@@ -172,9 +172,9 @@
         "post_outcome_delta",
         "recalibration_receipt"
       ],
-      "explicit_template": "After resolving '{situation_label}' on {stack_label}, how does the {org_label} org brain update its 0-100 weights and archive superseded beliefs ({stage_label})?",
+      "explicit_template": "After resolving '{situation_label}' on {stack_label}, how does the {org_label} Org Brain update its 0-100 weights and archive superseded beliefs ({stage_label})?",
       "implicit_template": "What causes a {personality_label} {role_id} to repeat a previously logged mistake across {topology_label} instead of querying institutional memory first?",
-      "falsifier_template": "What replay check on past '{situation_label}' outcomes proves the org brain measurably improved calibration over baseline?",
+      "falsifier_template": "What replay check on past '{situation_label}' outcomes proves the Org Brain measurably improved calibration over baseline?",
       "follow_up_low_conf": "Append a dated outcome delta record and schedule automatic re-verification.",
       "follow_up_contention": "Keep superseded hypotheses closed with effective_to timestamps rather than overwriting."
     },

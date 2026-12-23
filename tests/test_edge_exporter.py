@@ -114,29 +114,21 @@ def _seed_exporter_org_db(db_path: Path, secret_in_summary: bool = False) -> Non
 def test_tier_fit_recommendation_boundaries() -> None:
     grid = load_edge_exporter_grid()
     tier_ids = [t["tier_id"] for t in grid["tier_thresholds"]]
-    assert tier_ids == [
-        "free_sandbox",
-        "pro",
-        "team_ops",
-        "agency",
-        "agency_scale",
-        "enterprise_fleet",
+    assert tier_ids == ["org_brain"], "one offer"
+    for rules, vaults in ((0, 1), (1, 1), (10001, 36)):
+        fit = recommend_tier_fit(rules, vault_count=vaults, exporter_grid=grid)
+        assert fit["recommended_tier"] == "org_brain"
+        assert fit["tier_max_rules"] is None
+
+    # The rule itself, on made-up rows: the first row that holds both numbers, else the last one.
+    rows = [
+        {"tier_id": "small", "label": "Small", "max_rules": 25, "max_vaults": 1, "summary": ""},
+        {"tier_id": "middle", "label": "Middle", "max_rules": 1000, "max_vaults": 3, "summary": ""},
+        {"tier_id": "large", "label": "Large", "max_rules": None, "max_vaults": None, "summary": ""},
     ]
-    assert recommend_tier_fit(1, approved_count=1, draft_count=0, exporter_grid=grid)["recommended_tier"] == "free_sandbox"
-    assert recommend_tier_fit(25, approved_count=20, draft_count=5, exporter_grid=grid)["recommended_tier"] == "free_sandbox"
-    assert recommend_tier_fit(26, approved_count=20, draft_count=6, exporter_grid=grid)["recommended_tier"] == "pro"
-    assert recommend_tier_fit(250, approved_count=200, draft_count=50, exporter_grid=grid)["recommended_tier"] == "pro"
-    assert recommend_tier_fit(251, approved_count=200, draft_count=51, exporter_grid=grid)["recommended_tier"] == "team_ops"
-    assert recommend_tier_fit(1000, approved_count=900, draft_count=100, vault_count=3, exporter_grid=grid)["recommended_tier"] == "team_ops"
-    assert recommend_tier_fit(12, approved_count=8, draft_count=4, vault_count=3, exporter_grid=grid)["recommended_tier"] == "team_ops"
-    assert recommend_tier_fit(1001, approved_count=900, draft_count=101, exporter_grid=grid)["recommended_tier"] == "agency"
-    assert recommend_tier_fit(12, approved_count=8, draft_count=4, vault_count=4, exporter_grid=grid)["recommended_tier"] == "agency"
-    assert recommend_tier_fit(2500, approved_count=2000, draft_count=500, vault_count=10, exporter_grid=grid)["recommended_tier"] == "agency"
-    assert recommend_tier_fit(2501, approved_count=2000, draft_count=501, vault_count=10, exporter_grid=grid)["recommended_tier"] == "agency_scale"
-    assert recommend_tier_fit(100, approved_count=80, draft_count=20, vault_count=11, exporter_grid=grid)["recommended_tier"] == "agency_scale"
-    assert recommend_tier_fit(10000, approved_count=9000, draft_count=1000, vault_count=35, exporter_grid=grid)["recommended_tier"] == "agency_scale"
-    assert recommend_tier_fit(10001, approved_count=9000, draft_count=1001, vault_count=35, exporter_grid=grid)["recommended_tier"] == "enterprise_fleet"
-    assert recommend_tier_fit(100, approved_count=80, draft_count=20, vault_count=36, exporter_grid=grid)["recommended_tier"] == "enterprise_fleet"
+    made_up = {**grid, "tier_thresholds": rows}
+    for rules, vaults, expected in ((25, 1, "small"), (26, 1, "middle"), (12, 3, "middle"), (1000, 3, "middle"), (1001, 1, "large"), (12, 4, "large")):
+        assert recommend_tier_fit(rules, vault_count=vaults, exporter_grid=made_up)["recommended_tier"] == expected
 
 
 def test_export_edge_bundle_from_canonical_org_and_qsets(tmp_path: Path) -> None:
@@ -159,7 +151,7 @@ def test_export_edge_bundle_from_canonical_org_and_qsets(tmp_path: Path) -> None
     assert bundle["record_counts"]["approved_count"] >= 5
     assert bundle["record_counts"]["draft_count"] == 6
     assert bundle["record_counts"]["hold_pending_draft_ready"] is True
-    assert bundle["tier_fit_recommendation"]["recommended_tier"] == "free_sandbox"
+    assert bundle["tier_fit_recommendation"]["recommended_tier"] == "org_brain"
     assert bundle["tier_fit_recommendation"]["hold_pending_draft_activates"] is True
 
     upload = bundle["upload_instructions"]

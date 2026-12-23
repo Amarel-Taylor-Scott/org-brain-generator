@@ -5,7 +5,7 @@
 ## Key Artifacts
 - [README.md](README.md): Architecture, 7 composable presets, 6 adversarial smoke tests, and 44 CLI subcommands.
 - [SKILL.md](SKILL.md): Complete agent skill reference and guardrails.
-- [OPEN_CORE_MODEL.md](OPEN_CORE_MODEL.md): MIT open-core boundary vs managed multi-vault edge hosting.
+- [OPEN_CORE_MODEL.md](OPEN_CORE_MODEL.md): What is in this repository, and what Teleion Labs runs.
 - [server.json](server.json): MCP Registry discovery manifest (`org-brain-generator serve-mcp`).
 
 ## Quickstart
@@ -13,7 +13,11 @@
 - Generate & run 6-case adversarial smoke suite: `org-brain-generator generate --preset solo_local_sqlite --out-dir /tmp/solo && org-brain-generator smoke-test /tmp/solo`
 - Launch STDIO MCP server: `org-brain-generator serve-mcp`
 
-## Hosted Platform & Interactive Playgrounds
-- [Teleion Labs Managed Org Brain](https://teleionlabs.com/): Isolated edge vaults, 0-100 Analog Confidence & Contention Grader, and multi-agent MCP memory.
-- [Plans & Value-Metric Packaging](https://app.teleionlabs.com/pricing): Free Sandbox, Pro, Team, and Multi-Client Agency vaults.
-- [Zero-Upload Developer Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): 12 browser-native tools including the Analog 0-100 Confidence & Contention Calibration Lab.
+## Teleion Org Brain
+Your Org Brain is a combined graph and vector database that supercharges your bots and agents. More value, faster answers, smarter responses, from the first day.
+- [Start](https://teleionlabs.com/brain)
+- [Connect an assistant](https://teleionlabs.com/integrate)
+- [Price](https://teleionlabs.com/pricing): $49 a month, customer support, 30-day refund, no questions asked.
+
+## Try it in the browser
+- [Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): small tools that run in your browser and upload nothing.
